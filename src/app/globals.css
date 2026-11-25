@@ -232,3 +232,94 @@
 .hrd-contact-heading{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}.hrd-contact-inner>div>p:last-child{font-size:13px;color:#c4d2d2}.hrd-contact-form{max-width:900px;margin:65px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;border-top:1px solid #4e6264;padding-top:42px}.hrd-contact-form label{display:flex;flex-direction:column;gap:9px;font-size:10px;font-weight:800;letter-spacing:.07em;color:#dce7e4}.hrd-contact-form label:nth-child(3),.hrd-contact-form label:nth-child(4){grid-column:1/-1}.hrd-contact-form input,.hrd-contact-form select,.hrd-contact-form textarea{width:100%;border:1px solid #526568;background:#304145;color:#fff;padding:14px;font:500 13px Manrope,system-ui,sans-serif;border-radius:0}.hrd-contact-form input:focus,.hrd-contact-form select:focus,.hrd-contact-form textarea:focus{outline:2px solid var(--hrd-mint);outline-offset:2px}.hrd-contact-form select option{color:var(--hrd-ink)}.hrd-contact-form textarea{resize:vertical}.hrd-contact-form .hrd-button{border:0;justify-self:start;cursor:pointer}.hrd-form-note{align-self:center;margin:0;color:#b9c9c7;font-size:10px}
 @media(max-width:900px){.hrd-contact-heading{gap:40px}}
 @media(max-width:600px){.hrd-contact-heading{grid-template-columns:1fr;gap:25px}.hrd-contact-form{grid-template-columns:1fr;margin-top:42px;padding-top:30px;gap:17px}.hrd-contact-form label:nth-child(3),.hrd-contact-form label:nth-child(4){grid-column:auto}.hrd-form-note{line-height:1.6}}
+
+.stats-grid.bank-stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bank-stats-grid .stat{padding:30px 22px}
+.bank-stats-grid .stat strong{font-size:clamp(30px,3.2vw,46px);line-height:1.12;overflow-wrap:anywhere}
+.bank-stats-grid .stat b{font-size:12px;line-height:1.45}
+@media(max-width:900px){.stats-grid.bank-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.stats-grid.bank-stats-grid{grid-template-columns:1fr}}
+
+.profitability-heading{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;margin-bottom:34px;padding:40px 48px;background:var(--cream);align-items:start}
+.profitability-title-block h2{margin:0;font-size:clamp(44px,4vw,52px);line-height:1.08;letter-spacing:-.035em}
+.profitability-period{display:inline-block;margin-top:8px;padding:5px 9px;border:1px solid #ded8ce;border-radius:999px;color:#827a70;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.profitability-description{margin:8px 0 0;color:#6f6961;font-size:15px;line-height:1.6}
+.profitability-heading .profit-table-filters{display:grid;grid-template-columns:1fr 1.2fr 1.2fr 1fr;gap:14px;align-items:end;width:100%}
+.profitability-heading .profit-table-filters.is-summary-only{grid-template-columns:minmax(200px,280px)}
+.profitability-heading .profit-table-filter{min-width:0;gap:6px;color:#827a70;font-size:12px;font-weight:600}
+.profitability-heading .profit-table-filter select,.profitability-heading .loan-branch-trigger{width:100%;height:44px;min-height:44px;padding:0 13px;border:1px solid #ded8ce;border-radius:8px;background:rgba(255,255,255,.35);color:#292623;font:500 13px Manrope,system-ui,sans-serif}
+.profitability-heading .profit-table-filter select{padding-right:34px}
+.profitability-heading .loan-branch-filter{min-width:0;gap:6px}
+.profitability-heading .loan-filter-label{color:#827a70;font-size:12px;font-weight:600}
+.profitability-heading .loan-branch-trigger{justify-content:space-between;gap:10px;text-align:left}
+.profitability-heading .profit-table-filter select:focus,.profitability-heading .loan-branch-trigger:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
+.loans-analytics .loan-branch-filter{order:3}
+.loans-analytics .loan-month-filter{order:4}
+.savings-analytics .loan-branch-filter{order:3}
+.savings-analytics .savings-month-filter{order:4}
+.membership-analytics .loan-branch-filter{order:3}
+.membership-analytics .membership-month-filter{order:4}
+@media(max-width:1023px){.profitability-heading .profit-table-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){.profitability-heading{gap:22px;padding:32px 28px}.profitability-title-block h2{font-size:clamp(36px,7vw,46px)}.profitability-heading .profit-table-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.profitability-heading{padding:28px 20px}.profitability-title-block h2{font-size:36px}.profitability-heading .profit-table-filters{grid-template-columns:1fr}}
+
+.savings-trend .monthly-trend-data.has-values-table{grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);gap:24px;align-items:start}
+.savings-month-table-wrap{max-height:300px}
+.monthly-trend-table-column{min-width:0}
+.monthly-trend-table-column.expanded .savings-month-table-wrap{max-height:580px}
+.savings-trend .monthly-trend-table th,.savings-trend .monthly-trend-table td{height:46px;padding:0 12px}
+.savings-trend .monthly-trend-table th:last-child,.savings-trend .monthly-trend-table td:last-child{text-align:right}
+.savings-month-table-toggle{margin-top:8px;padding:8px 2px;border:0;background:transparent;color:var(--wine);font:700 11px Manrope,system-ui,sans-serif;cursor:pointer}
+.savings-month-table-toggle:hover{text-decoration:underline}
+@media(max-width:1023px) and (min-width:768px){.savings-trend .monthly-trend-data.has-values-table{grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr)}}
+@media(max-width:767px){.savings-trend .monthly-trend-data.has-values-table{grid-template-columns:minmax(0,1fr)}}
+.savings-trend .monthly-profit-gridline{stroke:#e5ded3;stroke-width:1}
+.savings-trend .monthly-profit-bar{fill:#344b3f}
+.savings-trend .monthly-profit-tick{fill:#827a70;font:500 11px Manrope,system-ui,sans-serif}
+.savings-trend .monthly-profit-month{fill:#827a70;font:500 12px Manrope,system-ui,sans-serif}
+.savings-trend .monthly-profit-axis-title{fill:#756d63;font:600 12px Manrope,system-ui,sans-serif}
+
+.bank-branch-directory{margin-top:64px;padding-top:36px}
+.bank-branch-directory h2{margin:10px 0 8px;font-size:clamp(48px,4.3vw,54px);line-height:1.08;letter-spacing:-.035em}
+.bank-branch-directory>p{max-width:620px;margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.bank-branch-districts{display:grid;gap:26px;margin-top:28px}
+.bank-branch-district{padding-bottom:24px;border-bottom:1px solid #ded8ce}
+.bank-branch-district-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.bank-branch-district-heading h3{margin:0;font:400 22px/1.2 'DM Serif Display',Georgia,serif;color:var(--ink)}
+.bank-branch-district-heading p{margin:0;color:var(--muted);font-size:11px}
+.bank-branch-division{margin-top:19px}
+.bank-branch-division h4{margin:0;font:600 13px/1.4 Manrope,system-ui,sans-serif;color:#6f6254;letter-spacing:0}
+.bank-branch-division .bank-branch-links{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px;background:transparent}
+.bank-branch-links a{box-sizing:border-box;min-height:48px;padding:11px 14px;border:1px solid #ded8ce;border-radius:6px;background:var(--paper);font-size:12px;line-height:1.4;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
+.bank-branch-links a span{flex:0 0 auto;font-size:13px;color:#8b7561;transition:transform .18s ease,color .18s ease}
+.bank-branch-links a:hover{background:#f1eadf;border-color:#cfc3b3;color:var(--ink)}
+.bank-branch-links a:hover span{transform:translate(2px,-2px);color:var(--wine)}
+.bank-branch-links a:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+@media(max-width:1023px){.bank-branch-division .bank-branch-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:767px){.bank-branch-division .bank-branch-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.bank-branch-directory{margin-top:52px;padding-top:30px}.bank-branch-district-heading{align-items:flex-start;flex-direction:column;gap:5px}.bank-branch-division .bank-branch-links{grid-template-columns:1fr;gap:8px}}
+
+/* Keep branch analytics charts consistent with the Monthly Savings chart. */
+.monthly-profit-trend:not(.savings-trend) .monthly-trend-data.has-values-table,.loan-trend-data{grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);gap:24px;align-items:start}
+.monthly-profit-trend:not(.savings-trend) .monthly-trend-table th,.monthly-profit-trend:not(.savings-trend) .monthly-trend-table td,.loan-trend-data .monthly-trend-table th,.loan-trend-data .monthly-trend-table td{height:46px;padding:0 12px}
+.monthly-profit-trend:not(.savings-trend) .monthly-trend-table th:last-child,.monthly-profit-trend:not(.savings-trend) .monthly-trend-table td:last-child,.loan-trend-data .monthly-trend-table th:last-child,.loan-trend-data .monthly-trend-table td:last-child{text-align:right}
+.monthly-trend-data .monthly-profit-gridline,.loan-trend-grid{stroke:#e5ded3;stroke-width:1}
+.monthly-trend-data .monthly-profit-bar,.loan-trend-bar{fill:#344b3f}
+.monthly-trend-data .monthly-profit-tick,.loan-trend-tick{fill:#827a70;font:500 11px Manrope,system-ui,sans-serif}
+.monthly-trend-data .monthly-profit-month,.loan-trend-month{fill:#827a70;font:500 12px Manrope,system-ui,sans-serif}
+.monthly-trend-data .monthly-profit-axis-title,.loan-trend-axis-title{fill:#756d63;font:600 12px Manrope,system-ui,sans-serif}
+.monthly-trend-data .monthly-profit-chart{min-width:0}
+.loan-trend-card{padding:28px;background:var(--paper)}
+.loan-trend-scroll{min-width:0;overflow:visible}
+.loan-trend-chart{width:100%;min-width:0;height:auto}
+@media(max-width:767px){.monthly-profit-trend:not(.savings-trend) .monthly-trend-data.has-values-table,.loan-trend-data{grid-template-columns:minmax(0,1fr)}}
+
+.insurance-ytd-heading{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;margin:18px 0 30px;padding:40px 48px;background:var(--cream);align-items:start}
+.insurance-ytd-heading h2{margin:0;font-size:clamp(44px,4vw,52px);line-height:1.08;letter-spacing:-.035em}
+.insurance-ytd-heading .insurance-ytd-filters{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;width:100%}
+.insurance-ytd-heading .profit-month-filter{min-width:0;gap:6px;color:#827a70;font-size:12px;font-weight:600}
+.insurance-ytd-heading .profit-month-filter select{width:100%;height:44px;min-height:44px;padding:0 34px 0 13px;border:1px solid #ded8ce;border-radius:8px;background:rgba(255,255,255,.35);color:#292623;font:500 13px Manrope,system-ui,sans-serif}
+.insurance-ytd-heading .profit-month-filter select:focus{outline:2px solid var(--forest);outline-offset:2px}
+@media(max-width:1023px){.insurance-ytd-heading .insurance-ytd-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){.insurance-ytd-heading{gap:22px;padding:32px 28px}.insurance-ytd-heading h2{font-size:clamp(36px,7vw,46px)}}
+@media(max-width:520px){.insurance-ytd-heading{padding:28px 20px}.insurance-ytd-heading h2{font-size:36px}.insurance-ytd-heading .insurance-ytd-filters{grid-template-columns:1fr}}

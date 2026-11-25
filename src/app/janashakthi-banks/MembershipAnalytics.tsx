@@ -49,19 +49,20 @@ export default function MembershipAnalytics({ reports, branchName }: { reports: 
 
   return (
     <section className="membership-analytics" aria-labelledby="membership-analytics-title">
-      <div className="membership-heading">
-        <div>
-          <div className="section-label">MEMBERSHIP & SOCIETIES · {report.reportMonth}</div>
+      <div className="membership-heading profitability-heading">
+        <div className="profitability-title-block">
           <h2 id="membership-analytics-title">Membership &amp; Society Overview</h2>
+          <span className="profitability-period">{report.reportMonth}</span>
+          <p className="profitability-description">Review membership, savings participation and society coverage across the network.</p>
         </div>
-        <div className="loan-filters membership-filters">
-        {!branchName && <><label className="profit-month-filter">District<select aria-label="Filter membership by district" value={selectedDistrict} onChange={(event) => { setSelectedDistrict(event.target.value); setSelectedDivision('all'); setSelectedBranch('all'); }}><option value="all">All Districts</option>{districts.map((district) => <option key={district}>{district}</option>)}</select></label><label className="profit-month-filter">Division<select aria-label="Filter membership by division" value={selectedDivision} onChange={(event) => { setSelectedDivision(event.target.value); setSelectedBranch('all'); }}><option value="all">All Divisions</option>{divisions.map((division) => <option key={division}>{division}</option>)}</select></label></>}
-        <label className="profit-month-filter">Month
+        <div className="profit-table-filters loan-filters membership-filters">
+        {!branchName && <><label className="profit-table-filter">District<select aria-label="Filter membership by district" value={selectedDistrict} onChange={(event) => { setSelectedDistrict(event.target.value); setSelectedDivision('all'); setSelectedBranch('all'); }}><option value="all">All Districts</option>{districts.map((district) => <option key={district}>{district}</option>)}</select></label><label className="profit-table-filter">Division<select aria-label="Filter membership by division" value={selectedDivision} onChange={(event) => { setSelectedDivision(event.target.value); setSelectedBranch('all'); }}><option value="all">All Divisions</option>{divisions.map((division) => <option key={division}>{division}</option>)}</select></label></>}
+        <label className="profit-table-filter membership-month-filter">Month
           <select value={report.sourceFile} onChange={(event) => { setSelectedFile(event.target.value); setSelectedBranch('all'); setBranchQuery(''); setBranchDropdownOpen(false); }} aria-label="Filter membership statistics by month">
             {reports.map((item) => <option key={item.sourceFile} value={item.sourceFile}>{item.reportMonth}</option>)}
           </select>
         </label>
-        {!branchName && <div className="loan-branch-filter" ref={branchDropdownRef}>
+        {!branchName && <div className="loan-branch-filter profit-table-filter" ref={branchDropdownRef}>
           <span className="loan-filter-label">Branch</span>
           <button className="loan-branch-trigger" type="button" aria-haspopup="listbox" aria-expanded={branchDropdownOpen} aria-label={`Membership branch filter: ${selectedBranchData && selectedBranch !== 'all' ? selectedBranchData.name : 'All Branches'}`} onClick={() => { setBranchDropdownOpen((open) => !open); setBranchQuery(''); }}>
             <span>{selectedBranchData && selectedBranch !== 'all' ? selectedBranchData.name : 'All Branches'}</span><span aria-hidden="true">⌄</span>

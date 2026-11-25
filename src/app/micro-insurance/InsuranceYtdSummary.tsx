@@ -31,11 +31,14 @@ export default function InsuranceYtdSummary({ branches }: { branches: InsuranceB
 
   return <section className="section insurance-ytd" aria-labelledby="micro-insurance-ytd-title">
     <div className="section-label">YEAR TO DATE</div>
-    <div className="micro-section-heading"><div><h2 id="micro-insurance-ytd-title">Insurance Summary</h2></div><div className="insurance-ytd-filters">
+    <div className="insurance-ytd-heading">
+      <h2 id="micro-insurance-ytd-title">Insurance Summary</h2>
+      <div className="insurance-ytd-filters">
       <label className="profit-month-filter">District<select aria-label="Filter insurance by district" value={district} onChange={(event) => { setDistrict(event.target.value); setDivision('all'); setBranch('all'); }}><option value="all">All Districts</option>{districts.map((item) => <option key={item}>{item}</option>)}</select></label>
       <label className="profit-month-filter">Division<select aria-label="Filter insurance by division" value={division} onChange={(event) => { setDivision(event.target.value); setBranch('all'); }}><option value="all">All Divisions</option>{divisions.map((item) => <option key={item}>{item}</option>)}</select></label>
       <label className="profit-month-filter">Branch<select aria-label="Filter insurance by branch" value={branch} onChange={(event) => setBranch(event.target.value)}><option value="all">All Branches</option>{filteredBranches.map((item) => <option key={item.name} value={item.name}>{item.name}</option>)}</select></label>
-    </div></div>
+      </div>
+    </div>
     {metrics.length ? <>
       <div className="insurance-ytd-groups">{groups.map(({ name, metrics: groupMetrics }) => <article className="insurance-ytd-group-card" key={name}>
         <h3>{name}</h3><div className="insurance-ytd-group-metrics">{groupMetrics.map(({ label, value, kind }) => <div className="insurance-ytd-group-metric" key={label}>

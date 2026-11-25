@@ -150,13 +150,48 @@ export default function ProfitabilityAnalytics({ reports, summaryOnly = false }:
   const trendMin = Math.min(0, ...trendValues);
   const trendMax = Math.max(0, ...trendValues);
   const trendRange = trendMax - trendMin || 1;
-  const trendY = (value: number) => 20 + (trendMax - value) / trendRange * 190;
-  const trendPoints = monthlyTrend.filter((item) => item.profit !== null).map((item, index, plotted) => ({
+  const trendChartWidth = 780;
+  const trendChartHeight = 280;
+  const trendLeft = 100;
+  const trendRight = 30;
+  const trendTop = 18;
+  const trendBottom = 66;
+  const trendPlotWidth = trendChartWidth - trendLeft - trendRight;
+  const trendPlotHeight = trendChartHeight - trendTop - trendBottom;
+  const trendEdgePadding = Math.min(36, trendPlotWidth / Math.max(2, monthlyTrend.length * 2));
+  const trendUsableWidth = Math.max(trendPlotWidth - trendEdgePadding * 2, 0);
+  const trendX = (index: number) => trendLeft + trendEdgePadding + (monthlyTrend.length <= 1 ? trendUsableWidth / 2 : index * trendUsableWidth / (monthlyTrend.length - 1));
+  const trendBarStep = monthlyTrend.length > 1 ? trendUsableWidth / (monthlyTrend.length - 1) : trendPlotWidth;
+  const trendBarWidth = Math.min(38, Math.max(8, trendBarStep * .72));
+  const trendY = (value: number) => trendTop + (trendMax - value) / trendRange * trendPlotHeight;
+  const trendPoints = monthlyTrend.flatMap((item, index) => item.profit === null ? [] : [{
     ...item,
-    x: plotted.length === 1 ? 400 : 50 + index * (700 / (plotted.length - 1)),
-    y: item.profit === null ? null : trendY(item.profit),
-  }));
+    index,
+    x: trendX(index),
+    y: trendY(item.profit),
+  }]);
   const trendZeroY = trendY(0);
+  const formatTrendAxis = (value: number) => {
+    if (Math.abs(value) >= 1_000_000_000) return `${Number((value / 1_000_000_000).toFixed(1))}B`;
+    if (Math.abs(value) >= 1_000_000) return `${Number((value / 1_000_000).toFixed(1))}M`;
+    if (Math.abs(value) >= 1_000) return `${Number((value / 1_000).toFixed(1))}K`;
+    return money.format(value);
+  };
+  const trendMonthLabel = (month: string) => {
+    const [monthName, year] = month.replace('\n', ' ').toLowerCase().split(' ');
+    const monthIndex = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'].indexOf(monthName ?? '');
+    return monthIndex >= 0 && year ? new Intl.DateTimeFormat('en', { month: 'short' }).format(new Date(Number(year), monthIndex, 1)) + " '" + year.slice(-2) : month.replace('\n', ' ');
+  };
+  const trendBarPath = (point: (typeof trendPoints)[number]) => {
+    const barX = point.x - trendBarWidth / 2;
+    const baseline = trendZeroY;
+    const endY = point.y;
+    const top = Math.min(baseline, endY);
+    const bottom = Math.max(baseline, endY);
+    const radius = Math.min(5, trendBarWidth / 2, Math.max(bottom - top, 1));
+    if (point.profit >= 0) return `M ${barX} ${bottom} L ${barX} ${top + radius} Q ${barX} ${top} ${barX + radius} ${top} L ${barX + trendBarWidth - radius} ${top} Q ${barX + trendBarWidth} ${top} ${barX + trendBarWidth} ${top + radius} L ${barX + trendBarWidth} ${bottom} Z`;
+    return `M ${barX} ${top} L ${barX + trendBarWidth} ${top} L ${barX + trendBarWidth} ${bottom - radius} Q ${barX + trendBarWidth} ${bottom} ${barX + trendBarWidth - radius} ${bottom} L ${barX + radius} ${bottom} Q ${barX} ${bottom} ${barX} ${bottom - radius} Z`;
+  };
 
   useEffect(() => {
     const closeIfOutside = (event: MouseEvent) => {
@@ -215,15 +250,14 @@ export default function ProfitabilityAnalytics({ reports, summaryOnly = false }:
   );
 
   return (
-    <section className="profitability" aria-labelledby="profitability-title">
+    <section className="profitability" id="profitability" aria-labelledby="profitability-title">
       <div className="profitability-heading">
-        <div>
-          {/* <div className="section-label">BANK PERFORMANCE · {reportMonth}</div> */}
-          
+        <div className="profitability-title-block">
           <h2 id="profitability-title">Profitability Analytics</h2>
-          <h3>{reportMonth}</h3>
+          <span className="profitability-period">{reportMonth}</span>
+          <p className="profitability-description">Review reported monthly profit across Janashakthi Bank Societies.</p>
         </div>
-        <div className="profit-table-filters">
+        <div className={summaryOnly ? 'profit-table-filters is-summary-only' : 'profit-table-filters'}>
           {!summaryOnly && <>
             <label className="profit-table-filter">District
               <select value={selectedDistrict} onChange={(event) => { setSelectedDistrict(event.target.value); setSelectedDivision('all'); setSelectedBranch('all'); setBranchQuery(''); setBranchDropdownOpen(false); }} aria-label="Filter profitability by district">
@@ -258,7 +292,7 @@ export default function ProfitabilityAnalytics({ reports, summaryOnly = false }:
               </div>}
             </div>
           </>}
-          <label className="profit-month-filter">Month
+          <label className="profit-table-filter">Month
             <select value={sourceFile} onChange={(event) => { setSelectedFile(event.target.value); setSelectedBranch('all'); setBranchQuery(''); setBranchDropdownOpen(false); }} aria-label="Filter profitability by month">
               {reports.map((report) => <option key={report.sourceFile} value={report.sourceFile}>{report.reportMonth}</option>)}
             </select>
@@ -278,21 +312,19 @@ export default function ProfitabilityAnalytics({ reports, summaryOnly = false }:
           <div><h3 id="monthly-profit-trend-title">Monthly profit · last 12 months</h3><p>Branch monthly profit over time</p></div>
         </div>
         {trendValues.length > 0 ? <div className="monthly-trend-data has-values-table">
-          <div className="monthly-profit-chart-wrap"><svg className="monthly-profit-chart" viewBox="0 0 780 260" role="img" aria-label="Bar graph of monthly profit for the last 12 months">
+          <div className="monthly-profit-chart-wrap"><svg className="monthly-profit-chart" viewBox={`0 0 ${trendChartWidth} ${trendChartHeight}`} role="img" aria-label="Bar graph of monthly profit for the last 12 months">
             {[0, 1, 2, 3, 4].map((step) => {
-              const y = 20 + step * 47.5;
+              const y = trendTop + step * trendPlotHeight / 4;
               const value = trendMax - step * trendRange / 4;
               return <g key={step}>
-                <line x1="50" x2="750" y1={y} y2={y} className="monthly-profit-gridline" />
-                <text x="42" y={y + 4} textAnchor="end" className="monthly-profit-tick">{money.format(value)}</text>
+                <line x1={trendLeft} x2={trendChartWidth - trendRight} y1={y} y2={y} className="monthly-profit-gridline" />
+                <text x={trendLeft - 10} y={y + 4} textAnchor="end" className="monthly-profit-tick">{formatTrendAxis(value)}</text>
               </g>;
             })}
-            {trendPoints.map((point, index) => <g key={`${point.month}-${index}`}>
-              <rect x={point.x - 14} y={Math.min(point.y!, trendZeroY)} width="28" height={Math.max(Math.abs(point.y! - trendZeroY), 1)} className="monthly-profit-bar"><title>{`${point.month.replace('\n', ' ')}: ${money.format(point.profit!)}`}</title></rect>
-              <text x={point.x} y="232" textAnchor="middle" className="monthly-profit-month">{point.month.split(/\s+/).map((part, partIndex) => <tspan key={part} x={point.x} dy={partIndex === 0 ? 0 : 12}>{part}</tspan>)}</text>
-            </g>)}
-            <text x="400" y="258" textAnchor="middle" className="monthly-profit-axis-title">Month</text>
-            <text transform="translate(12 125) rotate(-90)" textAnchor="middle" className="monthly-profit-axis-title">Monthly profit (LKR)</text>
+            {trendPoints.map((point) => <path key={point.month} d={trendBarPath(point)} className="monthly-profit-bar"><title>{`${point.month.replace('\n', ' ')}: ${money.format(point.profit)}`}</title></path>)}
+            {monthlyTrend.map((point, index) => <text key={`${point.month}-${index}`} x={trendX(index)} y={trendChartHeight - 38} textAnchor="middle" className="monthly-profit-month">{trendMonthLabel(point.month)}</text>)}
+            <text x={(trendLeft + trendChartWidth - trendRight) / 2} y={trendChartHeight - 8} textAnchor="middle" className="monthly-profit-axis-title">Month</text>
+            <text transform={`translate(19 ${trendChartHeight / 2}) rotate(-90)`} textAnchor="middle" className="monthly-profit-axis-title">Monthly profit</text>
           </svg></div>
           <div className="monthly-trend-table-wrap"><table className="monthly-trend-table"><thead><tr><th scope="col">Month</th><th scope="col">Value</th></tr></thead><tbody>{monthlyTrend.filter((item) => item.profit !== null).map((item) => <tr key={item.month}><td>{item.month.replace('\n', ' ')}</td><td>{money.format(item.profit!)}</td></tr>)}</tbody></table></div>
         </div> : <p className="profit-chart-empty">Monthly profit data is unavailable for this branch.</p>}

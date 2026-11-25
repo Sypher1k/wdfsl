@@ -59,7 +59,7 @@ export default function BankPage() {
       <div className="section-label">01 / GOVERNANCE AND OPERATIONS</div>
       <div className="bank-governance-intro">
         <h2>Local responsibility.<br /><em>Shared purpose.</em></h2>
-        <p>The Women’s Development Federation delegates operational authority and responsibility to Janashakthi Bank Societies so its vision, mission and activities can be carried out locally. The societies put WDF’s objectives into practice by empowering families.</p>
+        <p>The Women’s Development Federation delegates operational authority and responsibility to Janashakthi Bank Societies at rural and regional levels. This enables the Federation’s vision, mission, objectives and activities to be carried out in local communities. WDF works towards its objectives by empowering families through the activities of Janashakthi Bank Societies.</p>
       </div>
       <div className="bank-meeting-grid">
         <article><span>01</span><b>Board of Management</b><small>Meets every two weeks</small></article>
@@ -72,12 +72,27 @@ export default function BankPage() {
         <article>
           <span>BOARD OF MANAGEMENT</span>
           <p>The Board includes honorary women’s-society chairpersons, bank-society staff and supervisory officers, including the Zonal Audit Secretary and Zonal Coordinator.</p>
-          <ul><li>Approve customer enrolment, payments supported by the relevant management papers, and loans.</li><li>Present and review the society’s financial position.</li><li>Supervise staff performance and consider legal action on overdue loans.</li><li>Maintain PAR at 0%, as stated in the source translation.</li></ul>
+          <ul><li>Approve customer enrolment, payments supported by the relevant management papers, and loans.</li><li>Present and review the society’s financial position.</li><li>Supervise staff performance and consider legal action on overdue loans.</li><li>Maintain the portfolio at risk (PAR) at 0%.</li></ul>
         </article>
         <article>
           <span>MONDAY STAFF MEETINGS</span>
           <p>All bank-society staff attend with the Zonal Audit Secretary and Zonal Coordinator.</p>
           <ul><li>Set work targets for the coming week.</li><li>Review progress from the previous week.</li><li>Guide actions that support the society’s profitability.</li></ul>
+        </article>
+        <article>
+          <span>FORTNIGHTLY MEETINGS</span>
+          <p>Held every two weeks to review society progress, discuss financial activities and share information.</p>
+          <ul><li>Address issues raised by members.</li><li>Exchange ideas and coordinate the societies’ work.</li></ul>
+        </article>
+        <article>
+          <span>WOMEN’S SOCIETY MEETINGS</span>
+          <p>Members discuss savings, loans, business activities and the needs of their communities.</p>
+          <ul><li>Share ideas and discuss common problems.</li><li>Support improvements to living conditions and livelihoods.</li></ul>
+        </article>
+        <article>
+          <span>ZONAL AND FAMILY MEETINGS</span>
+          <p>Zonal representatives and members review progress, share experiences, discuss common issues and bring forward development ideas.</p>
+          <ul><li>Family meetings focus on household needs and family welfare.</li><li>Members discuss ways to improve living conditions with their families.</li></ul>
         </article>
       </div>
     </section>

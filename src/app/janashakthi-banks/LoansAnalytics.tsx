@@ -8,36 +8,59 @@ const percentage = new Intl.NumberFormat('en-LK', { minimumFractionDigits: 2, ma
 
 function LoanTrendChart({ title, unit, values }: { title: string; unit: 'LKR' | '%'; values: { month: string; value: number | null }[] }) {
   const width = 720;
-  const height = 230;
-  const left = 64;
-  const right = 18;
+  const height = 280;
+  const left = 100;
+  const right = 30;
   const top = 18;
-  const bottom = 38;
+  const bottom = 66;
   const chartWidth = width - left - right;
   const chartHeight = height - top - bottom;
+  const categoryCount = values.length;
+  const edgePadding = Math.min(36, chartWidth / Math.max(2, categoryCount * 2));
+  const usableChartWidth = Math.max(chartWidth - edgePadding * 2, 0);
+  const x = (index: number) => left + edgePadding + (categoryCount <= 1 ? usableChartWidth / 2 : index * usableChartWidth / (categoryCount - 1));
+  const barStep = categoryCount > 1 ? usableChartWidth / (categoryCount - 1) : chartWidth;
+  const barWidth = Math.min(38, Math.max(8, barStep * .72));
   const plottedValues = values.filter((item): item is { month: string; value: number } => item.value !== null);
   const data = plottedValues.map(({ value }) => value);
-  const max = data.length ? Math.max(...data) : 0;
+  const max = Math.max(0, ...data);
   const min = unit === '%' ? Math.min(0, ...data) : 0;
   const range = max - min || 1;
-  const x = (index: number) => left + (plottedValues.length <= 1 ? chartWidth / 2 : index * chartWidth / (plottedValues.length - 1));
   const y = (value: number) => top + (max - value) / range * chartHeight;
-  const ticks = [0, 1, 2, 3].map((tick) => max - tick * range / 3);
-  const formatTick = (value: number) => unit === '%' ? `${percentage.format(value)}%` : `LKR ${number.format(value)}`;
+  const ticks = [0, 1, 2, 3, 4].map((step) => max - step * range / 4);
+  const formatFull = (value: number) => unit === '%' ? `${percentage.format(value)}%` : `LKR ${number.format(value)}`;
+  const formatTick = (value: number) => {
+    if (unit === '%') return `${percentage.format(value)}%`;
+    if (Math.abs(value) >= 1_000_000_000) return `LKR ${Number((value / 1_000_000_000).toFixed(1))}B`;
+    if (Math.abs(value) >= 1_000_000) return `LKR ${Number((value / 1_000_000).toFixed(1))}M`;
+    if (Math.abs(value) >= 1_000) return `LKR ${Number((value / 1_000).toFixed(1))}K`;
+    return `LKR ${number.format(value)}`;
+  };
+  const chartMonth = (month: string) => {
+    const [name, year] = month.split(' ');
+    return name && year ? `${name} '${year.slice(-2)}` : month;
+  };
+  const barPath = (index: number, value: number) => {
+    const barX = x(index) - barWidth / 2;
+    const barY = y(value);
+    const base = top + chartHeight;
+    const radius = Math.min(5, barWidth / 2, Math.max(base - barY, 1));
+    return `M ${barX} ${base} L ${barX} ${barY + radius} Q ${barX} ${barY} ${barX + radius} ${barY} L ${barX + barWidth - radius} ${barY} Q ${barX + barWidth} ${barY} ${barX + barWidth} ${barY + radius} L ${barX + barWidth} ${base} Z`;
+  };
   return <article className="loan-trend-card">
     <h3>{title}</h3>
     <div className="loan-trend-data">
-    <div className="loan-trend-scroll">
-      <svg className="loan-trend-chart" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${title} over the last ${values.length} months`}>
-        {ticks.map((tick) => <g key={tick}><line x1={left} x2={width - right} y1={y(tick)} y2={y(tick)} className="loan-trend-grid"/><text x={left - 8} y={y(tick) + 4} textAnchor="end" className="loan-trend-tick">{formatTick(tick)}</text></g>)}
-        {plottedValues.map(({ month, value }, index) => <rect key={`${month}-${index}`} x={x(index) - 14} y={Math.min(y(value), y(0))} width="28" height={Math.max(Math.abs(y(value) - y(0)), 1)} className="loan-trend-bar"><title>{`${month}: ${formatTick(value)}`}</title></rect>)}
-        {plottedValues.map(({ month }, index) => <text key={month} x={x(index)} y={height - 12} textAnchor="middle" className="loan-trend-month">{month}</text>)}
-      </svg>
-    </div>
-    <div className="monthly-trend-table-wrap"><table className="monthly-trend-table"><thead><tr><th scope="col">Month</th><th scope="col">Value</th></tr></thead><tbody>{values.filter((item): item is { month: string; value: number } => item.value !== null).map(({ month, value }) => <tr key={month}><td>{month}</td><td>{formatTick(value)}</td></tr>)}</tbody></table></div>
+      <div className="loan-trend-scroll"><svg className="loan-trend-chart" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${title} over the last ${values.length} months`}>
+        {ticks.map((tick, index) => { const tickY = top + index * chartHeight / 4; return <g key={index}><line x1={left} x2={width - right} y1={tickY} y2={tickY} className="loan-trend-grid"/><text x={left - 10} y={tickY + 4} textAnchor="end" className="loan-trend-tick">{formatTick(tick)}</text></g>; })}
+        {values.map(({ month, value }, index) => value === null ? null : <g key={`${month}-${index}`}><path d={barPath(index, value)} className="loan-trend-bar"><title>{`${month}: ${formatFull(value)}`}</title></path></g>)}
+        {values.map(({ month }, index) => <text key={`month-${month}-${index}`} x={x(index)} y={height - 38} textAnchor="middle" className="loan-trend-month">{chartMonth(month)}</text>)}
+        <text x={(left + width - right) / 2} y={height - 8} textAnchor="middle" className="loan-trend-axis-title">Month</text>
+        <text transform={`translate(19 ${height / 2}) rotate(-90)`} textAnchor="middle" className="loan-trend-axis-title">{unit === 'LKR' ? 'Amount (LKR)' : 'Percentage'}</text>
+      </svg></div>
+      <div className="monthly-trend-table-wrap"><table className="monthly-trend-table"><thead><tr><th scope="col">Month</th><th scope="col">Value</th></tr></thead><tbody>{values.filter((item): item is { month: string; value: number } => item.value !== null).map(({ month, value }) => <tr key={month}><td>{month}</td><td>{formatFull(value)}</td></tr>)}</tbody></table></div>
     </div>
     {!data.length && <p className="loan-trend-empty">No monthly values are available for this period.</p>}
-    <p className="visually-hidden">Monthly values: {values.map(({ month, value }) => `${month}: ${value === null ? 'not reported' : formatTick(value)}`).join('; ')}</p>
+    <p className="visually-hidden">Monthly values: {values.map(({ month, value }) => `${month}: ${value === null ? 'not reported' : formatFull(value)}`).join('; ')}</p>
   </article>;
 }
 
@@ -100,19 +123,20 @@ export default function LoansAnalytics({ reports, branchName }: { reports: Month
 
   return (
     <section className="loans-analytics" aria-labelledby="loans-analytics-title">
-      <div className="loans-heading">
-        <div>
-          <div className="section-label">MONTHLY LENDING · {report.reportMonth}</div>
+      <div className="loans-heading profitability-heading">
+        <div className="profitability-title-block">
           <h2 id="loans-analytics-title">Loans</h2>
+          <span className="profitability-period">{report.reportMonth}</span>
+          <p className="profitability-description">Review reported loan disbursements, outstanding balances and portfolio at risk.</p>
         </div>
-        <div className="loan-filters">
-          {!branchName && <><label className="profit-month-filter">District<select aria-label="Filter loans by district" value={selectedDistrict} onChange={(event) => { setSelectedDistrict(event.target.value); setSelectedDivision('all'); setSelectedBranch('all'); }}><option value="all">All Districts</option>{districts.map((district) => <option key={district}>{district}</option>)}</select></label><label className="profit-month-filter">Division<select aria-label="Filter loans by division" value={selectedDivision} onChange={(event) => { setSelectedDivision(event.target.value); setSelectedBranch('all'); }}><option value="all">All Divisions</option>{divisions.map((division) => <option key={division}>{division}</option>)}</select></label></>}
-          <label className="profit-month-filter">Month
+        <div className="profit-table-filters loan-filters">
+          {!branchName && <><label className="profit-table-filter">District<select aria-label="Filter loans by district" value={selectedDistrict} onChange={(event) => { setSelectedDistrict(event.target.value); setSelectedDivision('all'); setSelectedBranch('all'); }}><option value="all">All Districts</option>{districts.map((district) => <option key={district}>{district}</option>)}</select></label><label className="profit-table-filter">Division<select aria-label="Filter loans by division" value={selectedDivision} onChange={(event) => { setSelectedDivision(event.target.value); setSelectedBranch('all'); }}><option value="all">All Divisions</option>{divisions.map((division) => <option key={division}>{division}</option>)}</select></label></>}
+          <label className="profit-table-filter loan-month-filter">Month
             <select value={report.sourceFile} onChange={(event) => { setSelectedFile(event.target.value); setSelectedBranch('all'); setBranchQuery(''); setBranchDropdownOpen(false); }} aria-label="Filter loan metrics by month">
               {reports.map((item) => <option key={item.sourceFile} value={item.sourceFile}>{item.reportMonth}</option>)}
             </select>
           </label>
-          {!branchName && <div className="loan-branch-filter" ref={branchDropdownRef}>
+          {!branchName && <div className="loan-branch-filter profit-table-filter" ref={branchDropdownRef}>
             <span className="loan-filter-label">Branch</span>
             <button className="loan-branch-trigger" type="button" aria-haspopup="listbox" aria-expanded={branchDropdownOpen} aria-label={`Branch filter: ${selectedBranchData && selectedBranch !== 'all' ? selectedBranchData.name : 'All Branches'}`} onClick={() => { setBranchDropdownOpen((open) => !open); setBranchQuery(''); }}>
               <span>{selectedBranchData && selectedBranch !== 'all' ? selectedBranchData.name : 'All Branches'}</span><span aria-hidden="true">⌄</span>
