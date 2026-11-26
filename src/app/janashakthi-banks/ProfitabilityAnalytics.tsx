@@ -189,7 +189,7 @@ export default function ProfitabilityAnalytics({ reports, summaryOnly = false }:
     const top = Math.min(baseline, endY);
     const bottom = Math.max(baseline, endY);
     const radius = Math.min(5, trendBarWidth / 2, Math.max(bottom - top, 1));
-    if (point.profit >= 0) return `M ${barX} ${bottom} L ${barX} ${top + radius} Q ${barX} ${top} ${barX + radius} ${top} L ${barX + trendBarWidth - radius} ${top} Q ${barX + trendBarWidth} ${top} ${barX + trendBarWidth} ${top + radius} L ${barX + trendBarWidth} ${bottom} Z`;
+    if (point.profit! >= 0) return `M ${barX} ${bottom} L ${barX} ${top + radius} Q ${barX} ${top} ${barX + radius} ${top} L ${barX + trendBarWidth - radius} ${top} Q ${barX + trendBarWidth} ${top} ${barX + trendBarWidth} ${top + radius} L ${barX + trendBarWidth} ${bottom} Z`;
     return `M ${barX} ${top} L ${barX + trendBarWidth} ${top} L ${barX + trendBarWidth} ${bottom - radius} Q ${barX + trendBarWidth} ${bottom} ${barX + trendBarWidth - radius} ${bottom} L ${barX + radius} ${bottom} Q ${barX} ${bottom} ${barX} ${bottom - radius} Z`;
   };
 
@@ -321,7 +321,7 @@ export default function ProfitabilityAnalytics({ reports, summaryOnly = false }:
                 <text x={trendLeft - 10} y={y + 4} textAnchor="end" className="monthly-profit-tick">{formatTrendAxis(value)}</text>
               </g>;
             })}
-            {trendPoints.map((point) => <path key={point.month} d={trendBarPath(point)} className="monthly-profit-bar"><title>{`${point.month.replace('\n', ' ')}: ${money.format(point.profit)}`}</title></path>)}
+            {trendPoints.map((point) => <path key={point.month} d={trendBarPath(point)} className="monthly-profit-bar"><title>{`${point.month.replace('\n', ' ')}: ${money.format(point.profit!)}`}</title></path>)}
             {monthlyTrend.map((point, index) => <text key={`${point.month}-${index}`} x={trendX(index)} y={trendChartHeight - 38} textAnchor="middle" className="monthly-profit-month">{trendMonthLabel(point.month)}</text>)}
             <text x={(trendLeft + trendChartWidth - trendRight) / 2} y={trendChartHeight - 8} textAnchor="middle" className="monthly-profit-axis-title">Month</text>
             <text transform={`translate(19 ${trendChartHeight / 2}) rotate(-90)`} textAnchor="middle" className="monthly-profit-axis-title">Monthly profit</text>
