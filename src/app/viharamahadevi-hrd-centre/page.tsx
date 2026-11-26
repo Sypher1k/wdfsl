@@ -3,7 +3,7 @@ import ContactForm from './ContactForm';
 
 export const metadata: Metadata = {
   title: 'Viharamahadevi Human Resource Development Centre',
-  description: 'Training, conference and accommodation facilities at Mirijjawila, Hambantota.',
+  description: 'Training, conference, accommodation and hospitality facilities at Mirijjawila, Hambantota.',
 };
 
 const services = [
@@ -14,7 +14,7 @@ const services = [
 
 const facilityGroups = [
   { title: 'Accommodation', items: ['Comfortable rooms', 'Clean bathrooms with hot and cold water', 'Short-term and long-term stays', 'A safe environment'] },
-  { title: 'Food and catering', items: ['Nutritious meals', 'Local and international cuisine', 'Breakfast, lunch and dinner', 'Special menus for groups'] },
+  { title: 'Food and catering', items: ['Nutritious and delicious meals', 'Local and international cuisine', 'Breakfast, lunch and dinner', 'Special menus for groups'] },
   { title: 'Lecture halls', items: ['Modern lecture halls', 'Sound systems and projectors', 'Conference and workshop facilities', 'Group meeting spaces'] },
   { title: 'Around the centre', items: ['Vehicle parking', 'Rest and relaxation areas', 'Gardens and open spaces', 'Accommodation for visitors and tourists'] },
 ];
@@ -25,7 +25,7 @@ export default function ViharamahadeviCentrePage() {
       <div className="hrd-hero-inner">
         <p className="hrd-kicker">Women’s Development Federation · Mirijjawila, Hambantota</p>
         <h1>Space to learn.<br/><em>Room to grow.</em></h1>
-        <p className="hrd-lead">A welcoming place for training, conferences and residential programmes, bringing learning, accommodation and hospitality together.</p>
+        <p className="hrd-lead">A comfortable, safe and friendly place for training, conferences and residential programmes, with modern facilities, accommodation and meals together in one place.</p>
         <div className="hrd-actions"><a className="hrd-button" href="#services">Explore the centre <span>↓</span></a><a className="hrd-text-link" href="#contact">Make an enquiry <span>↗</span></a></div>
         <div className="hrd-hero-note"><span>Established 1999</span><i/> <span>Training · Stay · Gather</span></div>
       </div>
@@ -34,13 +34,13 @@ export default function ViharamahadeviCentrePage() {
 
     <section className="hrd-intro hrd-wrap">
       <div><p className="hrd-label">A place with purpose</p><h2>Learning grows<br/>in the right <em>setting.</em></h2></div>
-      <div className="hrd-intro-copy"><p>The Viharamahadevi Human Resource Development Centre is the training centre of the Women’s Development Federation, located in Mirijjawila in Hambantota District. Inaugurated on 27 September 1999 with support from the United States Agency for International Development (USAID), it has grown into a place for organisations and groups to learn, meet and stay.</p><p>We welcome government and non-government organisations, training groups, conferences and visitors with a comfortable, safe and friendly environment.</p></div>
+      <div className="hrd-intro-copy"><p>The Viharamahadevi Human Resource Development Centre is the training centre of the Women’s Development Federation, located in Mirijjawila in Hambantota District. It officially opened on 27 September 1999 with support from the United States Agency for International Development (USAID). The centre began with two meeting halls and a hostel with basic facilities.</p><p>Today, it hosts the centre’s own training programmes as well as programmes conducted by government and non-government organisations. Its 11-member team includes three office staff, two security guards and six other staff members. The centre has remained financially sustainable and profitable each year.</p></div>
     </section>
 
     <section className="hrd-purpose">
       <div className="hrd-wrap hrd-purpose-grid">
         <article><p className="hrd-label">Our vision</p><h2>To become the most outstanding human development centre in Sri Lanka.</h2></article>
-        <article><p className="hrd-label">Our mission</p><p>To contribute to comprehensive human capital development by providing staff of government and non-government organisations with accommodation, meals and a supportive learning and teaching environment to strengthen their capacities across various fields.</p></article>
+        <article><p className="hrd-label">Our mission</p><p>To contribute to the development of comprehensive human capital by providing staff of government and non-government organisations with accommodation, nutritious and delicious meals, and a supportive learning and teaching environment to strengthen their capacities across various fields.</p></article>
       </div>
     </section>
 
@@ -54,8 +54,8 @@ export default function ViharamahadeviCentrePage() {
         <div className="hrd-timeline">
           <article><span>1999</span><div><h3>The centre opens</h3><p>Inaugurated with two meeting halls and a hostel with basic facilities.</p></div></article>
           <article><span>2007</span><div><h3>A larger lecture hall</h3><p>A lecture hall was completed, with capacity for approximately 150 people.</p></div></article>
-          <article><span>2011</span><div><h3>Devi Rest</h3><p>A two-storey building opened with nine air-conditioned rooms and accommodation capacity for 20 people.</p></div></article>
-          <article><span>2017</span><div><h3>Swarnamali Building</h3><p>An air-conditioned lecture hall and six rooms opened, with accommodation capacity for 16 people.</p></div></article>
+          <article><span>2011</span><div><h3>Devi Rest · 5 November</h3><p>A two-storey building opened with nine air-conditioned rooms and accommodation capacity for up to 20 people.</p></div></article>
+          <article><span>2017</span><div><h3>Swarnamali Building · 29 December</h3><p>An air-conditioned lecture hall and six rooms opened, with accommodation capacity for 16 people.</p></div></article>
         </div>
       </div>
     </section>
@@ -65,7 +65,7 @@ export default function ViharamahadeviCentrePage() {
       <div className="hrd-facility-grid">{facilityGroups.map((group, i) => <article key={group.title}><span>0{i + 1}</span><h3>{group.title}</h3><ul>{group.items.map(item => <li key={item}>{item}</li>)}</ul></article>)}</div>
     </section>
 
-    <section className="hrd-location"><div className="hrd-wrap hrd-location-grid"><div><p className="hrd-label">In the heart of Hambantota</p><h2>Make the centre<br/>your <em>starting point.</em></h2></div><div><p>Located close to Hambantota Port, the centre can also provide accommodation for people working in port-related activities. Educational and recreational groups can enjoy comfortable accommodation and meals.</p><p>Nearby places of interest include Hambantota Port, the Bird Park, botanical gardens, hot springs, the coastline of Usangoda, Bundala and Yala National Parks, and historic sites including Kataragama, Kirinda, Sithulpawwa and Mulkirigala.</p></div></div></section>
+    <section className="hrd-location"><div className="hrd-wrap hrd-location-grid"><div><p className="hrd-label">In the heart of Hambantota</p><h2>Make the centre<br/>your <em>starting point.</em></h2></div><div><p>Located close to Hambantota Port, the centre can also provide accommodation for people working in port-related activities. Educational and recreational groups can enjoy comfortable accommodation and meals.</p><p>Nearby places of interest include Hambantota Port, the Bird Park, botanical gardens, hot springs, the scenic coastline of Ussangoda, Bundala and Yala National Parks, and historic sites including Kataragama, Kirinda, Sithulpawwa and Mulkirigala.</p></div></div></section>
 
     <section className="hrd-contact" id="contact"><div className="hrd-wrap"><div className="hrd-contact-heading"><div><p className="hrd-label">Plan your visit</p><h2>We’d be glad<br/>to welcome you.</h2><p>Talk to us about training, accommodation, conferences or group visits.</p></div><address><span>Viharamahadevi Human Resource Development Centre</span><span>100 Feet Road, Mirijjawila,<br/>Hambantota, Sri Lanka</span><a href="tel:0472221286">047-2221286</a><a href="mailto:cviharamahadevi@yahoo.com">cviharamahadevi@yahoo.com</a><span>Facebook: Devi Rest</span></address></div><ContactForm /></div></section>
   </main>;

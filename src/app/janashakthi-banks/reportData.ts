@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { MonthlyReport } from './ProfitabilityAnalytics';
 import { branchSlug } from './branchSlug';
@@ -29,22 +29,35 @@ function parseAmount(raw: string | undefined): number | null {
   return Number.isFinite(amount) ? (negative ? -amount : amount) : null;
 }
 
-function monthOrdinal(file: string) {
-  const match = file.match(/monthly_summary_([a-z]+)_(\d{4})\.csv$/i);
-  const month = match?.[1]?.toLowerCase();
-  const monthIndex = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'].indexOf(month ?? '');
-  return match && monthIndex >= 0 ? Number(match[2]) * 12 + monthIndex : -1;
+const PUBLISHED_REPORT_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS0yxxJEC4fvJn5Ks1LTQCARZbf7COFw2MCefKlgdhS9eIpb78tUFBxqVyOwPqkGvc7xH1M9fbmyTlS';
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+
+function monthOrdinal(month: string, year: number) {
+  const normalizedMonth = month.toLowerCase().trim().split(/\s+/)[0];
+  const monthIndex = MONTHS.indexOf(normalizedMonth ?? '');
+  return monthIndex >= 0 ? year * 12 + monthIndex : -1;
 }
 
-export function readSummaryReports(): MonthlyReport[] {
-  const directory = join(process.cwd(), 'src/data/summary');
-  const files = readdirSync(directory).filter((file) => /^monthly_summary_.+\.csv$/i.test(file))
-    .sort((a, b) => monthOrdinal(b) - monthOrdinal(a) || b.localeCompare(a));
-  if (!files.length) throw new Error(`No monthly summary CSV found in ${directory}`);
+export async function readSummaryReports(): Promise<MonthlyReport[]> {
+  const workbookResponse = await fetch(`${PUBLISHED_REPORT_URL}/pubhtml`, { next: { revalidate: 86_400 } });
+  if (!workbookResponse.ok) throw new Error(`Unable to read published monthly reports (${workbookResponse.status})`);
+  const workbookHtml = await workbookResponse.text();
+  const year = Number(workbookHtml.match(/monthly-reports-(\d{4})/i)?.[1] ?? new Date().getUTCFullYear());
+  const worksheets = [...workbookHtml.matchAll(/items\.push\(\{name:\s*"([^"]+)"[^}]*?gid:\s*"([^"]+)"/g)]
+    .map(([, rawName, gid]) => {
+      const [month = '', tabYear] = rawName.trim().split(/\s+/);
+      return { month, year: Number(tabYear) || year, gid };
+    })
+    .filter(({ month, year: reportYear }) => monthOrdinal(month, reportYear) >= 0);
+  if (!worksheets.length) throw new Error('No monthly tabs were found in the published report workbook.');
 
-  return files.map((sourceFile) => {
-    const lines = readFileSync(join(directory, sourceFile), 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/);
-    const headers = parseCsvLine(lines[0] ?? '');
+  const reports = await Promise.all(worksheets.map(async ({ month, year: reportYear, gid }) => {
+    const sourceFile = `${month.toLowerCase()} ${reportYear}`;
+    const csvResponse = await fetch(`${PUBLISHED_REPORT_URL}/pub?output=csv&gid=${encodeURIComponent(gid)}`, { next: { revalidate: 86_400 } });
+    if (!csvResponse.ok) throw new Error(`Unable to read the ${sourceFile} report tab (${csvResponse.status})`);
+    const csv = (await csvResponse.text()).replace(/^\uFEFF/, '');
+    const lines = csv.split(/\r?\n/);
+    const headers = parseCsvLine(lines[0] ?? '').map((header) => header.trim());
     const column = (name: string) => headers.indexOf(name);
     const branchColumn = column('Bank Association');
     const monthlyProfitColumn = column('Monthly Profit');
@@ -58,7 +71,7 @@ export function readSummaryReports(): MonthlyReport[] {
     const membershipColumns = {
       totalMembers: 'Total Members', savingsMembers: 'Savings Members', activeMembers: 'Active Members', aTypeMembers: 'A-Type Members',
       sharesCompleted: '500 Shares Completed', sharesIncomplete: '500 Shares Incomplete', totalGroups: 'Total Number of Groups', aGroupCount: 'A Group Count',
-      activeGroupCount: 'Active Group Count', inactiveGroupCount: 'Inactive Group Count', aPlusGroupCount: 'A Group Count', totalSocieties: "Total Women's Societies", aSocietyCount: 'A Society Count', bSocietyCount: 'B Society Count',
+      activeGroupCount: 'Active Group Count', inactiveGroupCount: 'Inactive Group Count', aPlusGroupCount: 'A+ Group Count', totalSocieties: "Total Women's Societies", aSocietyCount: 'A Society Count', dSocietyCount: 'D Society Count',
       seniorCitizensSocietyCount: "Senior Citizens' Society Count", seniorCitizenMemberCount: 'Senior Citizen Member Count',
       childrensSocietyCount: "Children's Society Count", childrensSocietyMemberCount: "Children's Society Member Count",
       modelHomeGardenCount: 'Model Home Garden Count', homeGardenDemonstrationCount: 'Home Garden Demonstration Count',
@@ -67,12 +80,10 @@ export function readSummaryReports(): MonthlyReport[] {
     } as const;
     const loanIndexes = Object.fromEntries(Object.entries(loanColumns).map(([key, name]) => [key, column(name)])) as Record<keyof typeof loanColumns, number>;
     const membershipIndexes = Object.fromEntries(Object.entries(membershipColumns).map(([key, name]) => [key, column(name)])) as Record<keyof typeof membershipColumns, number>;
-    // The source CSV repeats “A Group Count”; its second occurrence is the A+ group count.
-    membershipIndexes.aPlusGroupCount = headers.reduce<number[]>((matches, header, index) => header === 'A Group Count' ? [...matches, index] : matches, [])[1] ?? -1;
     const savingsColumn = column('Total Savings Amount');
     const savingsMembersColumn = column('Savings Members');
-    if ([branchColumn, monthlyProfitColumn, ytdProfitColumn, savingsColumn, savingsMembersColumn, ...Object.values(loanIndexes), ...Object.values(membershipIndexes)].some((index) => index < 0)) {
-      throw new Error(`The summary CSV is missing a required column: ${sourceFile}`);
+    if ([branchColumn, monthlyProfitColumn, ytdProfitColumn, savingsColumn, savingsMembersColumn].some((index) => index < 0)) {
+      throw new Error(`The ${sourceFile} report tab is missing a required core column.`);
     }
     const rows = lines.slice(1).filter(Boolean).map(parseCsvLine).filter((row) => row[branchColumn]?.trim() && /^\d+$/.test(row[0]?.trim() ?? ''));
     const sum = (index: number) => {
@@ -105,8 +116,13 @@ export function readSummaryReports(): MonthlyReport[] {
     return {
       branches, loans, savings: { totalSavingsAmount: sum(savingsColumn), savingsMembers: sum(savingsMembersColumn) },
       membership: Object.fromEntries(Object.entries(membershipIndexes).map(([key, index]) => [key, sum(index)])) as MonthlyReport['membership'],
-      reportMonth: sourceFile.replace(/^monthly_summary_/i, '').replace(/\.csv$/i, '').replace(/_/g, ' ').toUpperCase(), sourceFile,
+      reportMonth: `${month.toUpperCase()} ${reportYear}`, sourceFile: `${month.toLowerCase()}_${reportYear}`,
     };
+  }));
+  return reports.sort((a, b) => {
+    const [aMonth, aYear] = a.reportMonth.split(' ');
+    const [bMonth, bYear] = b.reportMonth.split(' ');
+    return monthOrdinal(bMonth, Number(bYear)) - monthOrdinal(aMonth, Number(aYear));
   });
 }
 

@@ -44,7 +44,7 @@ export default function MembershipAnalytics({ reports, branchName }: { reports: 
     ['Active Group Count', membership.activeGroupCount],
     ["Total Women's Societies", membership.totalSocieties],
     ['A Society Count', membership.aSocietyCount],
-    ['B Society Count', membership.bSocietyCount],
+    ['D Society Count', membership.dSocietyCount],
   ] as const;
 
   return (
@@ -87,7 +87,7 @@ export default function MembershipAnalytics({ reports, branchName }: { reports: 
           <strong>{value === null ? 'Data unavailable' : count.format(value)}</strong>
         </article>)}
       </div>
-      <p className="membership-source">Source: {report.sourceFile}. Counts sum the numbered branch rows; blank and dash entries are excluded rather than treated as zero. The CSV repeats the “A Group Count” header; the first occurrence is used.</p>
+      <p className="membership-source">Source: published monthly report ({report.sourceFile}). Counts sum the numbered branch rows; blank and dash entries are excluded rather than treated as zero.</p>
     </section>
   );
 }

@@ -41,7 +41,7 @@ function reportGroups(m: MembershipMetrics): CommunityReportGroup[] {
       ['Active Group Count', m.activeGroupCount], ['Inactive Group Count', m.inactiveGroupCount],
     ] as Metric[], charts: [] },
     { id: 'societies', title: "Women's Society Network & Classification", metrics: [
-      ["Total Women's Societies", m.totalSocieties], ['A Society Count', m.aSocietyCount], ['B Society Count', m.bSocietyCount],
+      ["Total Women's Societies", m.totalSocieties], ['A Society Count', m.aSocietyCount], ['D Society Count', m.dSocietyCount],
     ] as Metric[], charts: [] },
   ];
 }

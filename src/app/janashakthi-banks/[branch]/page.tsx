@@ -29,7 +29,7 @@ export default async function BankBranchPage({ params }: { params: Promise<{ bra
   const amountFormat = new Intl.NumberFormat('en-LK', { maximumFractionDigits: 2 });
   const quantityFormat = new Intl.NumberFormat('en-LK', { maximumFractionDigits: 0 });
 
-  const reports = readSummaryReports().map((report) => {
+  const reports = (await readSummaryReports()).map((report) => {
     const branch = report.branches.find((item) => item.name.toLowerCase() === branchName.toLowerCase());
     return branch ? { ...report, branches: [branch], loans: branch.loans, savings: branch.savings, membership: branch.membership } : { ...report, branches: [], loans: { ...report.loans, outstandingLoanAmount: null, numberOfBorrowers: null, monthlyLoanDisbursement: null, monthlyBorrowerCount: null, atRiskLoanAmount: null, parPercentage: null, totalArrearsLoanAmount: null, numberOfArrearsBorrowers: null }, savings: { totalSavingsAmount: null, savingsMembers: null }, membership: Object.fromEntries(Object.keys(report.membership).map((key) => [key, null])) as typeof report.membership };
   });

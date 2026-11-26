@@ -42,7 +42,7 @@ export type MembershipMetrics = {
   inactiveGroupCount: number | null;
   totalSocieties: number | null;
   aSocietyCount: number | null;
-  bSocietyCount: number | null;
+  dSocietyCount: number | null;
   seniorCitizensSocietyCount: number | null;
   seniorCitizenMemberCount: number | null;
   childrensSocietyCount: number | null;

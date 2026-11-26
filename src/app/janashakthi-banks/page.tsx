@@ -20,7 +20,7 @@ const societyObjectives = [
 ];
 
 const savingsProducts = [
-  ['Member shares', '4%', 'Calculated annually and credited to the account. The source also states that a 25% dividend is payable when profit exceeds LKR 100,000.'],
+  ['Member shares', '4%', 'Calculated annually and credited to the account. A 25% dividend is payable when profit exceeds LKR 100,000.'],
   ['Member deposits', '3%', 'Calculated quarterly and credited half-yearly.'],
   ['Group deposits', '3%', 'Calculated quarterly and credited half-yearly.'],
   ['Amma deposits (voluntary)', '3%', 'Calculated quarterly and credited half-yearly.'],
@@ -34,23 +34,23 @@ const loanProducts = [
   ['2', 'Business loan', '50,000', '500,000', '1–5 years', '24%; reducing-balance method', '3% to 1%'],
   ['3', 'Housing loan', '100,000*', '300,000', '3–4 years', '24%; reducing-balance method', '3%'],
   ['4', 'Super loan', '50,000', '100,000', '3 years', '24%; reducing-balance method', '1.5% to 1%'],
-  ['5', 'Sanitation loan', '7,500', '25,000', '6 months–2 years', '24%; reducing-balance method', 'Not clearly shown'],
-  ['6', 'Savings loan', 'Up to 90% of savings', '—', '1–3 years', 'Reducing-balance method; rate unclear', 'Not clearly shown'],
-  ['7', 'Festival loan (staff)', '—', '35,000', '10 months', '6%; reducing-balance method', 'Not clearly shown'],
+  ['5', 'Sanitation loan', '7,500', '25,000', '6 months–2 years', '24%; reducing-balance method', '—'],
+  ['6', 'Savings loan', 'Up to 90% of savings', '—', '1–3 years', '—', '—'],
+  ['7', 'Festival loan (staff)', '—', '35,000', '10 months', '6%; reducing-balance method', '—'],
   ['8', 'Festival loan (member)', '—', '35,000', '10 months', '6%; reducing-balance method', '2%'],
-  ['9', 'Motorcycle loan (staff)', '—', '400,000', '5 years', '13%; reducing-balance method', 'Not clearly shown'],
-  ['10', 'Motorcycle loan (member)', '—', '400,000', '5 years', '24%; reducing-balance method', 'Not clearly shown'],
-  ['11', 'Amma housing loan', '20,000', '300,000', '1–5 years', '24%; reducing-balance method', 'Not clearly shown'],
+  ['9', 'Motorcycle loan (staff)', '—', '400,000', '5 years', '13%; reducing-balance method', '—'],
+  ['10', 'Motorcycle loan (member)', '—', '400,000', '5 years', '24%; reducing-balance method', '—'],
+  ['11', 'Amma housing loan', '20,000', '300,000', '1–5 years', '24%; reducing-balance method', '—'],
   ['12', 'Education loan (computer)', '—', '250,000', '5 years', '24%; reducing-balance method', '1%'],
   ['13', 'Education loan (school equipment)', '—', '300,000', '1 year', '24%; reducing-balance method', '1%'],
-  ['14', 'Mobile phone loan (staff)', '—', '300,000', '1 year', '24%; reducing-balance method', 'Not clearly shown'],
-  ['15', 'Spectacles loan (staff)', '—', '10,000', '10 months', '13%; reducing-balance method', 'Not clearly shown'],
-  ['16', 'Bicycle loan (staff)', '—', '500,000', '3 years', '24%; reducing-balance method', 'Not clearly shown'],
+  ['14', 'Mobile phone loan (staff)', '—', '300,000', '1 year', '24%; reducing-balance method', '—'],
+  ['15', 'Spectacles loan (staff)', '—', '10,000', '10 months', '13%; reducing-balance method', '—'],
+  ['16', 'Bicycle loan (staff)', '—', '500,000', '3 years', '24%; reducing-balance method', '—'],
 ] as const;
 
-export default function BankPage() {
+export default async function BankPage() {
   const regions = new Map<string, { district: string; division: string }>(readBranches().map(({ name, district, division }) => [name, { district, division }]));
-  const profitabilityReports = readSummaryReports().map((report) => ({
+  const profitabilityReports = (await readSummaryReports()).map((report) => ({
     ...report,
     branches: report.branches.map((branch) => ({ ...branch, ...regions.get(branch.name) })),
   }));
@@ -129,31 +129,31 @@ export default function BankPage() {
       <section className="bank-source-block bank-profit-definition">
         <div className="section-label">04 / PROFITS</div>
         <h2>Profit after <em>expenses and audit.</em></h2>
-        <p>The translation defines “profits” as the surplus remaining after all expenses have been paid, following a half-yearly or annual audit.</p>
+        <p>Profit is the surplus remaining after all expenses have been paid, following a half-yearly or annual audit.</p>
       </section>
 
       <section className="bank-source-block">
         <div className="section-label">05 / SAVINGS PRODUCTS</div>
         <h2>Saving through the <em>Bank Society.</em></h2>
         <div className="table-wrap bank-source-table"><table><thead><tr><th scope="col">Savings type</th><th scope="col">Annual interest rate</th><th scope="col">Interest calculation / crediting</th></tr></thead><tbody>{savingsProducts.map(([name, rate, terms]) => <tr key={name}><th scope="row">{name}</th><td>{rate}</td><td>{terms}</td></tr>)}</tbody></table></div>
-        <p className="source-note">Rates, dividend and payment terms are reproduced from the supplied translation. Confirm current terms with WDF before relying on them as current products or offers.</p>
+        <p className="source-note">For current rates, dividends and payment terms, contact WDF.</p>
       </section>
 
       <section className="bank-source-block">
         <div className="section-label">06 / LOAN PRODUCTS</div>
-        <h2>Loan types and <em>translated terms.</em></h2>
-        <p>The table below follows the loan types and terms in the source. Dashes and “Not clearly shown” preserve values that were missing or unclear in the original table.</p>
+        <h2>Loan types and <em>terms.</em></h2>
+        <p>The table summarizes loan amounts, repayment periods, interest rates and annual loan-insurance contributions. Contact WDF to confirm current terms and availability.</p>
         <div className="table-wrap bank-source-table bank-loan-product-table"><table><thead><tr><th scope="col">No.</th><th scope="col">Loan type</th><th scope="col">Minimum (LKR)</th><th scope="col">Maximum (LKR)</th><th scope="col">Repayment period</th><th scope="col">Interest rate / method</th><th scope="col">Annual loan-insurance contribution</th></tr></thead><tbody>{loanProducts.map(([number, name, minimum, maximum, period, rate, insurance]) => <tr key={number}><td>{number}</td><th scope="row">{name}</th><td>{minimum}</td><td>{maximum}</td><td>{period}</td><td>{rate}</td><td>{insurance}</td></tr>)}</tbody></table></div>
-        <p className="source-note">The source’s housing-loan minimum appears to be LKR 100,000, though its printed number formatting is inconsistent. Confirm this figure. The source also states a LKR 500,000 revolving-loan limit; confirm its intended interpretation. Some original table cells were misaligned or incomplete, so unclear values have not been inferred.</p>
+        <p className="source-note">Contact WDF to confirm the minimum housing-loan amount and the revolving-loan limit.</p>
       </section>
 
       <section className="bank-source-block bank-loan-conditions">
         <div className="section-label">07 / MEMBER LOAN CONDITIONS</div>
         <h2>Conditions for <em>member borrowing.</em></h2>
-        <p>The source lists the following conditions for issuing loans to members:</p>
-        <ul><li>Required share capital, deposits and group funds for the relevant loan amount must be fully in place.</li><li>The relevant business must be operating, and the member must have alternative income sources.</li><li>The applicant must be an A-grade member and an A-grade borrower.</li><li>The member must participate in her women’s society and small group.</li><li>The member’s total revolving loan balance must remain within the LKR 500,000 limit stated in the source.</li></ul>
+        <p>Members applying for a loan should meet the following conditions:</p>
+        <ul><li>Required share capital, deposits and group funds for the relevant loan amount must be fully in place.</li><li>The relevant business must be operating, and the member must have alternative income sources.</li><li>The applicant must be an A-grade member and an A-grade borrower.</li><li>The member must participate in her women’s society and small group.</li><li>The member’s total revolving loan balance must remain within the LKR 500,000 limit.</li></ul>
       </section>
-      <p className="bank-source-disclaimer">All savings rates, loan amounts, interest rates, insurance contributions, dividend statements and eligibility terms above are reproduced from the supplied Bank Development translation. Confirm current policies and terms with the Women’s Development Federation before making financial decisions.</p>
+      <p className="bank-source-disclaimer">Rates, amounts, contributions and eligibility may change. Contact the Women’s Development Federation to confirm current terms before applying.</p>
     </div>
     <ProfitabilityAnalytics reports={profitabilityReports} />
     <LoansAnalytics reports={profitabilityReports} />

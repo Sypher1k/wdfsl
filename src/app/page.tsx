@@ -7,8 +7,10 @@ import { readSummaryReports } from './janashakthi-banks/reportData';
 const amount = new Intl.NumberFormat('en-LK', { maximumFractionDigits: 0 });
 const percentage = new Intl.NumberFormat('en-LK', { maximumFractionDigits: 2 });
 
-export default function HomePage() {
- const reports = readSummaryReports();
+export const revalidate = 86_400;
+
+export default async function HomePage() {
+ const reports = await readSummaryReports();
  const latestReport = reports[0];
  const latestYear = Number(latestReport?.reportMonth.split(' ').pop());
  const ytdReports = reports.filter((report) => Number(report.reportMonth.split(' ').pop()) === latestYear);
