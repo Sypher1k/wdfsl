@@ -3,11 +3,11 @@ export const programs = [
   ['02','Women’s Empowerment','Building women’s economic and social capacity through savings, training, leadership and community action.'],
   ['03','Social Development','Community initiatives addressing wellbeing, rights, awareness, family resilience and participation.'],
   ['04','Micro Insurance','Insurance and protection mechanisms documented through the Federation’s annual reporting.'],
-  ['05','Youth Empowerment','Deavi youth societies, leadership, counselling, health awareness, savings and vocational pathways.'],
-  ['06','Children’s Programs','Children’s societies supporting leadership, creativity, savings, reading and awareness.'],
-  ['07','Senior Citizens','Societies that strengthen social connection, participation and recognition of older people.'],
-  ['08','Entrepreneurship','Training and support for small businesses, agriculture, food production and handicrafts.'],
-  ['09','Special Projects','Community projects covering substance-abuse prevention, home gardens, women’s rights and more.'],
+  ['05','Special Projects','Community projects covering substance-abuse prevention, home gardens, women’s rights and more.'],
+  ['06','Youth Empowerment','Deavi youth societies, leadership, counselling, health awareness, savings and vocational pathways.'],
+  ['07','Children’s Programs','Children’s societies supporting leadership, creativity, savings, reading and awareness.'],
+  ['08','Senior Citizens','Societies that strengthen social connection, participation and recognition of older people.'],
+  ['09','Entrepreneurship','Training and support for small businesses, agriculture, food production and handicrafts.'],
   ['10','Training Centre & Devi Rest','A dedicated area for training and human development, presented only from documented information.'],
 ] as const;
 

@@ -1,0 +1,4 @@
+Boundary data: geoBoundaries v6, Sri Lanka ADM2 and ADM3, represented 2020.
+Primary sources: OCHA ROAP and Survey Department of Sri Lanka.
+License: Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO).
+The geometry is simplified and projected for the homepage map.

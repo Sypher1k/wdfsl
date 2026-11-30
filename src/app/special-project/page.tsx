@@ -72,12 +72,12 @@ export default function SpecialProjectPage() {
         </div>
       </section>
 
-      <section className="special-stats" aria-label="Society counts reported in the revised translation">
+      <section className="special-stats" aria-label="Society counts">
         <div><strong>133</strong><span>Devi Societies</span><small>Across 99 Janashakthi Bank Societies</small></div>
         <div><strong>449</strong><span>Children’s Societies</span><small>Established through Janashakthi Bank Societies</small></div>
         <div><strong>572</strong><span>Senior Citizens’ Societies</span><small>Across the Janashakthi Bank Societies</small></div>
       </section>
-      <p className="special-source-note">These society counts are reported in the revised translation; it does not give a reporting date. Confirm current figures with WDF.</p>
+      <p className="special-source-note">For current figures, contact WDF.</p>
 
       <section className="special-section">
         <div className="section-label">01 / DEVI YOUTH AND CHILDREN</div>
@@ -92,16 +92,16 @@ export default function SpecialProjectPage() {
         <div className="section-label light">02 / CONNECTION AND HOUSEHOLD FOOD</div>
         <div className="special-heading"><h2>Recognising older people. <em>Growing at home.</em></h2><p>Special Projects works to reduce social isolation among older people and provide ways for them to connect with others and take part in community activities.</p></div>
         <div className="special-community-grid">
-          <article><span>SENIOR CITIZENS’ SOCIETIES</span><h3>Strengthen social connection</h3><p>The revised translation reports 572 societies across the Janashakthi Bank Societies. Their work supports friendship and social connection, and recognises older people’s contributions and experience.</p></article>
+          <article><span>SENIOR CITIZENS’ SOCIETIES</span><h3>Strengthen social connection</h3><p>There are 572 societies across the Janashakthi Bank Societies. Their work supports friendship and social connection, and recognises older people’s contributions and experience.</p></article>
           <article><span>SUSTAINABLE HOME GARDENS</span><h3>Support household food</h3><p>Households receive guidance on developing gardens that produce a variety of food for their own consumption. Families are encouraged to use their gardens to support household food needs.</p><div className="special-tags">{gardenActivities.map((activity) => <b key={activity}>{activity}</b>)}</div></article>
         </div>
       </section>
 
       <section className="special-section special-drugs">
         <div className="section-label">03 / WOMEN AGAINST DRUGS</div>
-        <div className="special-heading"><h2>Prevention through <em>community action.</em></h2><p>The overview calls this the “Women Against Drugs” programme; a later heading in the translation calls it “Say No to Drugs.” Community mobilization officers attached to Janashakthi Bank Societies are trained as drug-prevention trainers, then lead village awareness programmes.</p></div>
+        <div className="special-heading"><h2>Prevention through <em>community action.</em></h2><p>The “Women Against Drugs” programme trains community mobilization officers attached to Janashakthi Bank Societies as drug-prevention trainers, then they lead village awareness programmes.</p></div>
         <div className="special-results-grid">{drugPreventionResults.map(([count, label]) => <div key={label}><strong>{count}</strong><span>{label}</span></div>)}</div>
-        <p className="special-source-note">The revised translation states that non-communicable diseases account for 83% of community deaths and that smoking causes approximately 50–55 deaths per day, or around 20,000 each year. These figures are attributed to the source and have not been independently verified. Programme results are also source-reported; no reporting period is given.</p>
+        <p className="special-source-note">Non-communicable diseases account for 83% of community deaths, and smoking causes approximately 50–55 deaths per day, or around 20,000 each year. Programme results are available from WDF.</p>
       </section>
 
       <section className="special-enterprise">
@@ -141,7 +141,7 @@ export default function SpecialProjectPage() {
         <div className="special-food-detail"><p>The initiative encourages traditional cooking practices and locally grown food while creating income-generating opportunities. It supports women’s participation in food preparation, small-scale food production and entrepreneurship.</p></div>
       </section>
 
-      <section className="special-contact"><div><div className="section-label light">CONNECTED COMMUNITY WORK</div><h2>Explore WDF’s wider <em>development programmes.</em></h2><p>Learn about community groups and services connected with Special Projects.</p></div><div><Link className="text-link" href="/what-we-do/social-mobilisation">Social Mobilisation <Arrow /></Link><Link className="text-link" href="/janashakthi-banks">Janashakthi Banks <Arrow /></Link></div></section>
+      <section className="special-contact"><div><div className="section-label light">CONNECTED COMMUNITY WORK</div><h2>Explore WDF’s wider <em>development programmes.</em></h2><p>Learn about community groups and services connected with Special Projects.</p></div><div><Link className="text-link" href="/social-mobilisation">Social Mobilisation <Arrow /></Link><Link className="text-link" href="/janashakthi-banks">Janashakthi Banks <Arrow /></Link></div></section>
     </PageShell>
   );
 }

@@ -87,7 +87,6 @@ export default function MembershipAnalytics({ reports, branchName }: { reports: 
           <strong>{value === null ? 'Data unavailable' : count.format(value)}</strong>
         </article>)}
       </div>
-      <p className="membership-source">Source: published monthly report ({report.sourceFile}). Counts sum the numbered branch rows; blank and dash entries are excluded rather than treated as zero.</p>
     </section>
   );
 }

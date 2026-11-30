@@ -71,7 +71,6 @@ export default async function BankBranchPage({ params }: { params: Promise<{ bra
           <strong>{value === null ? (kind === 'amount' ? 'LKR 0' : '0') : kind === 'amount' ? `LKR ${amountFormat.format(value)}` : quantityFormat.format(value)}</strong>
         </article>)}</div>}
       </> : <p className="insurance-ytd-empty">No year to date insurance data is available for this branch.</p>}
-      <p className="insurance-ytd-source">Source: insurance_report_ytd.csv</p>
     </section>
 
   </PageShell>;

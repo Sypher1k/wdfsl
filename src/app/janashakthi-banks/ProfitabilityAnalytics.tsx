@@ -374,7 +374,6 @@ export default function ProfitabilityAnalytics({ reports, summaryOnly = false }:
           </table></div>
         </section>}
       </section>}
-      <p className="profitability-source">Source: {sourceFile}. {summaryOnly ? '“Monthly Profit” powers the profit summary.' : '“Monthly Profit” powers the monthly summary and chart; “Profit to Date” powers the year-to-date summary and branch table.'} Summary rows are excluded. Figures are shown as recorded; currency is not specified in the source.</p>
     </section>
   );
 }

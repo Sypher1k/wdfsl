@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const links = [
   ['Home','/'], ['About Us','/about'], ['What We Do','/what-we-do'], ['Janashakthi Banks','/janashakthi-banks'],
@@ -14,10 +14,19 @@ const links = [
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  return <header className={`nav ${open ? 'open' : ''}`}>
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const updateScrolled = () => setScrolled(window.scrollY > 0);
+    updateScrolled();
+    window.addEventListener('scroll', updateScrolled, { passive: true });
+    return () => window.removeEventListener('scroll', updateScrolled);
+  }, []);
+
+  return <header className={`nav ${scrolled ? 'scrolled' : ''} ${open ? 'open' : ''}`}>
     <div className="nav-inner">
       <Link className="brand" href="/" onClick={() => setOpen(false)}>
-      <Image src="/images/hwdf_logo.png" alt="Women’s Development Federation" width={76} height={76} unoptimized priority />
+      <Image src="/images/hwdf_logo.png" alt="Women’s Development Federation" width={99} height={99} unoptimized priority />
       </Link>
       <nav aria-label="Primary navigation">
         {links.map(([label, href]) => <Link key={href} href={href} className={pathname === href || (href !== '/' && pathname.startsWith(`${href}/`)) ? 'active' : ''} onClick={() => setOpen(false)}>{label}</Link>)}

@@ -1,4 +1,4 @@
-import SpecialProjectPage from '../what-we-do/special-project/page';
+import SpecialProjectPage from '../special-project/page';
 
 export const metadata = {
   title: 'Special Project',

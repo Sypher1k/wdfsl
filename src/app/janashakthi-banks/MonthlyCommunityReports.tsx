@@ -80,6 +80,5 @@ export default function MonthlyCommunityReports({ reports }: { reports: MonthlyR
         <h4>{group.title}</h4><MetricCards metrics={group.metrics(report.membership)} />
       </article>)}</div>
     </section>
-    <p className="community-report-source">Source: <span>{report.sourceFile}</span>. Blank and dash entries are shown as zero.</p>
   </section>;
 }

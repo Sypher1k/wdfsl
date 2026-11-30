@@ -153,7 +153,6 @@ export default function SavingsAnalytics({ reports, branchName }: { reports: Mon
         <article className="savings-metric"><span>Savings Members</span><strong>{metrics.savingsMembers === null ? 'Data unavailable' : number.format(metrics.savingsMembers)}</strong></article>
       </div>
       <SavingsTrend values={trendValues} />
-      <p className="savings-source">Source: {report.sourceFile}. All-branch totals sum reported branch values; blank and dash entries are excluded rather than treated as zero. Currency is not specified in the source.</p>
     </section>
   );
 }

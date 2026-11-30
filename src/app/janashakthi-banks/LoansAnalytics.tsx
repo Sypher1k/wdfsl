@@ -170,7 +170,6 @@ export default function LoansAnalytics({ reports, branchName }: { reports: Month
         <LoanTrendChart title="Monthly Loan Disbursement" unit="LKR" values={branchTrendValues('monthlyLoanDisbursement')} />
         <LoanTrendChart title="PAR Percentage" unit="%" values={branchTrendValues('parPercentage')} />
       </div>}
-      <p className="loans-source">Source: {report.sourceFile}. All-branch totals sum reported branch values; blank and dash entries are excluded rather than treated as zero. PAR is calculated as reported At-Risk Loan Amount divided by reported Outstanding Loan Amount because the CSV PAR values are rounded.</p>
     </section>
   );
 }

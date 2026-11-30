@@ -49,6 +49,5 @@ export default function InsuranceYtdSummary({ branches }: { branches: InsuranceB
         <span>{label}</span><strong>{kind === 'amount' ? `LKR ${amountFormat.format(value ?? 0)}` : quantityFormat.format(value ?? 0)}</strong>
       </article>)}</div>}
     </> : <p className="insurance-ytd-empty">No year to date insurance data is available for this selection.</p>}
-    <p className="insurance-ytd-source">Source: insurance_report_ytd.csv</p>
   </section>;
 }
