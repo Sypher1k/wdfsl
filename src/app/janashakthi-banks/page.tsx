@@ -56,17 +56,10 @@ export default async function BankPage() {
   }));
   return <PageShell label="JANASHAKTHI BANKS" image={{ src: '/images/wdf-img-4.jpeg', alt: 'Women gathered around records at a community banking meeting' }} title={<>Community finance, <em>built from within.</em></>}>
     <section className="bank-governance">
-      <div className="section-label">01 / GOVERNANCE AND OPERATIONS</div>
+      <div className="section-label">GOVERNANCE AND OPERATIONS</div>
       <div className="bank-governance-intro">
         <h2>Local responsibility.<br /><em>Shared purpose.</em></h2>
         <p>The Women’s Development Federation delegates operational authority and responsibility to Janashakthi Bank Societies at rural and regional levels. This enables the Federation’s vision, mission, objectives and activities to be carried out in local communities. WDF works towards its objectives by empowering families through the activities of Janashakthi Bank Societies.</p>
-      </div>
-      <div className="bank-meeting-grid">
-        <article><span>01</span><b>Board of Management</b><small>Meets every two weeks</small></article>
-        <article><span>02</span><b>Monday meetings</b><small>Weekly staff planning and review</small></article>
-        <article><span>03</span><b>Fortnightly meetings</b><small>Regular operational review</small></article>
-        <article><span>04</span><b>Women’s Society meetings</b><small>Member and society coordination</small></article>
-        <article><span>05</span><b>Zonal and family meetings</b><small>Regional and household connection</small></article>
       </div>
       <div className="bank-governance-detail">
         <article>
@@ -98,14 +91,13 @@ export default async function BankPage() {
     </section>
     <div className="bank-source-sections">
       <section className="bank-source-block">
-        <div className="section-label">02 / SOCIETY OBJECTIVES</div>
+        <div className="section-label">SOCIETY OBJECTIVES</div>
         <h2>Economic strength with <em>social purpose.</em></h2>
-        <p>Article 5 of the Janashakthi Bank Society by-laws, under Article 12 of the Women’s Development Federation constitution, sets out these objectives:</p>
         <div className="bank-objective-grid">{societyObjectives.map((objective, index) => <div key={objective}><span>{String(index + 1).padStart(2, '0')}</span><b>{objective}</b></div>)}</div>
       </section>
 
       <section className="bank-source-block bank-member-capital">
-        <div className="section-label">03 / MEMBERSHIP AND CAPITAL</div>
+        <div className="section-label">MEMBERSHIP AND CAPITAL</div>
         <div className="bank-source-two-col">
           <article><h2>Becoming a <em>member.</em></h2>
             <ul>
@@ -126,21 +118,15 @@ export default async function BankPage() {
         </div>
       </section>
 
-      <section className="bank-source-block bank-profit-definition">
-        <div className="section-label">04 / PROFITS</div>
-        <h2>Profit after <em>expenses and audit.</em></h2>
-        <p>Profit is the surplus remaining after all expenses have been paid, following a half-yearly or annual audit.</p>
-      </section>
-
       <section className="bank-source-block">
-        <div className="section-label">05 / SAVINGS PRODUCTS</div>
+        <div className="section-label">SAVINGS PRODUCTS</div>
         <h2>Saving through the <em>Bank Society.</em></h2>
         <div className="table-wrap bank-source-table"><table><thead><tr><th scope="col">Savings type</th><th scope="col">Annual interest rate</th><th scope="col">Interest calculation / crediting</th></tr></thead><tbody>{savingsProducts.map(([name, rate, terms]) => <tr key={name}><th scope="row">{name}</th><td>{rate}</td><td>{terms}</td></tr>)}</tbody></table></div>
         <p className="source-note">For current rates, dividends and payment terms, contact WDF.</p>
       </section>
 
       <section className="bank-source-block">
-        <div className="section-label">06 / LOAN PRODUCTS</div>
+        <div className="section-label">LOAN PRODUCTS</div>
         <h2>Loan types and <em>terms.</em></h2>
         <p>The table summarizes loan amounts, repayment periods, interest rates and annual loan-insurance contributions. Contact WDF to confirm current terms and availability.</p>
         <div className="table-wrap bank-source-table bank-loan-product-table"><table><thead><tr><th scope="col">No.</th><th scope="col">Loan type</th><th scope="col">Minimum (LKR)</th><th scope="col">Maximum (LKR)</th><th scope="col">Repayment period</th><th scope="col">Interest rate / method</th><th scope="col">Annual loan-insurance contribution</th></tr></thead><tbody>{loanProducts.map(([number, name, minimum, maximum, period, rate, insurance]) => <tr key={number}><td>{number}</td><th scope="row">{name}</th><td>{minimum}</td><td>{maximum}</td><td>{period}</td><td>{rate}</td><td>{insurance}</td></tr>)}</tbody></table></div>
@@ -148,17 +134,19 @@ export default async function BankPage() {
       </section>
 
       <section className="bank-source-block bank-loan-conditions">
-        <div className="section-label">07 / MEMBER LOAN CONDITIONS</div>
+        <div className="section-label">MEMBER LOAN CONDITIONS</div>
         <h2>Conditions for <em>member borrowing.</em></h2>
         <p>Members applying for a loan should meet the following conditions:</p>
         <ul><li>Required share capital, deposits and group funds for the relevant loan amount must be fully in place.</li><li>The relevant business must be operating, and the member must have alternative income sources.</li><li>The applicant must be an A-grade member and an A-grade borrower.</li><li>The member must participate in her women’s society and small group.</li><li>The member’s total revolving loan balance must remain within the LKR 500,000 limit.</li></ul>
       </section>
       <p className="bank-source-disclaimer">Rates, amounts, contributions and eligibility may change. Contact the Women’s Development Federation to confirm current terms before applying.</p>
     </div>
-    <ProfitabilityAnalytics reports={profitabilityReports} />
-    <LoansAnalytics reports={profitabilityReports} />
-    <SavingsAnalytics reports={profitabilityReports} />
-    <MembershipAnalytics reports={profitabilityReports} />
+    <div className="bank-analytics-card-scope">
+      <ProfitabilityAnalytics reports={profitabilityReports} />
+      <LoansAnalytics reports={profitabilityReports} />
+      <SavingsAnalytics reports={profitabilityReports} />
+      <MembershipAnalytics reports={profitabilityReports} />
+    </div>
     <BranchDirectory />
   </PageShell>;
 }
