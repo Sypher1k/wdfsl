@@ -51,9 +51,11 @@ export default async function BankBranchPage({ params }: { params: Promise<{ bra
         <iframe title={`Map to ${branchName} branch`} src={`https://maps.google.com/maps?q=${encodeURIComponent(`${branchName}, Sri Lanka`)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
       </div>
     </section>
-    <ProfitabilityAnalytics reports={reports} summaryOnly />
-    <LoansAnalytics reports={reports} branchName={branchName} />
-    <SavingsAnalytics reports={reports} branchName={branchName} />
+    <div className="branch-selected-stats">
+      <ProfitabilityAnalytics reports={reports} summaryOnly />
+      <LoansAnalytics reports={reports} branchName={branchName} />
+      <SavingsAnalytics reports={reports} branchName={branchName} />
+    </div>
     <MonthlyCommunityReports reports={reports} />
     <section className="insurance-ytd" aria-labelledby="insurance-ytd-title">
       <div className="section-label">YEAR TO DATE</div>

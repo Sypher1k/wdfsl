@@ -12,8 +12,8 @@ type CommunityReportGroup = {
   charts: { title: string; items: Metric[] }[];
 };
 
-function MetricCards({ metrics }: { metrics: Metric[] }) {
-  return <div className="community-report-metrics">{metrics.map(([label, value]) => <article className="community-report-metric" key={label}>
+function MetricCards({ metrics, columns }: { metrics: Metric[]; columns?: 5 | 6 }) {
+  return <div className={`community-report-metrics${columns ? ` community-report-metrics-${columns}` : ''}`}>{metrics.map(([label, value]) => <article className="community-report-metric" key={label}>
     <span>{label}</span><strong>{count.format(value ?? 0)}</strong>
   </article>)}</div>;
 }
@@ -71,7 +71,7 @@ export default function MonthlyCommunityReports({ reports }: { reports: MonthlyR
     <p className="community-report-period">Showing {report.reportMonth} performance for this branch.</p>
     {groups.map((group, index) => <section className="community-report-group" key={group.id} aria-labelledby={`community-report-${group.id}`}>
       <div className="community-report-group-heading"><span>0{index + 1}</span><h3 id={`community-report-${group.id}`}>{group.title}</h3></div>
-      <MetricCards metrics={group.metrics} />
+      <MetricCards metrics={group.metrics} columns={group.id === 'membership' ? 6 : group.id === 'groups' ? 5 : undefined} />
       {group.charts.length > 0 && <div className="community-report-charts">{group.charts.map((chart) => <BarChart key={chart.title} {...chart} />)}</div>}
     </section>)}
     <section className="community-report-group" aria-labelledby="community-report-welfare">

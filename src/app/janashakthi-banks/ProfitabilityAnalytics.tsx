@@ -312,16 +312,18 @@ export default function ProfitabilityAnalytics({ reports, summaryOnly = false }:
           <div><h3 id="monthly-profit-trend-title">Monthly profit · last 12 months</h3><p>Branch monthly profit over time</p></div>
         </div>
         {trendValues.length > 0 ? <div className="monthly-trend-data has-values-table">
-          <div className="monthly-profit-chart-wrap"><svg className="monthly-profit-chart" viewBox={`0 0 ${trendChartWidth} ${trendChartHeight}`} role="img" aria-label="Bar graph of monthly profit for the last 12 months">
+          <div className="monthly-profit-chart-wrap"><svg className="monthly-profit-chart branch-monthly-profit-chart" viewBox={`0 0 ${trendChartWidth} ${trendChartHeight}`} role="img" aria-label="Bar graph of monthly profit for the last 12 months">
             {[0, 1, 2, 3, 4].map((step) => {
               const y = trendTop + step * trendPlotHeight / 4;
               const value = trendMax - step * trendRange / 4;
               return <g key={step}>
-                <line x1={trendLeft} x2={trendChartWidth - trendRight} y1={y} y2={y} className="monthly-profit-gridline" />
-                <text x={trendLeft - 10} y={y + 4} textAnchor="end" className="monthly-profit-tick">{formatTrendAxis(value)}</text>
+                {Math.abs(value) > Number.EPSILON && <line x1={trendLeft} x2={trendChartWidth - trendRight} y1={y} y2={y} className="monthly-profit-gridline" />}
+                {Math.abs(value) > Number.EPSILON && <text x={trendLeft - 10} y={y + 4} textAnchor="end" className="monthly-profit-tick">{formatTrendAxis(value)}</text>}
               </g>;
             })}
-            {trendPoints.map((point) => <path key={point.month} d={trendBarPath(point)} className="monthly-profit-bar"><title>{`${point.month.replace('\n', ' ')}: ${money.format(point.profit!)}`}</title></path>)}
+            {trendPoints.map((point) => <path key={point.month} d={trendBarPath(point)} className={`monthly-profit-bar${point.profit! < 0 ? ' negative' : ''}`}><title>{`${point.month.replace('\n', ' ')}: ${money.format(point.profit!)}`}</title></path>)}
+            <line x1={trendLeft} x2={trendChartWidth - trendRight} y1={trendZeroY} y2={trendZeroY} className="monthly-profit-zero-gridline" />
+            <text x={trendLeft - 10} y={trendZeroY + 4} textAnchor="end" className="monthly-profit-tick monthly-profit-zero-tick">{formatTrendAxis(0)}</text>
             {monthlyTrend.map((point, index) => <text key={`${point.month}-${index}`} x={trendX(index)} y={trendChartHeight - 38} textAnchor="middle" className="monthly-profit-month">{trendMonthLabel(point.month)}</text>)}
             <text x={(trendLeft + trendChartWidth - trendRight) / 2} y={trendChartHeight - 8} textAnchor="middle" className="monthly-profit-axis-title">Month</text>
             <text transform={`translate(19 ${trendChartHeight / 2}) rotate(-90)`} textAnchor="middle" className="monthly-profit-axis-title">Monthly profit</text>
