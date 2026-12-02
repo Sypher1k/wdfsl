@@ -34,7 +34,7 @@ export default async function BankBranchPage({ params }: { params: Promise<{ bra
   });
 
   return <PageShell label="JANASHAKTHI BANKS · BRANCH" image={{ src: '/images/wdf-img-4.jpeg', alt: 'Women gathered around records at a community banking meeting' }} title={<>Janashakthi Bank, <em>{branchName}</em></>}>
-    <p className="branch-back-link"><a href="/janashakthi-banks">← All Janashakthi branches</a></p>
+    <p className="branch-back-link"><a href="/janashakthi-banks#explore-bank-branches">← All Janashakthi branches</a></p>
     <section className="branch-contact-layout" aria-label={`${branchName} branch contact details`}>
       <div className="branch-contact-details">
         <div className="section-label">BRANCH CONTACT</div>

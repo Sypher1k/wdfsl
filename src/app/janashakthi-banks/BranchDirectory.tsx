@@ -12,7 +12,7 @@ export default async function BranchDirectory() {
     return groups;
   }, new Map());
 
-  return <section className="bank-branch-directory" aria-labelledby="bank-branch-directory-title">
+  return <section id="explore-bank-branches" className="bank-branch-directory" aria-labelledby="bank-branch-directory-title">
     <div className="section-label">JANASHAKTHI NETWORK</div>
     <h2 id="bank-branch-directory-title">Explore bank branches</h2>
     <p>Choose a branch to view its profitability, loans, savings and membership reports.</p>

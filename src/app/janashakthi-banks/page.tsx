@@ -3,7 +3,7 @@ import ProfitabilityAnalytics from './ProfitabilityAnalytics';
 import LoansAnalytics from './LoansAnalytics';
 import SavingsAnalytics from './SavingsAnalytics';
 import MembershipAnalytics from './MembershipAnalytics';
-import { readBranches, readSummaryReports } from './reportData';
+import { normalizeBranchName, readBranches, readSummaryReports } from './reportData';
 import BranchDirectory from './BranchDirectory';
 
 export const metadata = { title: 'Janashakthi Banks' };
@@ -49,10 +49,13 @@ const loanProducts = [
 ] as const;
 
 export default async function BankPage() {
-  const regions = new Map<string, { district: string; division: string }>((await readBranches()).map(({ name, district, division }) => [name, { district, division }]));
+  const regions = new Map<string, { district: string; division: string }>((await readBranches()).map(({ name, district, division }) => [normalizeBranchName(name), { district, division }]));
   const profitabilityReports = (await readSummaryReports()).map((report) => ({
     ...report,
-    branches: report.branches.map((branch) => ({ ...branch, ...regions.get(branch.name) })),
+    // Report tabs are the source for the branch lists. Normalize only the lookup
+    // key so minor differences in spacing, punctuation, or letter case don't
+    // prevent a report branch from receiving its matching region metadata.
+    branches: report.branches.map((branch) => ({ ...branch, ...regions.get(normalizeBranchName(branch.name)) })),
   }));
   return <PageShell label="JANASHAKTHI BANKS" image={{ src: '/images/wdf-img-4.jpeg', alt: 'Women gathered around records at a community banking meeting' }} title={<>Community finance, <em>built from within.</em></>}>
     <section className="bank-governance">

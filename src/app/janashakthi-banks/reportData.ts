@@ -5,6 +5,10 @@ import { branchSlug } from './branchSlug';
 
 export { branchSlug } from './branchSlug';
 
+export function normalizeBranchName(name: string) {
+  return name.normalize('NFKC').toLocaleLowerCase('en').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().replace(/\s+/g, ' ');
+}
+
 function parseCsvLine(line: string) {
   const fields: string[] = [];
   let field = '';
