@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 const links = [
   ['Entrepreneurship','/entrepreneurship'], ['Janashakthi Banks','/janashakthi-banks'],
   ['Micro Insurance','/micro-insurance'], ['Projects','/projects'],
+  ['Social Mobilisation','/social-mobilisation'],
   ['Vihara Maha Devi Center','/viharamahadevi-hrd-centre'],
 ];
 const aboutLinks = [['What We Do','/what-we-do'], ['Our Impact','/impact']];

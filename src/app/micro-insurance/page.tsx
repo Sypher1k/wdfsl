@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import ResponsiveImage from '@/components/ResponsiveImage';
 import Arrow from '@/components/Arrow';
-import { readBranches, readInsuranceYtdReports } from '../janashakthi-banks/reportData';
+import { readBranches, readInsuranceYtdData } from '../janashakthi-banks/reportData';
 import InsuranceYtdSummary from './InsuranceYtdSummary';
 
 export const metadata: Metadata = {
@@ -47,8 +47,8 @@ const schemes = [
 ];
 
 export default async function MicroInsurancePage() {
-  const insuranceReports = readInsuranceYtdReports();
-  const insuranceByBranch = new Map(insuranceReports.map((report) => [report.branchName.toLowerCase(), report.metrics]));
+  const insuranceData = await readInsuranceYtdData();
+  const insuranceByBranch = new Map(insuranceData.reports.map((report) => [report.branchName.toLowerCase(), report.metrics]));
   const insuranceBranches = (await readBranches()).map((branch) => ({
     name: branch.name,
     district: branch.district,
@@ -70,7 +70,7 @@ export default async function MicroInsurancePage() {
         <div className="micro-hero-image"><ResponsiveImage src="/images/wdf-img-21.jpeg" alt="Women members meeting and sharing together in their community" /></div>
       </section>
 
-      <InsuranceYtdSummary branches={insuranceBranches} />
+      <InsuranceYtdSummary branches={insuranceBranches} reportMonth={insuranceData.reportMonth} />
 
       <section className="section micro-introduction">
         <div className="section-label">01 / WHY PROTECTION MATTERS</div>

@@ -43,8 +43,8 @@ export default async function HomePage() {
   [formatAmount(latestReport?.loans.monthlyLoanDisbursement ?? null), 'Monthly Lending · ' + (latestReportMonth ?? 'latest month'), 'Reported loan disbursements for the month'],
   [formatAmount(ytdLending), 'Total Lending YTD', 'Cumulative reported monthly loan disbursements this year'],
   [formatAmount(latestReport?.loans.outstandingLoanAmount ?? null), 'Outstanding Loan Amount (Total)', 'Total reported outstanding loans · ' + (latestReportMonth ?? 'latest month')],
-  [formatAmount(latestReport?.savings.totalSavingsAmount ?? null), 'Savings (Total)', 'Total reported savings · ' + (latestReportMonth ?? 'latest month')],
   [formatAmount(latestReport?.loans.numberOfBorrowers ?? null), 'No. of Borrowers', 'Reported borrowers across all societies · ' + (latestReportMonth ?? 'latest month')],
+  [formatAmount(latestReport?.savings.totalSavingsAmount ?? null), 'Savings (Total)', 'Total reported savings · ' + (latestReportMonth ?? 'latest month')],
   [latestReport?.loans.parPercentage === null || latestReport?.loans.parPercentage === undefined ? '—' : percentage.format(latestReport.loans.parPercentage) + '%', 'PAR · ' + (latestReportMonth ?? 'latest month'), 'Portfolio at risk across reported outstanding loans'],
   ['109', 'Janashakthi Bank Societies', 'A community network supporting women and families'],
  ];

@@ -5,7 +5,7 @@ import LoansAnalytics from '../LoansAnalytics';
 import SavingsAnalytics from '../SavingsAnalytics';
 import MembershipAnalytics from '../MembershipAnalytics';
 import MonthlyCommunityReports from '../MonthlyCommunityReports';
-import { branchSlug, readBranches, readBranchNames, readInsuranceYtd, readSummaryReports } from '../reportData';
+import { branchSlug, readBranches, readBranchNames, readInsuranceYtdData, readSummaryReports } from '../reportData';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,7 +20,8 @@ export default async function BankBranchPage({ params }: { params: Promise<{ bra
   const branchContact = (await readBranches()).find((candidate) => branchSlug(candidate.name) === branchParam);
   if (!branchContact) notFound();
   const branchName = branchContact.name;
-  const insuranceSummary = readInsuranceYtd(branchName);
+  const insuranceData = await readInsuranceYtdData();
+  const insuranceSummary = insuranceData.reports.find((item) => item.branchName.toLowerCase() === branchName.toLowerCase())?.metrics ?? [];
   const insuranceGroups = (['Treasurers Insurance', 'Divisarana Insurance'] as const)
     .map((group) => ({ group, metrics: insuranceSummary.filter((metric) => metric.group === group) }))
     .filter(({ metrics }) => metrics.length > 0);
@@ -59,6 +60,7 @@ export default async function BankBranchPage({ params }: { params: Promise<{ bra
     <section className="insurance-ytd" aria-labelledby="insurance-ytd-title">
       <div className="section-label">YEAR TO DATE</div>
       <h2 id="insurance-ytd-title">Insurance Summary</h2>
+      {insuranceData.reportMonth && <p className="insurance-report-period">Figures reported through {insuranceData.reportMonth}</p>}
       {insuranceSummary.length ? <>
         <div className="insurance-ytd-groups">{insuranceGroups.map(({ group, metrics }) => <article className="insurance-ytd-group-card" key={group}>
           <h3>{group}</h3>

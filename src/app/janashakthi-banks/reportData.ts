@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { unstable_cache } from 'next/cache';
 import type { MonthlyReport } from './ProfitabilityAnalytics';
 import { branchSlug } from './branchSlug';
 
@@ -179,25 +180,51 @@ export async function readBranchNames(): Promise<string[]> {
 
 export type InsuranceYtdMetric = { label: string; value: number | null; kind: 'quantity' | 'amount'; group: 'Treasurers Insurance' | 'Divisarana Insurance' | null };
 
-export function readInsuranceYtdReports(): { branchName: string; metrics: InsuranceYtdMetric[] }[] {
-  const lines = readFileSync(join(process.cwd(), 'src/data/insurance_report_ytd.csv'), 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/).filter(Boolean);
+export type InsuranceYtdData = { reportMonth: string | null; reports: { branchName: string; metrics: InsuranceYtdMetric[] }[] };
+
+const PUBLISHED_INSURANCE_REPORT_URL = 'https://docs.google.com/spreadsheets/d/e/2PACx-1vT02Id3ITBhiEIW-XIDvHckSTCjmKGBS0P1cY2Y6_LplZQLhNIzENtOL4Qd5PPLrY1VxMKYcBPjNYxS';
+const MONTH_SUFFIX = /\b(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\s*(?:\d{4})?\s*$/i;
+
+function parseInsuranceYtdCsv(csv: string): InsuranceYtdData {
+  const lines = csv.replace(/^\uFEFF/, '').split(/\r?\n/).filter(Boolean);
   const headers = parseCsvLine(lines[0] ?? '').map((header) => header.trim());
   const bankColumn = headers.indexOf('Bank Name');
   if (bankColumn < 0) throw new Error('The insurance YTD CSV is missing the Bank Name column.');
-  return lines.slice(1).map(parseCsvLine).filter((row) => row[bankColumn]?.trim()).map((row) => ({
+  const reportMonthColumn = headers.findIndex((header) => /^report month$/i.test(header));
+  const dataRows = lines.slice(1).map(parseCsvLine).filter((row) => row[bankColumn]?.trim());
+  return { reportMonth: reportMonthColumn >= 0 ? dataRows[0]?.[reportMonthColumn]?.trim() || null : null, reports: dataRows.map((row) => ({
     branchName: row[bankColumn].trim(),
     metrics: headers.flatMap((header, index) => {
-      if (header === 'No' || index === bankColumn) return [];
+      if (header === 'No' || index === bankColumn || index === reportMonthColumn) return [];
       const isQuantity = /quantity/i.test(header);
       const group = /Treasurers Insurance/i.test(header) ? 'Treasurers Insurance' as const : /Divisarana Insurance/i.test(header) || header === 'Amount (Rs.)' ? 'Divisarana Insurance' as const : null;
       const baseLabel = header === 'Amount (Rs.)' ? 'Amount' : header.replace(/^(Treasurers|Divisarana) Insurance\s*/i, '').replace(/\s*\(Rs\.\)/i, '').trim();
       const label = group ? baseLabel : baseLabel.replace(/\s+Amount$/i, '');
       return [{ label, value: parseAmount(row[index]), kind: isQuantity ? 'quantity' as const : 'amount' as const, group }];
     }),
-  }));
+  })) };
 }
 
-export function readInsuranceYtd(branchName: string): InsuranceYtdMetric[] {
-  return readInsuranceYtdReports().find((item) => item.branchName.toLowerCase() === branchName.toLowerCase())?.metrics ?? [];
+async function loadInsuranceYtdData(): Promise<InsuranceYtdData> {
+  try {
+    const workbookResponse = await fetch(`${PUBLISHED_INSURANCE_REPORT_URL}/pubhtml`, { next: { revalidate: 86_400 } });
+    if (!workbookResponse.ok) throw new Error(`Unable to read the published insurance report (${workbookResponse.status}).`);
+    const workbookHtml = await workbookResponse.text();
+    const sheets = [...workbookHtml.matchAll(/items\.push\(\{name:\s*"([^"]+)"[^}]*?gid:\s*"([^"]+)"/g)]
+      .map(([, name, gid]) => ({ name: name.trim(), gid }))
+      .filter(({ name }) => MONTH_SUFFIX.test(name));
+    const latestSheet = sheets.at(-1);
+    if (!latestSheet) throw new Error('No month-ending tab was found in the published insurance report.');
+    const csvResponse = await fetch(`${PUBLISHED_INSURANCE_REPORT_URL}/pub?output=csv&gid=${encodeURIComponent(latestSheet.gid)}`, { next: { revalidate: 86_400 } });
+    if (!csvResponse.ok) throw new Error(`Unable to read the latest insurance report tab (${csvResponse.status}).`);
+    const monthSuffix = latestSheet.name.match(MONTH_SUFFIX)?.[0].trim();
+    const reportMonth = monthSuffix ? monthSuffix.replace(/^([a-z]+)/i, (month) => month[0].toUpperCase() + month.slice(1)) : latestSheet.name;
+    return { ...parseInsuranceYtdCsv(await csvResponse.text()), reportMonth };
+  } catch {
+    const snapshot = readFileSync(join(process.cwd(), 'src/data/insurance_report_ytd.csv'), 'utf8');
+    return parseInsuranceYtdCsv(snapshot);
+  }
 }
+
+export const readInsuranceYtdData = unstable_cache(loadInsuranceYtdData, ['insurance-ytd-report'], { revalidate: 86_400 });
 

@@ -8,7 +8,7 @@ type InsuranceBranch = Pick<BranchRecord, 'name' | 'district' | 'division'> & { 
 const amountFormat = new Intl.NumberFormat('en-LK', { maximumFractionDigits: 2 });
 const quantityFormat = new Intl.NumberFormat('en-LK', { maximumFractionDigits: 0 });
 
-export default function InsuranceYtdSummary({ branches }: { branches: InsuranceBranch[] }) {
+export default function InsuranceYtdSummary({ branches, reportMonth }: { branches: InsuranceBranch[]; reportMonth: string | null }) {
   const [district, setDistrict] = useState('all');
   const [division, setDivision] = useState('all');
   const [branch, setBranch] = useState('all');
@@ -33,6 +33,7 @@ export default function InsuranceYtdSummary({ branches }: { branches: InsuranceB
     <div className="section-label">YEAR TO DATE</div>
     <div className="insurance-ytd-heading">
       <h2 id="micro-insurance-ytd-title">Insurance Summary</h2>
+      {reportMonth && <p className="insurance-report-period">Figures reported through {reportMonth}</p>}
       <div className="insurance-ytd-filters">
       <label className="profit-month-filter">District<select aria-label="Filter insurance by district" value={district} onChange={(event) => { setDistrict(event.target.value); setDivision('all'); setBranch('all'); }}><option value="all">All Districts</option>{districts.map((item) => <option key={item}>{item}</option>)}</select></label>
       <label className="profit-month-filter">Division<select aria-label="Filter insurance by division" value={division} onChange={(event) => { setDivision(event.target.value); setBranch('all'); }}><option value="all">All Divisions</option>{divisions.map((item) => <option key={item}>{item}</option>)}</select></label>

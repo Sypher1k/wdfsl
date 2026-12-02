@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import ContactForm from './ContactForm';
 
 export const metadata: Metadata = {
@@ -19,6 +20,14 @@ const facilityGroups = [
   { title: 'Around the centre', items: ['Vehicle parking', 'Rest and relaxation areas', 'Gardens and open spaces', 'Accommodation for visitors and tourists'] },
 ];
 
+const centreImages = [
+  { src: '/images/vihara-centre-main-entrance.jpeg', alt: 'Main entrance and front garden of Vihara Maha Devi Human Development Center', caption: 'A welcoming place to learn', className: 'hrd-gallery-feature' },
+  { src: '/images/vihara-lecture-hall.jpeg', alt: 'Seating and presentation space in the centre’s lecture hall', caption: 'Lecture and conference space', className: '' },
+  { src: '/images/vihara-centre-building.jpeg', alt: 'Green exterior and veranda of the Vihara Maha Devi Centre', caption: 'The centre grounds', className: '' },
+  { src: '/images/vihara-accommodation-room.jpeg', alt: 'Guest room with twin beds at the centre', caption: 'Residential accommodation', className: '' },
+  { src: '/images/vihara-centre-gardens.jpeg', alt: 'Garden path and trees around the centre', caption: 'A calm setting in Mirijjawila', className: '' },
+];
+
 export default function ViharamahadeviCentrePage() {
   return <main className="hrd-page">
     <section className="hrd-hero">
@@ -30,6 +39,14 @@ export default function ViharamahadeviCentrePage() {
         <div className="hrd-hero-note"><span>Established 1999</span><i/> <span>Training · Stay · Gather</span></div>
       </div>
       <div className="hrd-hero-art" aria-hidden="true"><div className="hrd-sun"/><div className="hrd-arch"><div/><div/><div/></div><span className="hrd-art-caption">Mirijjawila<br/>Hambantota</span></div>
+    </section>
+
+    <section className="hrd-gallery hrd-wrap" aria-label="Vihara Maha Devi Centre facilities">
+      <div className="hrd-gallery-heading"><p className="hrd-label">A look around the centre</p><h2>Spaces made for<br/><em>learning and rest.</em></h2></div>
+      <div className="hrd-gallery-grid">{centreImages.map((image) => <figure className={image.className} key={image.src}>
+        <Image src={image.src} alt={image.alt} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+        <figcaption>{image.caption}</figcaption>
+      </figure>)}</div>
     </section>
 
     <section className="hrd-intro hrd-wrap">
