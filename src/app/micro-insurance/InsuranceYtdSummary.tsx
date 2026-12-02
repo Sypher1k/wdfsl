@@ -21,7 +21,9 @@ export default function InsuranceYtdSummary({ branches, reportMonth }: { branche
     const template = selectedBranches.find((item) => item.metrics.length > 0)?.metrics ?? [];
     return template.map((metric) => ({
       ...metric,
-      value: selectedBranches.reduce((total, item) => total + (item.metrics.find((candidate) => candidate.label === metric.label)?.value ?? 0), 0),
+      // Both insurance groups contain metrics named "Quantity" and "Amount".
+      // Match the group too, or Divisarana incorrectly repeats Treasurer totals.
+      value: selectedBranches.reduce((total, item) => total + (item.metrics.find((candidate) => candidate.label === metric.label && candidate.group === metric.group)?.value ?? 0), 0),
     }));
   }, [selectedBranches]);
   const groups = (['Treasurers Insurance', 'Divisarana Insurance'] as const)
