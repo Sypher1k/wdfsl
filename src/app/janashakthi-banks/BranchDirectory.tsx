@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { branchSlug, readBranches } from './reportData';
 
-export default function BranchDirectory() {
-  const districts = readBranches().reduce<Map<string, Map<string, { name: string }[]>>>((groups, branch) => {
+export default async function BranchDirectory() {
+  const branches = await readBranches();
+  const districts = branches.reduce<Map<string, Map<string, { name: string }[]>>>((groups, branch) => {
     const divisions = groups.get(branch.district) ?? new Map<string, { name: string }[]>();
     const branches = divisions.get(branch.division) ?? [];
     branches.push({ name: branch.name });

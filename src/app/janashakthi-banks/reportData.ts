@@ -136,8 +136,10 @@ export type BranchRecord = {
   email: string;
 };
 
-export function readBranches(): BranchRecord[] {
-  const lines = readFileSync(join(process.cwd(), 'src/data/Janashakthi Bank_Region breakdown.csv'), 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/).filter(Boolean);
+const PUBLISHED_BRANCH_DIRECTORY_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRakwLUuEddZbZn19s8Yj5ETdE-TxYM5-h-l58520mlA6OuWCxzmvPasgE4WQcKlciUB6st61PL7ED1/pub?output=csv&gid=160419777';
+
+function parseBranchDirectoryCsv(csv: string): BranchRecord[] {
+  const lines = csv.replace(/^\uFEFF/, '').split(/\r?\n/).filter(Boolean);
   const headers = parseCsvLine(lines[0] ?? '').map((header) => header.trim());
   const index = (header: string) => headers.indexOf(header);
   const columns = {
@@ -145,17 +147,30 @@ export function readBranches(): BranchRecord[] {
     manager: index('Manager'), phone: index('Phone'), address: index('Address'), email: index('Email'),
   };
   if (Object.values(columns).some((column) => column < 0)) throw new Error('The branch region CSV is missing a required column.');
-  return lines.slice(1).map((line) => {
+  const branches = lines.slice(1).map((line) => {
     const fields = parseCsvLine(line);
     return {
       district: fields[columns.district].trim(), division: fields[columns.division].trim(), name: fields[columns.name].trim(),
       manager: fields[columns.manager].trim(), phone: fields[columns.phone].trim(), address: fields[columns.address].trim(), email: fields[columns.email].trim(),
     };
   }).filter((branch) => branch.name);
+  if (!branches.length) throw new Error('The branch directory is empty.');
+  return branches;
 }
 
-export function readBranchNames() {
-  return readBranches().map((branch) => branch.name);
+export async function readBranches(): Promise<BranchRecord[]> {
+  try {
+    const response = await fetch(PUBLISHED_BRANCH_DIRECTORY_URL, { next: { revalidate: 86_400 } });
+    if (!response.ok) throw new Error(`Unable to read the published branch directory (${response.status}).`);
+    return parseBranchDirectoryCsv(await response.text());
+  } catch {
+    const snapshot = readFileSync(join(process.cwd(), 'src/data/Janashakthi Bank_Region breakdown.csv'), 'utf8');
+    return parseBranchDirectoryCsv(snapshot);
+  }
+}
+
+export async function readBranchNames(): Promise<string[]> {
+  return (await readBranches()).map((branch) => branch.name);
 }
 
 export type InsuranceYtdMetric = { label: string; value: number | null; kind: 'quantity' | 'amount'; group: 'Treasurers Insurance' | 'Divisarana Insurance' | null };

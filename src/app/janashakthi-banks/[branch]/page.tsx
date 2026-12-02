@@ -9,16 +9,15 @@ import { branchSlug, readBranches, readBranchNames, readInsuranceYtd, readSummar
 
 export const dynamic = 'force-dynamic';
 
-export function generateMetadata({ params }: { params: Promise<{ branch: string }> }) {
-  return params.then(({ branch }) => {
-    const name = readBranchNames().find((candidate) => branchSlug(candidate) === branch);
-    return { title: name ? `${name} Bank Branch | Janashakthi Banks` : 'Bank Branch | Janashakthi Banks' };
-  });
+export async function generateMetadata({ params }: { params: Promise<{ branch: string }> }) {
+  const [{ branch }, branchNames] = await Promise.all([params, readBranchNames()]);
+  const name = branchNames.find((candidate) => branchSlug(candidate) === branch);
+  return { title: name ? `${name} Bank Branch | Janashakthi Banks` : 'Bank Branch | Janashakthi Banks' };
 }
 
 export default async function BankBranchPage({ params }: { params: Promise<{ branch: string }> }) {
   const { branch: branchParam } = await params;
-  const branchContact = readBranches().find((candidate) => branchSlug(candidate.name) === branchParam);
+  const branchContact = (await readBranches()).find((candidate) => branchSlug(candidate.name) === branchParam);
   if (!branchContact) notFound();
   const branchName = branchContact.name;
   const insuranceSummary = readInsuranceYtd(branchName);

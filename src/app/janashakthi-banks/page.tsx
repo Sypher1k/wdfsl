@@ -49,7 +49,7 @@ const loanProducts = [
 ] as const;
 
 export default async function BankPage() {
-  const regions = new Map<string, { district: string; division: string }>(readBranches().map(({ name, district, division }) => [name, { district, division }]));
+  const regions = new Map<string, { district: string; division: string }>((await readBranches()).map(({ name, district, division }) => [name, { district, division }]));
   const profitabilityReports = (await readSummaryReports()).map((report) => ({
     ...report,
     branches: report.branches.map((branch) => ({ ...branch, ...regions.get(branch.name) })),

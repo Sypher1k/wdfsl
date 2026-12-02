@@ -8,12 +8,12 @@ export const metadata = {
 };
 
 const employeeDepartments = [
-  { name: "Management Director's Office", total: 1, roles: [["Management Director / Director", 1]] },
+  { name: "Managing Director's Office", total: 1, roles: [["Managing Director / Director", 1]] },
   { name: 'Operations Management', total: 1, roles: [['Management Staff', 1]] },
   { name: 'Planning Section', total: 1, roles: [['Planning Staff', 1]] },
   { name: 'Human Resources & Institutional Affairs', total: 6, roles: [['Management Staff', 1], ['Support / Administrative Staff', 5]] },
   { name: 'Finance Department', total: 9, roles: [['Management Staff', 2], ['Coordinator / Staff', 2], ['Support Staff', 1], ['Officers', 4]] },
-  { name: 'Bank Development Department', total: 5, roles: [['Management Staff', 1], ['Manager / Supervisor', 1], ['Coordinators', 2], ['Assistant', 1]] },
+  { name: 'Bank Development Department', total: 5, roles: [['Management Staff', 1], ['Deputy Manager', 1], ['Coordinators', 2], ['Assistant', 1]] },
   { name: 'Livelihood Development Department', total: 34, roles: [['Management Staff', 1], ['Coordinators', 2], ['Officer / Support Staff', 1], ['Field Staff', 30]] },
   { name: 'Insurance Department', total: 3, roles: [['Management Staff', 1], ['Coordinator', 1], ['Officer', 1]] },
   { name: 'Special Projects Department', total: 2, roles: [['Management Staff', 1], ['Coordinator', 1]] },
@@ -21,7 +21,7 @@ const employeeDepartments = [
   { name: 'Entrepreneurship Department', total: 2, roles: [['Management Staff', 1], ['Assistant', 1]] },
   { name: 'Welfare / Human Resource Centre', total: 11, roles: [['Management Staff', 1], ['Coordinator', 1], ['Officer', 1], ['Support Staff', 8]] },
   { name: 'Operations & Evaluation', total: 1, roles: [['Management Staff', 1]] },
-  { name: 'Audit Department', total: 35, roles: [['Management Staff', 1], ['Manager / Supervisor', 1], ['Coordinators', 1], ['Assistants', 2], ['Field / Other Staff', 30]] },
+  { name: 'Audit Department', total: 35, roles: [['Management Staff', 1], ['Deputy Manager', 1], ['Coordinators', 1], ['Assistants', 2], ['Field / Other Staff', 30]] },
   { name: 'Investigation Department', total: 10, roles: [['Management Staff', 1], ['Coordinator', 1], ['Investigation Staff', 8]] },
 ] as const;
 
@@ -63,17 +63,10 @@ export default function AboutPage() {
         <div><h3>Mission</h3><h4>To provide financial and non-financial services across economic, social, spiritual, environmental and cultural fields through participation and an integrated development process.</h4></div>
       </div>
 
-      <div className="values">
-        <div className="section-label">OUR VALUES</div>
-        {['Human dignity & social justice', 'Compassion', 'Transparency', 'Community-centeredness', 'Community ownership'].map((value, index) => <div key={value}><span>0{index + 1}</span><b>{value}</b></div>)}
-      </div>
-
-      <div className="structure">
-        <div className="section-label"></div>
-        <div className="org-main"></div>
-        <div className="org-grid">{['President', 'Executive Committee', 'Advisory Board', 'Managing Director', 'Finance Division', 'Bank Development', 'Insurance & Mobilization', 'Special Projects', 'Audit', 'Investigation', 'Media', 'Human Development Centre'].map((unit) => <div key={unit}>{unit}</div>)}</div>
-      </div>
-
+      <section className="values" aria-labelledby="values-title">
+        <header className="values-heading"><div className="section-label light">OUR VALUES</div><h2 id="values-title">Principles that <em>guide our work.</em></h2></header>
+        <div className="values-grid">{['Human dignity & social justice', 'Compassion', 'Transparency', 'Community-centeredness', 'Community ownership'].map((value, index) => <article key={value}><span>0{index + 1}</span><b>{value}</b></article>)}</div>
+      </section>
       <section className="employee-hierarchy" aria-labelledby="employee-hierarchy-title">
         <div className="section-label">WOMEN’S DEVELOPMENT FEDERATION</div>
         <div className="employee-hierarchy-heading">

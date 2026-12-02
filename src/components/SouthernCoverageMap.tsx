@@ -5,6 +5,14 @@ import mapData from '@/data/southernCoverageMap.json';
 
 type Division = (typeof mapData.divisions)[number];
 
+const coveredDivisions: Record<string, Set<string>> = {
+  Hambantota: new Set(['Ambalantota', 'Angunakolapelessa', 'Beliatta', 'Hambantota', 'Katuwana', 'Lunugamwehera', 'Okewela', 'Sooriyawewa', 'Tangalle', 'Thissamaharama', 'Walasmulla', 'Weeraketiya']),
+  Monaragala: new Set(['Thanamalwila', 'Sevanagala', 'Wellawaya', 'Buttala', 'Katharagama']),
+  Ratnapura: new Set(['Embilipitiya']),
+};
+
+const coverageDivisions = mapData.divisions.filter((division) => coveredDivisions[division.district]?.has(division.name));
+
 const districtColors: Record<string, string> = {
   Hambantota: '#a46147',
   Monaragala: '#7d8060',
@@ -36,7 +44,7 @@ export default function SouthernCoverageMap() {
             {mapData.districts.map((district) => <path key={district.name} d={district.d} aria-hidden="true" />)}
           </g>
           <g className="coverage-map-divisions">
-            {mapData.divisions.map((division) => (
+            {coverageDivisions.map((division) => (
               <path
                 key={`${division.district}-${division.name}`}
                 d={division.d}

@@ -46,10 +46,10 @@ const schemes = [
   { name: 'Health Insurance', audience: 'Permanent female staff of Janashakthi Bank Societies, the Viharamaha Devi Human Resources Centre and WDF.', summary: 'A staff health scheme that pays medical examination costs.', details: 'The scheme is funded by contributions equal to 1% of annual profits from profitable Bank Societies and the named institutions, with a maximum of LKR 100,000 per employee. Confirm current eligibility and limits with WDF.' },
 ];
 
-export default function MicroInsurancePage() {
+export default async function MicroInsurancePage() {
   const insuranceReports = readInsuranceYtdReports();
   const insuranceByBranch = new Map(insuranceReports.map((report) => [report.branchName.toLowerCase(), report.metrics]));
-  const insuranceBranches = readBranches().map((branch) => ({
+  const insuranceBranches = (await readBranches()).map((branch) => ({
     name: branch.name,
     district: branch.district,
     division: branch.division,

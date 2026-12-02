@@ -1,5 +1,5 @@
 No.,District,Divsion,Bank Association,Manager,Phone,Address,Email
-1,Hambantota,Hambantota,Beragama,Dinesh Rathnayake,771234561,"No. 35, Lake Road, Beragama",Beragama@janshakthibank.lk
+1,Hambantota,Hambantota,Beragama,Bhan Rathnayake,771234561,"No. 35, Lake Road, Beragama",Beragama@janshakthibank.lk
 2,Hambantota,Hambantota,Dehigahalanda,Kasun Perera,712345672,"52/2, Dehigahalanda - Main Road",Dehigahalanda@janshakthibank.lk
 3,Hambantota,Hambantota,Mirijjawila,Nuwan Fernando,763456783,"No. 69, Mirijjawila Junction, Vihara Road",Mirijjawila@janshakthibank.lk
 4,Hambantota,Hambantota,Pallemalala,Chamika Silva,754567894,"86, Station Road, Near Pallemalala School, Pallemalala",Pallemalala@janshakthibank.lk
@@ -88,23 +88,23 @@ No.,District,Divsion,Bank Association,Manager,Phone,Address,Email
 87,Hambantota,Angunakolapelessa,Angunakolapelessa,Nirasha Senanayake,707890172,"No. 195, Angunakolapelessa Junction, Hospital Road",Angunakolapelessa@janshakthibank.lk
 88,Hambantota,Angunakolapelessa,Debokkawa,Malith Samarasinghe,748901283,"26, School Road, Near Debokkawa School, Debokkawa",Debokkawa@janshakthibank.lk
 89,Hambantota,Angunakolapelessa,Hakuruwela,Dinuka Dissanayake,779012394,"No. 43, New Road, Hakuruwela",Hakuruwela@janshakthibank.lk
-90,MONARAGALA,Tanamalwila,Tanamalwila,Keshani Ekanayake,710123405,"60/2, Tanamalwila - Market Road",Tanamalwila@janshakthibank.lk
-91,MONARAGALA,Tanamalwila,Seenukkuwa,Sanjeewa Wickramasinghe,761234516,"No. 77, Seenukkuwa Junction, Lake Road",Seenukkuwa@janshakthibank.lk
-92,MONARAGALA,Tanamalwila,Hambegamuwa,Pasindu Perera,752345627,"94, Main Road, Near Hambegamuwa School, Hambegamuwa",Hambegamuwa@janshakthibank.lk
-93,MONARAGALA,Tanamalwila,Kotaweheramankada,Nimali Fernando,723456738,"No. 111, Vihara Road, Kotaweheramankada",Kotaweheramankada@janshakthibank.lk
-94,MONARAGALA,Kataragama,Kataragama,Dulani Silva,784567849,"128/2, Kataragama - Station Road",Kataragama@janshakthibank.lk
-95,MONARAGALA,Sevanagala,Sevanagala,Thushara Jayasinghe,705678960,"No. 145, Sevanagala Junction, Temple Road",Sevanagala@janshakthibank.lk
-96,MONARAGALA,Wellawaya,Wellawaya,Sandaruwan Bandara,746789071,"162, Garden Road, Near Wellawaya School, Wellawaya",Wellawaya@janshakthibank.lk
-97,MONARAGALA,Wellawaya,Weherayayagama,Dhanushka Samarasinghe,777890182,"No. 179, Hospital Road, Weherayayagama",Weherayayagama@janshakthibank.lk
-98,MONARAGALA,Wellawaya,Telulla,Lakshan Dissanayake,718901293,"196/2, Telulla - School Road",Telulla@janshakthibank.lk
-99,MONARAGALA,Buttala,Buttala,Mihiran Ekanayake,769012304,"No. 27, Buttala Junction, New Road",Buttala@janshakthibank.lk
-100,MONARAGALA,Buttala,Okkampitiya,Yasith Wickramasinghe,750123415,"44, Market Road, Near Okkampitiya School, Okkampitiya",Okkampitiya@janshakthibank.lk
-101,MONARAGALA,Buttala,Pelwatta,Pavithra Perera,721234526,"No. 61, Lake Road, Pelwatta",Pelwatta@janshakthibank.lk
-102,MONARAGALA,Buttala,Kuttigala,Sithumi Fernando,782345637,"78/2, Kuttigala - Main Road",Kuttigala@janshakthibank.lk
-103,EMBILIPITIYA,Embilipitiya,Ambilipitiya New Town,Nuwangi Silva,703456748,"No. 95, Nawa Nagaraya Junction, Vihara Road",Nawa Nagaraya@janshakthibank.lk
-104,EMBILIPITIYA,Embilipitiya,Kudugodaara,Hasini Jayasinghe,777890182,"112, Station Road, Near Kudugodaara School, Kudugodaara",Kudugodaara@janshakthibank.lk
-105,EMBILIPITIYA,Embilipitiya,Higuraara,Tharanga Bandara,718901293,"No. 129, Temple Road, Higuraara",Higuraara@janshakthibank.lk
-106,EMBILIPITIYA,Embilipitiya,Udawalawa,Nirosha Abeysekara,769012304,"146/2, Udawalawa - Garden Road",Udawalawa@janshakthibank.lk
-107,EMBILIPITIYA,Embilipitiya,Sankhapala,Nishadi Senanayake,750123415,"No. 163, Sankhapala Junction, Hospital Road",Sankhapala@janshakthibank.lk
-108,EMBILIPITIYA,Embilipitiya,Maduwanwela,Sachith Samarasinghe,721234526,"180, School Road, Near Maduwanwela School, Maduwanwela",Maduwanwela@janshakthibank.lk
-109,EMBILIPITIYA,Embilipitiya,Panamura,Dulaj Dissanayake,782345637,"No. 197, New Road, Panamura",Panamura@janshakthibank.lk
+90,Monaragala,Tanamalwila,Tanamalwila,Keshani Ekanayake,710123405,"60/2, Tanamalwila - Market Road",Tanamalwila@janshakthibank.lk
+91,Monaragala,Tanamalwila,Seenukkuwa,Sanjeewa Wickramasinghe,761234516,"No. 77, Seenukkuwa Junction, Lake Road",Seenukkuwa@janshakthibank.lk
+92,Monaragala,Tanamalwila,Hambegamuwa,Pasindu Perera,752345627,"94, Main Road, Near Hambegamuwa School, Hambegamuwa",Hambegamuwa@janshakthibank.lk
+93,Monaragala,Tanamalwila,Kotaweheramankada,Nimali Fernando,723456738,"No. 111, Vihara Road, Kotaweheramankada",Kotaweheramankada@janshakthibank.lk
+94,Monaragala,Kataragama,Kataragama,Dulani Silva,784567849,"128/2, Kataragama - Station Road",Kataragama@janshakthibank.lk
+95,Monaragala,Sevanagala,Sevanagala,Thushara Jayasinghe,705678960,"No. 145, Sevanagala Junction, Temple Road",Sevanagala@janshakthibank.lk
+96,Monaragala,Wellawaya,Wellawaya,Sandaruwan Bandara,746789071,"162, Garden Road, Near Wellawaya School, Wellawaya",Wellawaya@janshakthibank.lk
+97,Monaragala,Wellawaya,Weherayayagama,Dhanushka Samarasinghe,777890182,"No. 179, Hospital Road, Weherayayagama",Weherayayagama@janshakthibank.lk
+98,Monaragala,Wellawaya,Telulla,Lakshan Dissanayake,718901293,"196/2, Telulla - School Road",Telulla@janshakthibank.lk
+99,Monaragala,Buttala,Buttala,Mihiran Ekanayake,769012304,"No. 27, Buttala Junction, New Road",Buttala@janshakthibank.lk
+100,Monaragala,Buttala,Okkampitiya,Yasith Wickramasinghe,750123415,"44, Market Road, Near Okkampitiya School, Okkampitiya",Okkampitiya@janshakthibank.lk
+101,Monaragala,Buttala,Pelwatta,Pavithra Perera,721234526,"No. 61, Lake Road, Pelwatta",Pelwatta@janshakthibank.lk
+102,Monaragala,Buttala,Kuttigala,Sithumi Fernando,782345637,"78/2, Kuttigala - Main Road",Kuttigala@janshakthibank.lk
+103,Ratnapura,Embilipitiya,Ambilipitiya New Town,Nuwangi Silva,703456748,"No. 95, Nawa Nagaraya Junction, Vihara Road",Nawa Nagaraya@janshakthibank.lk
+104,Ratnapura,Embilipitiya,Kudugodaara,Hasini Jayasinghe,777890182,"112, Station Road, Near Kudugodaara School, Kudugodaara",Kudugodaara@janshakthibank.lk
+105,Ratnapura,Embilipitiya,Higuraara,Tharanga Bandara,718901293,"No. 129, Temple Road, Higuraara",Higuraara@janshakthibank.lk
+106,Ratnapura,Embilipitiya,Udawalawa,Nirosha Abeysekara,769012304,"146/2, Udawalawa - Garden Road",Udawalawa@janshakthibank.lk
+107,Ratnapura,Embilipitiya,Sankhapala,Nishadi Senanayake,750123415,"No. 163, Sankhapala Junction, Hospital Road",Sankhapala@janshakthibank.lk
+108,Ratnapura,Embilipitiya,Maduwanwela,Sachith Samarasinghe,721234526,"180, School Road, Near Maduwanwela School, Maduwanwela",Maduwanwela@janshakthibank.lk
+109,Ratnapura,Embilipitiya,Panamura,Dulaj Dissanayake,782345637,"No. 197, New Road, Panamura",Panamura@janshakthibank.lk
