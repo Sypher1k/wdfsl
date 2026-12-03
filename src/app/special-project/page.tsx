@@ -1,56 +1,110 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageShell from '@/components/PageShell';
+import ResponsiveImage from '@/components/ResponsiveImage';
 import Arrow from '@/components/Arrow';
 
 export const metadata: Metadata = {
-  title: 'Special Project',
-  description: 'WDF programmes for young people, children, older people, families and women across its communities.',
+  title: 'Special Projects',
+  description: 'Explore the Women’s Development Federation’s 11 community-focused Special Projects.',
 };
 
-const youthActivities = [
-  'Psychological counselling',
-  'Leadership training',
-  'Youth health awareness',
-  'Responsible internet-use awareness',
-  'Drug-prevention programmes',
+const specialProjects = [
+  {
+    title: 'Devi Youth Programme',
+    kicker: 'YOUTH EMPOWERMENT · AGES 18–35',
+    description: 'The Devi Youth Programme helps young women and men build confidence, leadership and practical pathways for the future. WDF supports 133 Devi Societies across 99 Janashakthi Bank Societies.',
+    details: ['Psychological counselling and youth health awareness', 'Leadership and responsible internet-use training', 'Drug-prevention programmes', 'Progress reviews every other month with Devi Society Presidents, Secretaries and Organizers; new activities are planned and introduced', 'Regular savings, business ventures and access to Devi loans', 'Guidance towards vocational training and opportunities to work with WDF'],
+    image: '/images/wdf-img-1.jpeg',
+    imageAlt: 'Community members gathered for a discussion',
+  },
+  {
+    title: 'Children’s Societies',
+    kicker: 'CHILD DEVELOPMENT · AGES 6–16',
+    description: 'WDF has established 449 Children’s Societies through the Janashakthi Bank Society network. They help children develop their skills, talents, confidence and leadership while supporting their wellbeing and safety.',
+    details: ['Savings habits and society activities', 'Speech, drawing and quiz competitions that recognise children’s talents', 'Drug-prevention awareness and special celebrations', 'Educational trips and libraries at Janashakthi Bank Societies', 'Activities help children build confidence and respond to abuse, exploitation and violence', 'The Happy Calendar encourages positive family support when drug use affects household wellbeing'],
+    image: '/images/wdf-img-2.jpeg',
+    imageAlt: 'Children gathered with community members at an outdoor activity',
+  },
+  {
+    title: 'Senior Citizens’ Societies',
+    kicker: 'CONNECTION ACROSS GENERATIONS',
+    description: 'The Division has established 572 Senior Citizens’ Societies across Janashakthi Bank Societies. These groups help reduce social isolation and give older people opportunities to connect and take part in community life.',
+    details: ['Strengthen friendship and social connection', 'Create opportunities to participate in community activities', 'Recognise older people’s contributions, knowledge and experience'],
+    image: '/images/wdf-img-3.jpeg',
+    imageAlt: 'Older community members gathered at a society meeting',
+  },
+  {
+    title: 'Sustainable Home Gardens',
+    kicker: 'HOUSEHOLD FOOD AND RESILIENCE',
+    description: 'WDF guides households in developing home gardens that provide a variety of food for their own use and support household food needs.',
+    details: ['Compost pits for organic fertilizer', 'Vegetable and fruit cultivation', 'Fresh milk production', 'Leafy vegetables and greens'],
+    image: '/images/wdf-img-23.jpeg',
+    imageAlt: 'A woman tending leafy vegetables in a home garden',
+  },
+  {
+    title: 'Women Against Drugs',
+    kicker: 'COMMUNITY-LED PREVENTION',
+    description: 'WDF trains community mobilization officers attached to Janashakthi Bank Societies as drug-prevention trainers. They lead awareness programmes in villages and schools.',
+    details: ['907 families surveyed; 735 introduced to savings methods and 674 encouraged to save', '37 social and festive events held without alcohol', '490 shops reached with awareness; 290 stopped selling cigarettes', '36 media responses and programmes in 12 schools', '260 people stopped or reduced cigarette, alcohol or drug use'],
+    context: 'The source document reports that non-communicable diseases account for 83% of community deaths. It also cites an estimate of 50–55 deaths a day from cigarette smoking, or about 20,000 a year.',
+    image: '/images/wdf-img-17.jpeg',
+    imageAlt: 'Community members taking part in a public awareness march',
+  },
+  {
+    title: 'Women’s and Children’s Rights',
+    kicker: 'AWARENESS, VOICE AND PROTECTION',
+    description: 'Community awareness programmes help women and families understand women’s and children’s rights and strengthen protection and participation.',
+    details: ['Build confidence, leadership and understanding of rights', 'Raise awareness of gender-based violence, including technology-facilitated violence', 'Promote the protection of women and children', 'Encourage women’s active participation in community activities'],
+    image: '/images/wdf-img-18.jpeg',
+    imageAlt: 'Women taking part in a community rights and awareness march',
+  },
+  {
+    title: 'Special Days and Events',
+    kicker: 'CELEBRATING TOGETHER',
+    description: 'Janashakthi Bank Societies organise activities and celebrations throughout the year to bring people together and mark important occasions.',
+    details: ['International Women’s Day', 'Sinhala and Tamil New Year', 'Religious festivals and celebrations', 'International Day Against Drug Abuse', 'World No Tobacco Day'],
+    image: '/images/wdf-img-7.jpeg',
+    imageAlt: 'Women performing at a community celebration',
+  },
+  {
+    title: 'Support Services and Livelihoods',
+    kicker: 'SKILLS FOR HOME-BASED INCOME',
+    description: 'Through community mobilization and Women’s Societies, WDF trains women who are not currently engaged in income-generating activities to start small businesses from home. Advisory and counselling programmes provide further support.',
+    details: ['Mushroom cultivation', 'Traditional sweets and confectionery making', 'Poultry farming and handicraft production', 'Cultivation of pepper, gotukola, betel, passion fruit, butterfly pea and aloe vera'],
+    image: '/images/wdf-img-26.jpeg',
+    imageAlt: 'Community members learning a practical handicraft skill together',
+  },
+  {
+    title: 'Vocational Training for Young People',
+    kicker: 'PRACTICAL SKILLS AND FUTURE CHOICES',
+    description: 'Through Devi Youth Societies, WDF guides young women and men towards suitable vocational training to develop their practical skills, knowledge and abilities.',
+    details: ['Build work-related skills', 'Explore employment and self-employment opportunities', 'Connect training with savings, entrepreneurship and youth development', 'Support economic independence and community participation'],
+    image: '/images/wdf-img-12.jpeg',
+    imageAlt: 'Women developing sewing skills in a vocational training setting',
+  },
+  {
+    title: 'Projects with NGO Partners',
+    kicker: 'COLLABORATION FOR COMMUNITY CHANGE',
+    description: 'WDF works with local and international non-governmental organisations on projects that strengthen women’s leadership, rights and recognition of unpaid care work.',
+    details: ['Women’s Voice and Leadership Sri Lanka (New Approach), supported by The Asia Foundation', 'Train ten trainers to reach communities with women’s rights awareness', 'Strengthen women’s leadership through community-based collective organising and values-based approaches', 'Work with Women and Media Collective through awareness sessions and educational programmes on unpaid care work', 'Raise awareness of technology-facilitated gender-based violence'],
+    image: '/images/wdf-img-9.jpeg',
+    imageAlt: 'WDF and NGO representatives meeting about a community project',
+  },
+  {
+    title: 'Devi Hela Bojunhala',
+    kicker: 'TRADITIONAL FOOD · LOCAL OPPORTUNITY',
+    description: 'WDF manages the Devi Hela Bojunhala to promote traditional Sri Lankan food and local food production while creating income-generating opportunities.',
+    details: ['Encourage traditional cooking practices', 'Promote locally grown food', 'Support women in food preparation and small-scale food production', 'Create opportunities connected to women’s entrepreneurship'],
+    image: '/images/wdf-img-20.jpeg',
+    imageAlt: 'Traditional foods displayed at a community food market',
+  },
 ];
 
-const childrenActivities = [
-  'Encouraging regular savings and running children’s societies',
-  'Speech competitions, drawing competitions and quizzes',
-  'Drug-prevention and awareness programmes',
-  'Special events and celebrations with society members',
-  'Educational trips for recreation and learning outside the classroom',
-  'Libraries at every Janashakthi Bank Society to support reading habits and skills',
-];
-
-const gardenActivities = [
-  'Compost pits for organic fertilizer',
-  'Vegetables',
-  'Fruit',
-  'Fresh milk',
-  'Leafy vegetables and greens',
-];
-
-const enterpriseActivities = [
-  'Mushroom cultivation',
-  'Traditional sweets and confectionery making',
-  'Poultry farming',
-  'Handicraft production',
-  'Pepper, gotukola, betel, passion fruit, butterfly pea and aloe vera cultivation',
-];
-
-const drugPreventionResults = [
-  ['907', 'families surveyed about household income and expenditure'],
-  ['735', 'families introduced to savings methods'],
-  ['674', 'families encouraged to start saving'],
-  ['37', 'social and festive events held without alcohol'],
-  ['490', 'shops made aware of smoking and substance use harms'],
-  ['290', 'shops that stopped selling cigarettes after awareness work'],
-  ['36', 'media responses about drug-prevention activities'],
-  ['260', 'people who stopped or reduced cigarette, alcohol or drug use'],
-  ['12', 'schools reached by drug-prevention programmes'],
+const societyCounts = [
+  ['133', 'Devi Societies', 'Across 99 Janashakthi Bank Societies'],
+  ['449', 'Children’s Societies', 'Established through Janashakthi Bank Societies'],
+  ['572', 'Senior Citizens’ Societies', 'Across the Janashakthi Bank Societies'],
 ];
 
 export default function SpecialProjectPage() {
@@ -67,78 +121,36 @@ export default function SpecialProjectPage() {
         </div>
         <div>
           <p className="large-copy">The Women’s Development Federation focuses on poverty alleviation and women’s empowerment, with social development as another important part of its work.</p>
-          <p>Janashakthi Bank Societies are described as the Federation’s economic arm. The Special Projects Division was established to carry out social development work through specialised community activities.</p>
-          <p>Its work includes youth and children’s societies, senior citizens’ societies, home gardening, drug prevention, women’s and children’s rights, special-day activities, support services, vocational training, NGO partnerships and the Devi Hela Bojunhala traditional food outlet.</p>
+          <p>Janashakthi Bank Societies are the Federation’s economic arm. The Special Projects Division leads social development through specialised community programmes.</p>
         </div>
       </section>
 
       <section className="special-stats" aria-label="Society counts">
-        <div><strong>133</strong><span>Devi Societies</span><small>Across 99 Janashakthi Bank Societies</small></div>
-        <div><strong>449</strong><span>Children’s Societies</span><small>Established through Janashakthi Bank Societies</small></div>
-        <div><strong>572</strong><span>Senior Citizens’ Societies</span><small>Across the Janashakthi Bank Societies</small></div>
+        {societyCounts.map(([count, label, note]) => <div key={label}><strong>{count}</strong><span>{label}</span><small>{note}</small></div>)}
       </section>
-      <p className="special-source-note">For current figures, contact WDF.</p>
+      <p className="special-source-note">For current figures and programme details, contact WDF.</p>
 
-      <section className="special-section">
-        <div className="section-label">01 / DEVI YOUTH AND CHILDREN</div>
-        <div className="special-heading"><h2>Room to learn, lead <em>and grow.</em></h2><p>The Devi Youth Programme engages young women and men aged 18–35. Children’s Societies bring together children aged 6–16 to develop skills, talents, confidence, positive attitudes and leadership.</p></div>
-        <div className="special-program-grid">
-          <article><span>DEVI YOUTH</span><h3>Build confidence and pathways</h3><p>Progress-review meetings take place every other month with Devi Society Presidents, Secretaries and Organizers. Progress is reviewed, and new activities are introduced and implemented.</p><ul>{youthActivities.map((activity) => <li key={activity}>{activity}</li>)}</ul><p>Members are encouraged to save regularly, start business ventures and access Devi loans. They form small groups and societies, and are guided towards vocational training and opportunities to work alongside WDF.</p></article>
-          <article><span>CHILDREN’S SOCIETIES</span><h3>Encourage talent and wellbeing</h3><p>WDF has established 449 societies through Janashakthi Bank Societies. The programme recognises children’s abilities and supports them to face child abuse, exploitation and violence.</p><ul>{childrenActivities.map((activity) => <li key={activity}>{activity}</li>)}</ul><p>The “Happy Calendar” approach encourages children to respond positively when their fathers’ drug use harms the family’s financial wellbeing, and to motivate their fathers to address drug-related problems.</p></article>
-        </div>
-      </section>
+      <div className="special-project-list">
+        {specialProjects.map((project, index) => (
+          <section className={`special-project-feature${index % 2 ? ' is-reversed' : ''}`} key={project.title}>
+            <div className="special-project-copy">
+              <div className="section-label">{String(index + 1).padStart(2, '0')} / {project.kicker}</div>
+              <h2>{project.title}</h2>
+              <p>{project.description}</p>
+              {'context' in project && <p className="special-project-context">{project.context}</p>}
+              <ul>{project.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+            </div>
+            <div className="special-project-image"><ResponsiveImage src={project.image} alt={project.imageAlt} /></div>
+          </section>
+        ))}
+      </div>
 
-      <section className="special-community-band">
-        <div className="section-label light">02 / CONNECTION AND HOUSEHOLD FOOD</div>
-        <div className="special-heading"><h2>Recognising older people. <em>Growing at home.</em></h2><p>Special Projects works to reduce social isolation among older people and provide ways for them to connect with others and take part in community activities.</p></div>
-        <div className="special-community-grid">
-          <article><span>SENIOR CITIZENS’ SOCIETIES</span><h3>Strengthen social connection</h3><p>There are 572 societies across the Janashakthi Bank Societies. Their work supports friendship and social connection, and recognises older people’s contributions and experience.</p></article>
-          <article><span>SUSTAINABLE HOME GARDENS</span><h3>Support household food</h3><p>Households receive guidance on developing gardens that produce a variety of food for their own consumption. Families are encouraged to use their gardens to support household food needs.</p><div className="special-tags">{gardenActivities.map((activity) => <b key={activity}>{activity}</b>)}</div></article>
-        </div>
-      </section>
-
-      <section className="special-section special-drugs">
-        <div className="section-label">03 / WOMEN AGAINST DRUGS</div>
-        <div className="special-heading"><h2>Prevention through <em>community action.</em></h2><p>The “Women Against Drugs” programme trains community mobilization officers attached to Janashakthi Bank Societies as drug-prevention trainers, then they lead village awareness programmes.</p></div>
-        <div className="special-results-grid">{drugPreventionResults.map(([count, label]) => <div key={label}><strong>{count}</strong><span>{label}</span></div>)}</div>
-        <p className="special-source-note">Non-communicable diseases account for 83% of community deaths, and smoking causes approximately 50–55 deaths per day, or around 20,000 each year. Programme results are available from WDF.</p>
-      </section>
-
-      <section className="special-enterprise">
-        <div className="special-enterprise-copy"><div className="section-label light">04 / SUPPORT SERVICES AND LIVELIHOODS</div><h2>Skills connected to <em>opportunity.</em></h2><p>Through community mobilization and Women’s Societies, WDF trains and advises women who are not currently engaged in income-generating activities, helping them start small businesses from home. Advisory and counselling programmes also support women in this work.</p></div>
-        <div className="special-enterprise-list">{enterpriseActivities.map((activity, i) => <div key={activity}><span>0{i + 1}</span><b>{activity}</b></div>)}</div>
-      </section>
-
-      <section className="special-section special-vocational">
-        <div className="section-label">05 / VOCATIONAL TRAINING FOR YOUNG PEOPLE</div>
-        <div className="special-heading"><h2>Practical skills for <em>future choices.</em></h2><p>Through Devi Youth Societies, WDF guides young women and men towards suitable vocational training to develop practical skills, knowledge and abilities.</p></div>
-        <div className="special-vocational-panel"><p>Training can help young people build work-related skills and explore employment or self-employment opportunities. The Federation connects vocational training with savings, entrepreneurship and other youth-development activities to support economic independence and participation in community development.</p><p>WDF also describes opportunities for young people to engage with and work alongside the Federation.</p></div>
-      </section>
-
-      <section className="special-section special-rights">
-        <div className="section-label">06 / WOMEN’S AND CHILDREN’S RIGHTS</div>
-        <div className="special-heading"><h2>Know rights. Build voice. <em>Strengthen protection.</em></h2><p>WDF conducts community awareness programmes to educate women and families about women’s and children’s rights.</p></div>
-        <div className="special-rights-grid"><article><span>UNDERSTANDING AND CONFIDENCE</span><p>Social development initiatives encourage women to understand their rights, build confidence and strengthen leadership skills.</p></article><article><span>SAFETY AND PARTICIPATION</span><p>WDF raises awareness about gender-based violence, including technology-facilitated violence, promotes the protection of women and children, and encourages women’s active participation in community activities.</p></article></div>
-      </section>
-
-      <section className="special-section special-partnerships">
-        <div className="section-label">07 / NGO PARTNERSHIPS AND UNPAID CARE</div>
-        <div className="special-heading"><h2>Collective action with <em>partners.</em></h2><p>The Division implements projects with local and international non-governmental organisations.</p></div>
-        <div className="special-partnership-grid">
-          <article><span>WOMEN’S VOICE AND LEADERSHIP SRI LANKA (NEW APPROACH)</span><h3>Leadership grounded in collective organising</h3><p>Supported by The Asia Foundation, this project trains ten trainers to improve awareness of women’s rights and reach communities; strengthen women’s leadership through community-based women’s collective organising, feminist principles and values-based approaches; and raise awareness of technology-facilitated gender-based violence (TFGBV).</p></article>
-          <article><span>WOMEN AND MEDIA COLLECTIVE (WMC)</span><h3>Recognise unpaid care work</h3><p>In collaboration with WMC, WDF conducts awareness sessions and educational programmes to promote recognition of unpaid care work.</p></article>
-        </div>
-      </section>
-
-      <section className="special-section special-days">
-        <div className="section-label">08 / SPECIAL DAYS AND EVENTS</div>
-        <div className="special-heading"><h2>Marking days that <em>bring people together.</em></h2><p>Activities and celebrations are organised at Janashakthi Bank Society level throughout the year.</p></div>
-        <div className="special-day-grid"><span>International Women’s Day</span><span>Sinhala and Tamil New Year celebrations</span><span>Religious festivals and celebrations</span><span>International Day Against Drug Abuse</span><span>World No Tobacco Day</span></div>
-      </section>
-
-      <section className="special-food">
-        <div className="special-food-copy"><div className="section-label light">09 / DEVI HELA BOJUNHALA</div><h2>Traditional food. <em>Local opportunity.</em></h2><p>WDF manages and operates the Devi Hela Bojunhala to promote traditional Sri Lankan food and support local food production.</p></div>
-        <div className="special-food-detail"><p>The initiative encourages traditional cooking practices and locally grown food while creating income-generating opportunities. It supports women’s participation in food preparation, small-scale food production and entrepreneurship.</p></div>
+      <section className="special-division-context">
+        <div className="section-label">HOW THE DIVISION’S WORK CONNECTS</div>
+        <h2>Social development, rooted in <em>community networks.</em></h2>
+        <p>The document describes Janashakthi Bank Societies as WDF’s economic arm and the Special Projects Division as its social development arm. The programmes connect society groups, community mobilization officers and Women’s Societies with support for wellbeing, rights, skills and livelihoods.</p>
+        <p>Across the 11 activities, the Division combines regular community participation with practical support: children’s libraries and learning events, youth savings and vocational guidance, home food production, awareness and protection activities, and opportunities for women to build home-based income.</p>
+        <small>Programme descriptions and reported figures on this page are based on the supplied Special Projects Division English translation.</small>
       </section>
 
       <section className="special-contact"><div><div className="section-label light">CONNECTED COMMUNITY WORK</div><h2>Explore WDF’s wider <em>development programmes.</em></h2><p>Learn about community groups and services connected with Special Projects.</p></div><div><Link className="text-link" href="/social-mobilisation">Social Mobilisation <Arrow /></Link><Link className="text-link" href="/janashakthi-banks">Janashakthi Banks <Arrow /></Link></div></section>

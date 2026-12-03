@@ -6,10 +6,12 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 const links = [
-  ['Entrepreneurship','/entrepreneurship'], ['Janashakthi Banks','/janashakthi-banks'],
-  ['Micro Insurance','/micro-insurance'], ['Projects','/projects'],
+  ['Janashakthi Banks','/janashakthi-banks'],
   ['Social Mobilisation','/social-mobilisation'],
-  ['Vihara Maha Devi Center','/viharamahadevi-hrd-centre'],
+  ['Micro Insurance','/micro-insurance'],
+  ['Special Projects','/special-project'],
+  ['Entrepreneurship','/entrepreneurship'],
+  ['Vihara Maha Devi Centre','/viharamahadevi-hrd-centre'],
 ];
 const aboutLinks = [['What We Do','/what-we-do'], ['Our Impact','/impact']];
 const resourceLinks = [['Publications','/publications'], ['News & Media','/news-media'], ['Gallery','/gallery']];
@@ -39,12 +41,11 @@ export default function Navbar() {
           <div className="nav-about-top"><Link href="/about" className={pathname === '/about' ? 'active' : ''} onClick={() => { setOpen(false); setAboutOpen(false); }}>About Us</Link><button type="button" aria-label="Show About Us pages" aria-expanded={aboutOpen} onClick={() => setAboutOpen((value) => !value)}><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" /></svg></button></div>
           <div className="nav-submenu">{aboutLinks.map(([label, href]) => <Link key={href} href={href} className={pathname === href || pathname.startsWith(`${href}/`) ? 'active' : ''} onClick={() => { setOpen(false); setAboutOpen(false); }}>{label}</Link>)}</div>
         </div>
-        {links.slice(0, 4).map(([label, href]) => <Link key={href} href={href} className={pathname === href || pathname.startsWith(`${href}/`) ? 'active' : ''} onClick={() => { setOpen(false); setAboutOpen(false); setResourcesOpen(false); }}>{label}</Link>)}
+        {links.slice(0, 6).map(([label, href]) => <Link key={href} href={href} className={pathname === href || pathname.startsWith(`${href}/`) ? 'active' : ''} onClick={() => { setOpen(false); setAboutOpen(false); setResourcesOpen(false); }}>{label}</Link>)}
         <div className={`nav-dropdown${resourcesOpen ? ' is-open' : ''}`}>
           <div className="nav-about-top"><span className={resourceLinks.some(([, href]) => pathname === href || pathname.startsWith(`${href}/`)) ? 'active' : ''}>Resources</span><button type="button" aria-label="Show Resources pages" aria-expanded={resourcesOpen} onClick={() => setResourcesOpen((value) => !value)}><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" /></svg></button></div>
           <div className="nav-submenu">{resourceLinks.map(([label, href]) => <Link key={href} href={href} className={pathname === href || pathname.startsWith(`${href}/`) ? 'active' : ''} onClick={() => { setOpen(false); setAboutOpen(false); setResourcesOpen(false); }}>{label}</Link>)}</div>
         </div>
-        {links.slice(4).map(([label, href]) => <Link key={href} href={href} className={pathname === href || pathname.startsWith(`${href}/`) ? 'active' : ''} onClick={() => { setOpen(false); setAboutOpen(false); setResourcesOpen(false); }}>{label}</Link>)}
       </nav>
       <div className="nav-right"><Link href="/contact" className="nav-contact">Contact</Link><button className="menu" aria-label="Toggle menu" onClick={() => setOpen(v => !v)}>{open ? '×' : '☰'}</button></div>
     </div>

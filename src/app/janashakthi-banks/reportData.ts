@@ -165,7 +165,7 @@ function parseBranchDirectoryCsv(csv: string): BranchRecord[] {
 
 export async function readBranches(): Promise<BranchRecord[]> {
   try {
-    const response = await fetch(PUBLISHED_BRANCH_DIRECTORY_URL, { next: { revalidate: 86_400 } });
+    const response = await fetch(PUBLISHED_BRANCH_DIRECTORY_URL, { next: { revalidate: 300 } });
     if (!response.ok) throw new Error(`Unable to read the published branch directory (${response.status}).`);
     return parseBranchDirectoryCsv(await response.text());
   } catch {

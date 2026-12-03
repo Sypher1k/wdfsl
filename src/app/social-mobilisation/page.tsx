@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageShell from '@/components/PageShell';
 import Arrow from '@/components/Arrow';
+import MembershipAnalytics from '../janashakthi-banks/MembershipAnalytics';
+import { normalizeBranchName, readBranches, readSummaryReports } from '../janashakthi-banks/reportData';
 
 export const metadata: Metadata = {
   title: 'Social Mobilisation',
@@ -9,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const subsystems = [
-  ['Five-member small groups / teams', 'Women from approximately 3–50 families form groups in their local communities. Groups elect a leader and meet weekly.'],
+  ['Five-member small groups / teams', 'Women from approximately 3–5 families form groups in their local communities. Groups elect a leader and meet weekly.'],
   ['Women’s Societies', 'Each small village has a society. WDF works in 1,396 small villages or village clusters; societies meet every two weeks.'],
   ['Janashakthi Bank Societies', 'Societies manage small groups and Women’s Societies within their areas and support members’ economic development.'],
   ['Women’s Development Federation', 'WDF oversees and manages social mobilisation across all 109 Janashakthi Bank Societies.'],
@@ -57,13 +59,20 @@ const learningAreas = [
   { title: 'Attitudes', items: 'Compassion and trust in communities; social justice; democratic values; scientific thinking; self-reliance and self-confidence; service; empowerment of people living in poverty; gender equality and women’s social advancement.' },
 ];
 
-export default function SocialMobilisationPage() {
+export default async function SocialMobilisationPage() {
+  const regions = new Map<string, { district: string; division: string }>((await readBranches()).map(({ name, district, division }) => [normalizeBranchName(name), { district, division }]));
+  const membershipReports = (await readSummaryReports()).map((report) => ({
+    ...report,
+    branches: report.branches.map((branch) => ({ ...branch, ...regions.get(normalizeBranchName(branch.name)) })),
+  }));
+
   return (
     <PageShell
       label="WHAT WE DO / SOCIAL MOBILISATION"
       image={{ src: '/images/wdf-img-18.jpeg', alt: 'Women taking part in a public awareness march' }}
       title={<>Community voice becomes <em>collective action.</em></>}
     >
+     
       <section className="mobilisation-intro">
         <div>
           <div className="section-label">A COMMUNITY-LED APPROACH</div>
@@ -74,11 +83,10 @@ export default function SocialMobilisationPage() {
           <p>People are creative by nature, but physical, social, economic and political factors can prevent some groups from using their abilities effectively. This can leave them silent, powerless and outside mainstream development. WDF works to awaken communities, help them use their potential for their own and society’s benefit, and support organisations that can advance these aims.</p>
         </div>
       </section>
-
-      <section className="mobilisation-pillars" aria-label="Four connected community structures">
-        {['Five-member small groups / teams', 'Women’s Societies', 'Janashakthi Bank Societies', 'Women’s Development Federation'].map((name, i) => (
-          <div key={name}><span>0{i + 1}</span><b>{name}</b></div>
-        ))}
+      <section className="mobilisation-membership-section">
+      <div className="bank-analytics-card-scope">
+        <MembershipAnalytics reports={membershipReports} />
+      </div>
       </section>
 
       <section className="mobilisation-section">
@@ -90,7 +98,7 @@ export default function SocialMobilisationPage() {
 
       <section className="mobilisation-section mobilisation-community">
         <div className="section-label light">02 / FROM HOUSEHOLDS TO VILLAGES</div>
-        <div className="mobilisation-heading"><h2>Small groups grow <em>shared capability.</em></h2><p>Women from approximately 3–50 families voluntarily form a small group in their local area. Members elect a leader, who receives social mobilisation training from WDF.</p></div>
+        <div className="mobilisation-heading"><h2>Small groups grow <em>shared capability.</em></h2><p>Women from approximately 3–5 families voluntarily form a small group in their local area. Members elect a leader, who receives social mobilisation training from WDF.</p></div>
         <div className="mobilisation-feature-grid">
           <article><span>FIVE-MEMBER SMALL GROUPS / TEAMS</span><h3>Learn and act together</h3><p>Through group activities, members develop knowledge, skills and attitudes. Sharing experiences helps them understand the social and economic factors that influence their lives and behaviour.</p><ul>{groupActivities.map((activity) => <li key={activity}>{activity}</li>)}</ul></article>
           <article><span>WOMEN’S SOCIETIES</span><h3>Coordinate village priorities</h3><p>WDF’s programme operates in 1,396 small villages or village clusters. A small village is the smallest community unit reflecting Sri Lanka’s socio-economic characteristics and a practical setting for community organisations and local solutions. Each village has a Women’s Society. Societies meet every two weeks, elect office-bearers each November and train those elected.</p><ul>{societyActivities.map((activity) => <li key={activity}>{activity}</li>)}</ul><p>Assistant Janashakthi Coordinators guide discussions about small-group progress. Groups under each society are assessed and classified using eight recognised criteria.</p></article>

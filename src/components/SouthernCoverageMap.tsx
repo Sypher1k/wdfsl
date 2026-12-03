@@ -39,7 +39,7 @@ export default function SouthernCoverageMap() {
         <div className={`coverage-map-tooltip${activeDivision ? ' is-visible' : ''}`} aria-live="polite">
           {activeDivision ? <><strong>{activeDivision.name}</strong><span>{activeDivision.district} District</span></> : 'Select a division'}
         </div>
-        <svg className="coverage-map-svg" viewBox="90 455 355 365" role="group" aria-label="Map zoomed into southern Sri Lanka, highlighting Divisional Secretariat divisions in Hambantota, Monaragala and Ratnapura districts">
+        <svg className="coverage-map-svg" viewBox="140 600 300 200" role="group" aria-label="Map zoomed into southern Sri Lanka, highlighting Divisional Secretariat divisions in Hambantota, Monaragala and Ratnapura districts">
           <g className="coverage-map-country">
             {mapData.districts.map((district) => <path key={district.name} d={district.d} aria-hidden="true" />)}
           </g>
