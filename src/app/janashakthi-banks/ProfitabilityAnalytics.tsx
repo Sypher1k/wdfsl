@@ -217,7 +217,7 @@ export default function ProfitabilityAnalytics({ reports, summaryOnly = false }:
           <Link className="profit-chart-name" href={`/janashakthi-banks/${branchSlug(branch.name)}`}>{branch.name}</Link>
           <div className="profit-chart-track" title={`${branch.name}: ${value}`} aria-label={`${branch.name}: ${value}`}>
             <span className="profit-chart-zero" />
-            <span className={`profit-chart-bar ${positive ? 'positive' : 'negative'}`} style={{ width: `${width}%`, left: positive ? '50%' : `calc(50% - ${width}%)` }} />
+            {profit !== 0 && <span className={`profit-chart-bar ${positive ? 'positive' : 'negative'}`} style={{ width: `${width}%`, left: positive ? '50%' : `calc(50% - ${width}%)` }} />}
           </div>
           <span className={`profit-chart-value ${positive ? '' : 'negative-text'}`} title={value}>{value}</span>
         </div>;
@@ -239,7 +239,7 @@ export default function ProfitabilityAnalytics({ reports, summaryOnly = false }:
             <Link className="profit-chart-name" href={`/janashakthi-banks/${branchSlug(branch.name)}`}>{branch.name}</Link>
             <div className="profit-chart-track" title={`${branch.name}: ${value}`} aria-label={`${branch.name}: ${value}`}>
               <span className="profit-chart-zero" />
-              <span className={`profit-chart-bar ${positive ? 'positive' : 'negative'}`} style={{ width: `${width}%`, left: positive ? '50%' : `calc(50% - ${width}%)` }} />
+              {profit !== 0 && <span className={`profit-chart-bar ${positive ? 'positive' : 'negative'}`} style={{ width: `${width}%`, left: positive ? '50%' : `calc(50% - ${width}%)` }} />}
             </div>
             <span className={`profit-chart-value ${positive ? '' : 'negative-text'}`} title={value}>{value}</span>
           </div>;

@@ -53,7 +53,7 @@ function SavingsTrend({ values }: { values: { month: string; value: number | nul
     {available.length ? <div className="monthly-trend-data has-values-table">
       <div className="monthly-profit-chart-wrap"><svg className="monthly-profit-chart" viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Bar graph of savings amount by month for the last 12 months">
         {ticks.map((tick, step) => { const tickY = top + step * chartHeight / 4; return <g key={step}><line x1={left} x2={width - right} y1={tickY} y2={tickY} className="monthly-profit-gridline"/><text x={left - 10} y={tickY + 4} textAnchor="end" className="monthly-profit-tick">{formatAxis(tick)}</text></g>; })}
-        {values.map(({ month, value }, index) => value === null ? null : <g key={`${month}-${index}`}><path d={barPath(index, value)} className="monthly-profit-bar"><title>{`${month}: ${format(value)}`}</title></path></g>)}
+        {values.map(({ month, value }, index) => value === null || value === 0 ? null : <g key={`${month}-${index}`}><path d={barPath(index, value)} className="monthly-profit-bar"><title>{`${month}: ${format(value)}`}</title></path></g>)}
         {values.map(({ month }, index) => <text key={`month-${month}-${index}`} x={x(index)} y={height - 38} textAnchor="middle" className="monthly-profit-month">{chartMonth(month)}</text>)}
         <text x={(left + width - right) / 2} y={height - 8} textAnchor="middle" className="monthly-profit-axis-title">Month</text>
         <text transform={`translate(19 ${height / 2}) rotate(-90)`} textAnchor="middle" className="monthly-profit-axis-title">Savings amount</text>

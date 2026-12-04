@@ -72,20 +72,7 @@ export default function AboutPage() {
         <div className="employee-hierarchy-heading">
           <div><h2 id="employee-hierarchy-title">Organizational <em>Structure</em></h2><p>Head Office departments and their reported staff roles.</p></div>
         </div>
-        <div className="staff-summary">
-          <h3>Number of Staff</h3>
-          <table>
-            <thead><tr><th scope="col">Staff category</th><th scope="col">No. of staff</th></tr></thead>
-            <tbody>
-              <tr className="staff-summary-detail"><td>Managers</td><td>110</td></tr>
-              <tr className="staff-summary-detail"><td>Assistant Managers</td><td>98</td></tr>
-              <tr className="staff-summary-detail"><td>Activation Assistant Managers</td><td>166</td></tr>
-              <tr className="staff-summary-subtotal"><th scope="row">Bank Staff</th><td>374</td></tr>
-              <tr><td>Head Office</td><td>122</td></tr>
-              <tr className="staff-summary-total"><th scope="row">Total Staff</th><td>496</td></tr>
-            </tbody>
-          </table>
-        </div>
+ 
         <div className="employee-tree-scroll">
           <div className="employee-tree">
             <article className="employee-tree-root"><span>HEAD OFFICE</span><strong>122</strong><small>STAFF</small></article>
@@ -100,6 +87,20 @@ export default function AboutPage() {
               ))}
             </div>
           </div>
+        </div>
+        <div className="staff-summary">
+          <h3>Number of Staff</h3>
+          <table>
+            <thead><tr><th scope="col">Bank</th><th scope="col">No. of staff</th></tr></thead>
+            <tbody>
+              <tr className="staff-summary-detail"><td>Managers</td><td>110</td></tr>
+              <tr className="staff-summary-detail"><td>Assistant Managers</td><td>98</td></tr>
+              <tr className="staff-summary-detail"><td>Assistant Social Mobilisation Managers</td><td>166</td></tr>
+              <tr className="staff-summary-subtotal"><th scope="row">Total Bank Staff</th><td>374</td></tr>
+              <tr><td>Head Office</td><td>122</td></tr>
+              <tr className="staff-summary-total"><th scope="row">Total Staff</th><td>496</td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
 

@@ -52,7 +52,7 @@ function LoanTrendChart({ title, unit, values }: { title: string; unit: 'LKR' | 
     <div className="loan-trend-data">
       <div className="loan-trend-scroll"><svg className="loan-trend-chart" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${title} over the last ${values.length} months`}>
         {ticks.map((tick, index) => { const tickY = top + index * chartHeight / 4; return <g key={index}><line x1={left} x2={width - right} y1={tickY} y2={tickY} className="loan-trend-grid"/><text x={left - 10} y={tickY + 4} textAnchor="end" className="loan-trend-tick">{formatTick(tick)}</text></g>; })}
-        {values.map(({ month, value }, index) => value === null ? null : <g key={`${month}-${index}`}><path d={barPath(index, value)} className="loan-trend-bar"><title>{`${month}: ${formatFull(value)}`}</title></path></g>)}
+        {values.map(({ month, value }, index) => value === null || value === 0 ? null : <g key={`${month}-${index}`}><path d={barPath(index, value)} className="loan-trend-bar"><title>{`${month}: ${formatFull(value)}`}</title></path></g>)}
         {values.map(({ month }, index) => <text key={`month-${month}-${index}`} x={x(index)} y={height - 38} textAnchor="middle" className="loan-trend-month">{chartMonth(month)}</text>)}
         <text x={(left + width - right) / 2} y={height - 8} textAnchor="middle" className="loan-trend-axis-title">Month</text>
         <text transform={`translate(19 ${height / 2}) rotate(-90)`} textAnchor="middle" className="loan-trend-axis-title">{unit === 'LKR' ? 'Amount (LKR)' : 'Percentage'}</text>

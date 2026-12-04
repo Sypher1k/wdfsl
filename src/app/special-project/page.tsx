@@ -3,11 +3,14 @@ import Link from 'next/link';
 import PageShell from '@/components/PageShell';
 import ResponsiveImage from '@/components/ResponsiveImage';
 import Arrow from '@/components/Arrow';
+import SpecialProjectStats from './SpecialProjectStats';
+import { normalizeBranchName, readBranches, readSummaryReports } from '../janashakthi-banks/reportData';
 
 export const metadata: Metadata = {
   title: 'Special Projects',
   description: 'Explore the Women’s Development Federation’s 11 community-focused Special Projects.',
 };
+export const dynamic = 'force-dynamic';
 
 const specialProjects = [
   {
@@ -101,13 +104,13 @@ const specialProjects = [
   },
 ];
 
-const societyCounts = [
-  ['133', 'Devi Societies', 'Across 99 Janashakthi Bank Societies'],
-  ['449', 'Children’s Societies', 'Established through Janashakthi Bank Societies'],
-  ['572', 'Senior Citizens’ Societies', 'Across the Janashakthi Bank Societies'],
-];
-
-export default function SpecialProjectPage() {
+export default async function SpecialProjectPage() {
+  const [branchDirectory, monthlyReports] = await Promise.all([readBranches(), readSummaryReports()]);
+  const regions = new Map(branchDirectory.map(({ name, district, division }) => [normalizeBranchName(name), { district, division }]));
+  const reports = monthlyReports.map((report) => ({
+    ...report,
+    branches: report.branches.map((branch) => ({ ...branch, ...regions.get(normalizeBranchName(branch.name)) })),
+  }));
   return (
     <PageShell
       label="WHAT WE DO / SPECIAL PROJECTS"
@@ -125,10 +128,7 @@ export default function SpecialProjectPage() {
         </div>
       </section>
 
-      <section className="special-stats" aria-label="Society counts">
-        {societyCounts.map(([count, label, note]) => <div key={label}><strong>{count}</strong><span>{label}</span><small>{note}</small></div>)}
-      </section>
-      <p className="special-source-note">For current figures and programme details, contact WDF.</p>
+      <SpecialProjectStats reports={reports} />
 
       <div className="special-project-list">
         {specialProjects.map((project, index) => (
