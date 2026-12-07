@@ -7,35 +7,28 @@ Production-oriented rebuild of the Women's Development Federation website.
 - `src/app/` — real Next.js App Router routes. Each public page has its own `page.tsx`.
 - `src/components/` — shared layout, navigation, footer and UI components.
 - `src/lib/site.ts` — source-derived static site content.
-- `src/sanity/` — Sanity client, GROQ queries, image helpers and schemas.
+- `src/lib/news.ts` — fetches News & Media articles from Sanity.
+- `src/sanity/` — Sanity client, GROQ queries, image helper and the `newsArticle` schema.
+- `sanity.config.ts` + `src/app/studio/` — Sanity Studio embedded at `/studio`.
 - `src/app/news-media/page.tsx` — newsroom index.
 - `src/app/news-media/[slug]/page.tsx` — individual article pages.
-- `src/app/studio/[[...tool]]/page.tsx` — embedded Sanity Studio.
 - `public/reports/` — supplied WDF annual reports.
 
-## Sanity setup
+## Development
 
-1. Create a Sanity project and a `production` dataset.
-2. Copy `.env.example` to `.env.local` and add the project ID.
-3. Run `npm install`.
-4. Start the app with `npm run dev`.
-5. Open `/studio` to manage News Articles.
-6. Add your production Vercel URL to Sanity API CORS origins.
+1. `npm install`
+2. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SANITY_PROJECT_ID` (from https://www.sanity.io/manage).
+3. In the Sanity project, add `http://localhost:3000` under API → CORS origins with **Allow credentials** ticked.
+4. `npm run dev` — website at `http://localhost:3000`, Studio at `http://localhost:3000/studio`.
 
-The `newsArticle` schema supports title, slug, excerpt, category, publication date, author, featured flag, main image and Portable Text body.
+## Publishing news
 
-Published articles automatically appear on `/news-media`. Clicking an article opens `/news-media/[slug]`.
+In the Studio, create a **News Article**, fill in title, slug, date and body, then **Publish**. It appears on `/news-media` within about a minute, gets its own page at `/news-media/[slug]`, and is added to the sitemap.
 
 ## Vercel
 
-Set these environment variables in the Vercel project:
-
-- `NEXT_PUBLIC_SANITY_PROJECT_ID`
-- `NEXT_PUBLIC_SANITY_DATASET=production`
-- `SANITY_API_VERSION=2026-09-01`
-
-Then deploy normally from GitHub.
+Set `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET` in the Vercel project, and add the production domain to the Sanity project's CORS origins (Allow credentials ticked).
 
 ## Content policy
 
-No current WDF news stories are seeded because no verified article content was supplied. The newsroom displays an empty publishing state until real Sanity articles are created.
+No current WDF news stories are seeded because no verified article content was supplied. The newsroom displays an empty publishing state until real articles are published in Sanity.

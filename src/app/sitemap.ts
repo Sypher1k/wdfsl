@@ -1,2 +1,10 @@
-import type { MetadataRoute } from 'next'; import {client} from '@/sanity/lib/client'; import {NEWS_LIST_QUERY} from '@/sanity/queries';
-export default async function sitemap():Promise<MetadataRoute.Sitemap>{const base='https://wdfsl.org'; const routes=['','about','what-we-do','entrepreneurship','social-mobilisation','special-project','janashakthi-banks','micro-insurance','impact','projects','financials','publications','news-media','gallery','contact']; const pages=routes.map((path: any)=>({url:`${base}/${path}`,lastModified:new Date()})); if(client){const posts=await client.fetch(NEWS_LIST_QUERY); pages.push(...posts.map((post: any)=>({url:`${base}/news-media/${post.slug.current}`,lastModified:post.publishedAt?new Date(post.publishedAt):new Date()})))} return pages}
+import type { MetadataRoute } from 'next';
+import { getNewsArticles } from '@/lib/news';
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const base = 'https://wdfsl.org';
+  const routes = ['', 'about', 'what-we-do', 'entrepreneurship', 'social-mobilisation', 'special-project', 'janashakthi-banks', 'micro-insurance', 'impact', 'projects', 'financials', 'publications', 'news-media', 'gallery', 'contact'];
+  const pages: MetadataRoute.Sitemap = routes.map((path) => ({ url: `${base}/${path}`, lastModified: new Date() }));
+  pages.push(...(await getNewsArticles()).map((article) => ({ url: `${base}/news-media/${article.slug}`, lastModified: article.publishedAt ? new Date(article.publishedAt) : new Date() })));
+  return pages;
+}

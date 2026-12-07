@@ -1,1 +1,3 @@
-import newsArticle from './newsArticle'; export const schemaTypes=[newsArticle];
+import newsArticle from './newsArticle';
+
+export const schemaTypes = [newsArticle];
