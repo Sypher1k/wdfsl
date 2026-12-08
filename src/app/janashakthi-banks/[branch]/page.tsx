@@ -9,6 +9,30 @@ import { branchSlug, readBranches, readBranchNames, readInsuranceYtdData, readSu
 
 export const dynamic = 'force-dynamic';
 
+const branchHeroImages: Record<string, string> = {
+  Angunakolapelessa: '/images/branches/Angunakolapelessa.jpeg',
+  Buttala: '/images/branches/Buttala.jpeg',
+  Debarawewa: '/images/branches/Debarawewa.jpeg',
+  Debokkawa: '/images/branches/Debokkawa.jpeg',
+  Gonnoruwa: '/images/branches/Gonnoruwa.jpeg',
+  Hakuruwela: '/images/branches/Hakuruwela.jpeg',
+  Kadurupokuna: '/images/branches/Kadurupokuna.jpeg',
+  Kataragama: '/images/branches/Kataragama.jpeg',
+  Kudagoda: '/images/branches/Kudagoda.jpeg',
+  Kudawella: '/images/branches/Kudawella.jpeg',
+  Middeniya: '/images/branches/Middeniya.jpeg',
+  Mirijjawila: '/images/branches/Mirijjawila.jpeg',
+  'Moraketi Ara': '/images/branches/Moraketi%20Ara.jpeg',
+  Nakulugamuwa: '/images/branches/Nakulugamuwa.jpg',
+  Nihiluwa: '/images/branches/Nihiluwa.jpeg',
+  Randunuwatta: '/images/branches/Randunuwatta.jpg',
+  Seenukkuwa: '/images/branches/Seenukkuwa.jpg',
+  Senapura: '/images/branches/Senapura.jpg',
+  Tanamalwila: '/images/branches/Tanamalwila.jpg',
+  Uduvila: '/images/branches/Uduvila.jpg',
+  Welandagoda: '/images/branches/Welandagoda.jpg',
+};
+
 export async function generateMetadata({ params }: { params: Promise<{ branch: string }> }) {
   const [{ branch }, branchNames] = await Promise.all([params, readBranchNames()]);
   const name = branchNames.find((candidate) => branchSlug(candidate) === branch);
@@ -34,7 +58,7 @@ export default async function BankBranchPage({ params }: { params: Promise<{ bra
     return branch ? { ...report, branches: [branch], loans: branch.loans, savings: branch.savings, membership: branch.membership } : { ...report, branches: [], loans: { ...report.loans, outstandingLoanAmount: null, numberOfBorrowers: null, monthlyLoanDisbursement: null, monthlyBorrowerCount: null, atRiskLoanAmount: null, parPercentage: null, totalArrearsLoanAmount: null, numberOfArrearsBorrowers: null }, savings: { totalSavingsAmount: null, savingsMembers: null }, membership: Object.fromEntries(Object.keys(report.membership).map((key) => [key, null])) as typeof report.membership };
   });
 
-  return <PageShell label="JANASHAKTHI BANKS · BRANCH" image={{ src: '/images/wdf-img-4.jpeg', alt: 'Women gathered around records at a community banking meeting' }} title={<>Janashakthi Bank, <em>{branchName}</em></>}>
+  return <PageShell label="JANASHAKTHI BANKS · BRANCH" image={{ src: branchHeroImages[branchName] ?? '/images/wdf-img-4.jpeg', alt: branchHeroImages[branchName] ? `${branchName} branch` : 'Women gathered around records at a community banking meeting' }} title={<>Janashakthi Bank, <em>{branchName}</em></>}>
     <p className="branch-back-link"><a href="/janashakthi-banks#explore-bank-branches">← All Janashakthi branches</a></p>
     <section className="branch-contact-layout" aria-label={`${branchName} branch contact details`}>
       <div className="branch-contact-details">

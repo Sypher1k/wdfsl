@@ -377,12 +377,12 @@
 .nav-about-top>span.active{color:var(--wine)}
 .nav-about-top>button{display:inline-flex;align-items:center;justify-content:center;align-self:center;width:24px;height:34px;border:0;background:transparent;color:#655d55;padding:0;font-weight:800;line-height:1}
 .nav-about-top>button svg{display:block;width:17px;height:17px;overflow:visible;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
-.nav-submenu{display:none;position:absolute;top:100%;left:0;min-width:175px;flex-direction:column;gap:2px;padding:8px;background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 24px rgba(39,35,31,.1)}
+.nav-submenu{display:none;position:absolute;top:100%;left:0;min-width:175px;flex-direction:column;gap:2px;padding:8px;background:var(--paper);border:0;border-radius:5px;box-shadow:0 10px 24px rgba(39,35,31,.1)}
 .nav-dropdown:hover .nav-submenu,.nav-dropdown:focus-within .nav-submenu,.nav-dropdown.is-open .nav-submenu{display:flex}
 .nav nav .nav-submenu a{padding:10px 12px;white-space:nowrap}
 .nav nav .nav-submenu a:hover{background:var(--cream)}
 @media(min-width:1201px){.nav nav a,.nav-right .nav-contact{font-size:14.3px;font-weight:400}.nav-about-top>span{font-size:14.3px;font-weight:400}.nav nav .nav-dropdown{gap:0}}
-@media(max-width:1200px){.nav.open nav .nav-dropdown{width:100%;display:block}.nav.open nav .nav-about-top{width:100%;justify-content:space-between}.nav.open nav .nav-about-top>button{width:44px;height:40px;padding:0}.nav.open nav .nav-about-top>button svg{width:20px;height:20px}.nav.open nav .nav-submenu{position:static;min-width:0;box-shadow:none;border:0;border-left:1px solid var(--line);margin:0 0 6px 10px;padding:0 0 0 10px}.nav.open nav .nav-submenu a{width:100%;padding:12px 8px;font-size:15.73px}}
+@media(max-width:1200px){.nav.open nav .nav-dropdown{width:100%;display:block}.nav.open nav .nav-about-top{width:100%;justify-content:space-between}.nav.open nav .nav-about-top>button{width:44px;height:40px;padding:0}.nav.open nav .nav-about-top>button svg{width:20px;height:20px}.nav.open nav .nav-submenu{position:static;min-width:0;box-shadow:none;border:0;border-radius:5px;margin:0 0 6px 10px;padding:0 0 0 10px}.nav.open nav .nav-submenu a{width:100%;padding:12px 8px;font-size:15.73px}}
 
 .about-story{margin:0 0 100px;padding:0 0 70px;border-bottom:1px solid var(--line)}
 .about-story>.section-label{margin-bottom:18px}
@@ -564,3 +564,17 @@
 @media(max-width:1200px){.nav.open nav .nav-submenu a{font-size:12.584px}}
 @media(max-width:900px){.special-project-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.special-project-analytics{margin-bottom:55px}.special-project-filters{grid-template-columns:1fr}.special-project-filters .profit-table-filter{width:100%}}
+
+/* Annual report rows: compact editorial links, scoped to the publications page. */
+.annual-report-list{margin-top:56px}
+.annual-report-list .annual-report-row{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:104px;padding:18px 20px;color:inherit;text-decoration:none;transition:background-color 240ms ease,opacity 240ms ease}
+.annual-report-list .annual-report-row:hover{background:rgba(244,238,228,.55)}
+.annual-report-list .annual-report-row:focus-visible{position:relative;z-index:1;outline:2px solid var(--wine);outline-offset:3px}
+.annual-report-details{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.annual-report-list .annual-report-label{color:var(--wine);font-size:9px;line-height:1.4;letter-spacing:.16em}
+.annual-report-list .annual-report-year{font:400 clamp(32px,4vw,42px)/1 'DM Serif Display',Georgia,serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.annual-report-action{display:inline-flex;align-items:center;justify-content:flex-end;gap:10px;min-height:44px;color:var(--wine);font-size:12px;font-weight:800;white-space:nowrap}
+.annual-report-action>span{display:inline-block;transition:transform 240ms ease}
+.annual-report-row:hover .annual-report-action>span,.annual-report-row:focus-visible .annual-report-action>span{transform:translate(3px,-2px)}
+@media(max-width:600px){.annual-report-list{margin-top:36px}.annual-report-list .annual-report-row{min-height:88px;padding:14px 10px;gap:12px}.annual-report-list .annual-report-year{font-size:34px}.annual-report-action{font-size:11px;gap:7px}}
+@media(prefers-reduced-motion:reduce){.annual-report-list .annual-report-row,.annual-report-action>span{transition:none}}
