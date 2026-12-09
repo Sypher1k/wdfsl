@@ -8,7 +8,7 @@ export default defineType({
     defineField({ name: 'title', title: 'Title', type: 'string', validation: (r) => r.required() }),
     defineField({ name: 'slug', title: 'Slug', type: 'slug', options: { source: 'title', maxLength: 96 }, validation: (r) => r.required() }),
     defineField({ name: 'excerpt', title: 'Excerpt', type: 'text', rows: 3, validation: (r) => r.max(280) }),
-    defineField({ name: 'category', title: 'Category', type: 'string', options: { list: ['News', 'Events', 'Special Events', 'Announcements', 'Media'] }, initialValue: 'News' }),
+    defineField({ name: 'category', title: 'Category', type: 'string', options: { list: ['News', 'Events', 'Special Projects', 'Announcements', 'Media'] }, initialValue: 'News' }),
     defineField({ name: 'publishedAt', title: 'Published date', type: 'datetime', initialValue: () => new Date().toISOString(), validation: (r) => r.required() }),
     defineField({ name: 'author', title: 'Author', type: 'string' }),
     defineField({ name: 'featured', title: 'Featured on newsroom', type: 'boolean', initialValue: false }),
