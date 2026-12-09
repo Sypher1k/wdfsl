@@ -55,7 +55,7 @@ export default async function BankPage() {
     // prevent a report branch from receiving its matching region metadata.
     branches: report.branches.map((branch) => ({ ...branch, ...regions.get(normalizeBranchName(branch.name)) })),
   }));
-  return <PageShell label="JANASHAKTHI BANKS" image={{ src: '/images/janashakthi-banks.jpg', alt: 'Women gathered around records at a community banking meeting' }} title={<>Community finance, <em>built from within.</em>}>
+  return <PageShell label="JANASHAKTHI BANKS" image={{ src: '/images/janashakthi-banks.jpg', alt: 'Women gathered around records at a community banking meeting' }} title={<>Community finance, <em>built from within.</em></>}>
     <section className="bank-governance">
       <div className="section-label">GOVERNANCE AND OPERATIONS</div>
       <div className="bank-governance-intro">
