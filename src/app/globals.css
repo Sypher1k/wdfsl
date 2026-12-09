@@ -523,6 +523,25 @@
   .hrd-hero{grid-template-columns:2fr 3fr}
 }
 
+/* Keep the centre page typography in step with the main site's reading scale. */
+.hrd-hero h1{font-size:clamp(56px,7vw,96px)}
+.hrd-hero .hrd-kicker,.hrd-label{font-size:11px;line-height:1.5}
+.hrd-hero .hrd-lead{font-size:clamp(16px,1.5vw,19px);line-height:1.7}
+.hrd-hero-note{font-size:10px}
+.hrd-hero .hrd-button,.hrd-text-link{font-size:12px}
+.hrd-gallery-heading h2,.hrd-section-heading h2,.hrd-buildings h2,.hrd-location h2,.hrd-contact h2{font-size:clamp(40px,5vw,64px)}
+.hrd-intro-copy p,.hrd-section-heading>p,.hrd-timeline p,.hrd-location-grid>div>p,.hrd-contact-heading>div>p:last-child{font-size:15px;line-height:1.75}
+.hrd-purpose article>p:last-child{font-size:20px;line-height:1.65}
+.hrd-service-grid h3,.hrd-facility-grid h3,.hrd-timeline h3{font-size:clamp(21px,2vw,27px)}
+.hrd-service-grid article>span,.hrd-facility-grid article>span,.hrd-timeline article>span{font-size:12px}
+.hrd-facility-grid li{font-size:14px;line-height:1.65}
+.hrd-gallery-grid figcaption{font-size:14px}
+.hrd-contact address,.hrd-contact address a{font-size:14px;line-height:1.7}
+.hrd-contact address>span:first-child{font-size:25px}
+.hrd-contact-form label{font-size:12px}
+.hrd-form-note{font-size:12px}
+@media(max-width:600px){.hrd-hero h1{font-size:48px}.hrd-hero .hrd-kicker,.hrd-label{font-size:10px}.hrd-hero .hrd-lead{font-size:16px}.hrd-gallery-heading h2,.hrd-section-heading h2,.hrd-buildings h2,.hrd-location h2,.hrd-contact h2{font-size:40px}.hrd-intro-copy p,.hrd-section-heading>p,.hrd-timeline p,.hrd-location-grid>div>p,.hrd-contact-heading>div>p:last-child{font-size:14px}.hrd-purpose article>p:last-child{font-size:18px}.hrd-service-grid h3,.hrd-facility-grid h3,.hrd-timeline h3{font-size:21px}}
+
 .special-project-list{display:grid;gap:34px;margin:72px 0 90px}
 .special-project-feature{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:38px;align-items:stretch;padding:32px;background:var(--paper);border:1px solid var(--line)}
 .special-project-feature.is-reversed .special-project-copy{order:2}
@@ -567,6 +586,42 @@
 
 /* Annual report rows: compact editorial links, scoped to the publications page. */
 .annual-report-list{margin-top:56px}
+.home-news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:60px}
+.home-news-card{min-width:0;background:var(--cream);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.home-news-image{display:block;position:relative;height:245px;overflow:hidden}
+.home-news-image img{object-fit:cover}
+.home-news-body{padding:24px}
+.home-news-meta{display:flex;justify-content:space-between;gap:12px;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--wine)}
+.home-news-meta time{color:var(--muted);letter-spacing:.02em;text-align:right}
+.home-news-card h3{font-size:27px;margin:16px 0 10px}
+.home-news-card h3 a{color:inherit;text-decoration:none}
+.home-news-card p{font-size:12px}
+.home-news-more{min-height:210px;padding:28px;background:var(--forest);color:#fff;text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;border-radius:5px}
+.home-news-more .section-label{margin:0;color:var(--sand)}
+.home-news-more strong{font:400 32px/1.1 'DM Serif Display',Georgia,serif;max-width:260px}
+.home-news-more-arrow{align-self:flex-end;font-size:24px}
+.home-news-more-arrow>span{display:block;transition:transform 240ms ease}
+.home-news-more:hover .home-news-more-arrow>span{transform:translate(4px,-4px)}
+@media(max-width:900px){.home-news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.home-news-grid{grid-template-columns:1fr}.home-news-image{height:230px}}
+@media(prefers-reduced-motion:reduce){.home-news-more-arrow>span{transition:none}}
+.newsletter-library{margin-top:100px}
+.newsletter-library-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}
+.newsletter-library-heading h2{font:400 clamp(36px,5vw,56px)/1.05 'DM Serif Display',Georgia,serif;margin:12px 0 0}
+.newsletter-library-heading p{max-width:360px;margin:0 0 4px}
+.newsletter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.newsletter-card{display:flex;flex-direction:column;min-width:0;color:inherit;text-decoration:none}
+.newsletter-thumbnail-wrap{display:block;overflow:hidden;background:var(--cream);aspect-ratio:3/4}
+.newsletter-thumbnail{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 260ms ease}
+.newsletter-card:hover .newsletter-thumbnail,.newsletter-card:focus-visible .newsletter-thumbnail{transform:scale(1.025)}
+.newsletter-card:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
+.newsletter-card-title{font:400 24px 'DM Serif Display',Georgia,serif;margin-top:16px}
+.newsletter-card-action{display:flex;align-items:center;gap:8px;color:var(--wine);font-size:11px;font-weight:800;margin-top:8px}
+.newsletter-card-action>span{transition:transform 240ms ease}
+.newsletter-card:hover .newsletter-card-action>span{transform:translate(3px,-2px)}
+@media(max-width:900px){.newsletter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.newsletter-library{margin-top:70px}.newsletter-library-heading{align-items:flex-start;flex-direction:column}.newsletter-grid{gap:24px 14px}.newsletter-card-title{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.newsletter-thumbnail,.newsletter-card-action>span{transition:none}}
 .annual-report-list .annual-report-row{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:104px;padding:18px 20px;color:inherit;text-decoration:none;transition:background-color 240ms ease,opacity 240ms ease}
 .annual-report-list .annual-report-row:hover{background:rgba(244,238,228,.55)}
 .annual-report-list .annual-report-row:focus-visible{position:relative;z-index:1;outline:2px solid var(--wine);outline-offset:3px}

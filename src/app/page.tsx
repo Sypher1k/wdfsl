@@ -4,6 +4,8 @@ import ResponsiveImage from '@/components/ResponsiveImage';
 import SouthernCoverageMap from '@/components/SouthernCoverageMap';
 import Arrow from '@/components/Arrow';
 import { locations, programs } from '@/lib/site';
+import { getNewsArticles } from '@/lib/news';
+import { urlForImage } from '@/sanity/image';
 import { readSummaryReports } from './janashakthi-banks/reportData';
 
 const amount = new Intl.NumberFormat('en-LK', { maximumFractionDigits: 0 });
@@ -32,7 +34,8 @@ const featuredSpecialProjects = [
 export const revalidate = 86_400;
 
 export default async function HomePage() {
- const reports = await readSummaryReports();
+ const [reports, newsArticles] = await Promise.all([readSummaryReports(), getNewsArticles()]);
+ const latestNews = newsArticles.slice(0, 5);
  const latestReport = reports[0];
  const latestReportMonth = latestReport?.reportMonth.toLowerCase().replace(/^\w/, (letter) => letter.toUpperCase());
  const latestYear = Number(latestReport?.reportMonth.split(' ').pop());
@@ -66,6 +69,6 @@ export default async function HomePage() {
   <section className="editorial section"><div className="editorial-image"><ResponsiveImage src="/images/wdf-img-12.jpeg" alt="A woman developing sewing skills as part of a livelihood activity"/></div><div className="editorial-copy"><div className="section-label">06 / WOMEN’S EMPOWERMENT</div><h2>Creating pathways to <em>economic independence.</em></h2><p>Women are supported through savings, access to credit, entrepreneurship, vocational training, counselling and community organizations.</p><Link className="text-link" href="/social-mobilisation">Discover women’s empowerment <Arrow/></Link></div></section>
   <section className="projects-preview section"><div className="section-label">07 / SPECIAL PROJECTS</div><div className="split-head"><h2>Projects rooted in <em>community.</em></h2></div><div className="project-grid">{featuredSpecialProjects.map((project) => <article key={project.title}><div className="project-photo"><ResponsiveImage src={project.image} alt={project.alt}/></div><small>SPECIAL PROJECTS</small><h3>{project.title}</h3><p>{project.text}</p></article>)}<Link className="project-grid-more" href="/special-project"><span>See all projects</span><Arrow/></Link></div></section>
   <section className="bank-feature entrepreneurship-feature"><div className="bank-image"><ResponsiveImage src="/images/entrepreneurship-workshop-plant-demo.jpeg" alt="A facilitator demonstrates a plant to women attending an entrepreneurship programme"/></div><div className="bank-copy"><div className="section-label light">08 / ENTREPRENEURSHIP</div><h2>Turn an idea into <em>opportunity.</em></h2><p>WDF’s Entrepreneurship Development Division helps women start and grow businesses through practical guidance, business planning, training and access to markets and support.</p><Link className="btn light-btn" href="/entrepreneurship">Explore Entrepreneurship <Arrow/></Link></div></section>
-  <section className="news-preview section"><div className="section-label">09 / NEWS &amp; MEDIA</div><div className="split-head"><h2>Updates from the <em>Federation.</em></h2><Link className="text-link" href="/news-media">Visit newsroom <Arrow/></Link></div><div className="news-grid"><article><small>NEWSROOM</small><h3>Official WDF updates</h3><p>News, programme updates, organizational milestones and announcements published through the newsroom.</p></article><article><small>EVENTS</small><h3>Community events</h3><p>Upcoming and past activities can be presented as dated stories with photographs and details.</p></article><article><small>MEDIA</small><h3>Media resources</h3><p>Official statements, interviews and media resources can be managed alongside news content.</p></article></div></section>
+  <section className="news-preview section"><div className="section-label">09 / NEWS &amp; MEDIA</div><div className="split-head"><h2>Updates from the <em>Federation.</em></h2><Link className="text-link" href="/news-media">Visit newsroom <Arrow/></Link></div><div className="home-news-grid">{latestNews.map((article) => { const image = article.mainImage?.asset ? urlForImage(article.mainImage).width(900).height(580).fit('crop').url() : null; return <article className="home-news-card" key={article._id}>{image && <Link href={`/news-media/${article.slug}`} className="home-news-image"><Image src={image} alt={article.mainImage?.alt || article.title} fill sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"/></Link>}<div className="home-news-body"><div className="home-news-meta"><span>{article.category || 'News'}</span>{article.publishedAt && <time dateTime={article.publishedAt}>{new Intl.DateTimeFormat('en-LK',{day:'2-digit',month:'long',year:'numeric'}).format(new Date(article.publishedAt))}</time>}</div><h3><Link href={`/news-media/${article.slug}`}>{article.title}</Link></h3>{article.excerpt && <p>{article.excerpt}</p>}<Link className="text-link" href={`/news-media/${article.slug}`}>Read article <Arrow/></Link></div></article>})}<Link className="home-news-more" href="/news-media"><span className="section-label">NEWS &amp; EVENTS</span><strong>See all news and events</strong><span className="home-news-more-arrow"><Arrow/></span></Link></div></section>
  </main>;
 }

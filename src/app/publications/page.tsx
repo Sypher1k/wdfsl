@@ -6,6 +6,12 @@ export const metadata = { title: 'Publications' };
 
 export default function PublicationsPage() {
   const annualReports = [...reports].sort((a, b) => b - a);
+  const newsletters = [
+    { title: 'October 2026', file: 'Devi_2026_Ocober' },
+    { title: 'October 2025', file: 'Devi_2025_October' },
+    { title: 'June 2025', file: 'Devi_2025_June' },
+    { title: 'April 2025', file: 'Devi_2025_April' },
+  ];
 
   return (
     <PageShell
@@ -41,10 +47,33 @@ export default function PublicationsPage() {
           </a>
         ))}
       </div>
-      <div className="publication-note">
-        <div className="section-label">PUBLICATION NOTE</div>
-        <p>This section is intentionally structured as a publication library. New official WDF publications can be added here without changing the site architecture.</p>
-      </div>
+      <section className="newsletter-library" aria-labelledby="newsletter-heading">
+        <div className="newsletter-library-heading">
+          <div>
+            <div className="section-label">E-NEWSLETTER</div>
+            <h2 id="newsletter-heading">DEVI newsletters</h2>
+          </div>
+          <p>Stories, updates and community news from WDF.</p>
+        </div>
+        <div className="newsletter-grid">
+          {newsletters.map(({ title, file }) => (
+            <a
+              className="newsletter-card"
+              key={file}
+              href={`/e-newsletter/${file}.pdf`}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Open the ${title} DEVI newsletter in a new tab`}
+            >
+              <span className="newsletter-thumbnail-wrap">
+                <img className="newsletter-thumbnail" src={`/e-newsletter/${file}.jpg`} alt={`${title} DEVI newsletter cover`} loading="lazy" />
+              </span>
+              <span className="newsletter-card-title">DEVI · {title}</span>
+              <span className="newsletter-card-action">Open newsletter <Arrow /></span>
+            </a>
+          ))}
+        </div>
+      </section>
     </PageShell>
   );
 }
