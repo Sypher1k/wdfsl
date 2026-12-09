@@ -21,11 +21,11 @@ const facilityGroups = [
 ];
 
 const centreImages = [
-  { src: '/images/vihara-centre-main-entrance.jpeg', alt: 'Main entrance and front garden of Vihara Maha Devi Human Development Center', caption: 'A welcoming place to learn', className: 'hrd-gallery-feature' },
-  { src: '/images/vihara-lecture-hall.jpeg', alt: 'Seating and presentation space in the centre’s lecture hall', caption: 'Lecture and conference space', className: '' },
-  { src: '/images/vihara-centre-building.jpeg', alt: 'Green exterior and veranda of the Vihara Maha Devi Centre', caption: 'The centre grounds', className: '' },
-  { src: '/images/vihara-accommodation-room.jpeg', alt: 'Guest room with twin beds at the centre', caption: 'Residential accommodation', className: '' },
-  { src: '/images/vihara-centre-gardens.jpeg', alt: 'Garden path and trees around the centre', caption: 'A calm setting in Mirijjawila', className: '' },
+  { src: '/images/devi-hela-bojunhala-hospitality.jpg', alt: 'Staff welcoming visitors with a selection of fresh fruit', caption: 'Food and hospitality', className: 'hrd-gallery-feature' },
+  { src: '/images/devi-hela-bojunhala-food-service.jpg', alt: 'A staff member presenting freshly prepared drinks', caption: 'Food and hospitality', className: '' },
+  { src: '/images/devi-hela-bojunhala-outlet.jpg', alt: 'The green-fronted Devi Hela Bojunhala food outlet', caption: 'The food outlet', className: '' },
+  { src: '/images/devi-hela-bojunhala-visitors.jpg', alt: 'Visitors seated together for refreshments at the centre', caption: 'Welcoming visitors', className: '' },
+  { src: '/images/devi-hela-bojunhala-market.jpg', alt: 'Community stalls under the trees at an outdoor event', caption: 'Community events', className: '' },
 ];
 
 export default function ViharamahadeviCentrePage() {
@@ -38,7 +38,7 @@ export default function ViharamahadeviCentrePage() {
         <div className="hrd-actions"><a className="hrd-button" href="#services">Explore the centre <span>↓</span></a><a className="hrd-text-link" href="#contact">Make an enquiry <span>↗</span></a></div>
         <div className="hrd-hero-note"><span>Established 1999</span><i/> <span>Training · Stay · Gather</span></div>
       </div>
-      <div className="hrd-hero-art" aria-hidden="true"><div className="hrd-sun"/><div className="hrd-arch"><div/><div/><div/></div><span className="hrd-art-caption">Mirijjawila<br/>Hambantota</span></div>
+      <div className="hrd-hero-art hrd-hero-photo"><Image src="/images/devi-hela-bojunhala-team.jpg" alt="The Devi Hela Bojunhala team gathered outside their food outlet" fill priority sizes="(max-width: 600px) 100vw, 42vw"/><span className="hrd-art-caption">Devi Hela Bojunhala<br/>Mirijjawila</span></div>
     </section>
 
     <section className="hrd-gallery hrd-wrap" aria-label="Vihara Maha Devi Centre facilities">

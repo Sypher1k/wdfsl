@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageShell from '@/components/PageShell';
+import ResponsiveImage from '@/components/ResponsiveImage';
 import Arrow from '@/components/Arrow';
 import MembershipAnalytics from '../janashakthi-banks/MembershipAnalytics';
 import { normalizeBranchName, readBranches, readSummaryReports } from '../janashakthi-banks/reportData';
@@ -70,7 +71,7 @@ export default async function SocialMobilisationPage() {
   return (
     <PageShell
       label="WHAT WE DO / SOCIAL MOBILISATION"
-      image={{ src: '/images/wdf-img-18.jpeg', alt: 'Women taking part in a public awareness march' }}
+      image={{ src: '/images/social-mobilisation-main.jpg', alt: 'A facilitator addresses women at a community mobilisation session' }}
       title={<>Community voice becomes <em>collective action.</em></>}
     >
      
@@ -82,6 +83,14 @@ export default async function SocialMobilisationPage() {
         <div>
           <p className="large-copy">Social mobilisation helps people recognise and use their potential, have a voice, and take part in decisions that affect their communities.</p>
           <p>People are creative by nature, but physical, social, economic and political factors can prevent some groups from using their abilities effectively. This can leave them silent, powerless and outside mainstream development. WDF works to awaken communities, help them use their potential for their own and society’s benefit, and support organisations that can advance these aims.</p>
+        </div>
+      </section>
+      <section className="mobilisation-gallery" aria-label="Social mobilisation activities">
+        <div className="section-label">COMMUNITY MEETINGS AND LEARNING</div>
+        <div className="mobilisation-gallery-grid">
+          <figure className="mobilisation-gallery-feature"><ResponsiveImage src="/images/social-mobilisation-small-groups.jpg" alt="Women meet together in a local community group" /><figcaption>Small groups learn and plan together</figcaption></figure>
+          <figure><ResponsiveImage src="/images/social-mobilisation-womens-society.jpg" alt="Women gather around a table for a society discussion" /><figcaption>Women’s Society discussions</figcaption></figure>
+          <figure><ResponsiveImage src="/images/social-mobilisation-facilitator.jpg" alt="A woman facilitator speaks with a group of community members" /><figcaption>Facilitators support shared learning</figcaption></figure>
         </div>
       </section>
       <section className="mobilisation-membership-section">

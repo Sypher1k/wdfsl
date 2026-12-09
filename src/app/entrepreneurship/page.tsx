@@ -46,7 +46,7 @@ export default function EntrepreneurshipPage() {
   return (
     <PageShell
       label="WOMEN’S DEVELOPMENT FEDERATION / ENTREPRENEURSHIP"
-      image={{ src: '/images/entrepreneurship-workshop-plant-demo.jpeg', alt: 'A facilitator demonstrates a plant to women attending a community workshop' }}
+      image={{ src: '/images/entrepreneurship-main-training.jpg', alt: 'A facilitator leads a business training session for women entrepreneurs' }}
       title={<>Turn your dream of becoming a successful woman entrepreneur into <em>reality!</em></>}
     >
       <section className="entre-intro">
@@ -55,9 +55,10 @@ export default function EntrepreneurshipPage() {
       </section>
 
       <section className="entre-gallery" aria-label="Entrepreneurship programme activities">
-        <figure className="entre-gallery-main"><ResponsiveImage src="/images/entrepreneurship-workshop-session.jpeg" alt="Women take part in a group discussion during a training programme" /></figure>
-        <figure><ResponsiveImage src="/images/entrepreneurship-workshop-discussion.jpeg" alt="A facilitator leads a discussion with women in a community training session" /></figure>
-        <figure><ResponsiveImage src="/images/entrepreneurship-workshop-session.jpeg" alt="Women listen during a community entrepreneurship workshop" /></figure>
+        <figure className="entre-gallery-main"><ResponsiveImage src="/images/entrepreneurship-training-discussion.jpg" alt="Women take part in a group discussion during a business training programme" /></figure>
+        <figure><ResponsiveImage src="/images/entrepreneurship-practical-training.jpg" alt="A facilitator demonstrates a practical skill to women entrepreneurs" /></figure>
+        <figure><ResponsiveImage src="/images/entrepreneurship-business-skills.jpg" alt="Women listen and share ideas during an entrepreneurship workshop" /></figure>
+        <figure><ResponsiveImage src="/images/entrepreneurship-nursery.jpg" alt="Young plants growing in a nursery as an example of an income-generating activity" /></figure>
       </section>
 
       <section className="entre-services">

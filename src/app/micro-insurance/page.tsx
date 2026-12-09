@@ -67,7 +67,7 @@ export default async function MicroInsurancePage() {
           <div className="actions"><Link className="btn dark" href="/contact">Contact WDF <Arrow /></Link><a className="btn ghost" href="#policies">Explore insurance services</a></div>
           <div className="micro-hero-note"><span>COMMUNITY-LED</span><span>ROOTED IN SOCIAL DEVELOPMENT</span></div>
         </div>
-        <div className="micro-hero-image"><ResponsiveImage src="/images/wdf-img-21.jpeg" alt="Women members meeting and sharing together in their community" /></div>
+        <div className="micro-hero-image"><ResponsiveImage src="/images/micro-insurance-main.jpg" alt="A WDF representative hands a document to a woman member at a Janashakthi Bank Society" /></div>
       </section>
 
       <InsuranceYtdSummary branches={insuranceBranches} reportMonth={insuranceData.reportMonth} />
@@ -81,6 +81,15 @@ export default async function MicroInsurancePage() {
         <div className="protection-ribbon" aria-label="How protection supports families"><span>Prepare for uncertainty</span><i>✳</i><span>Reduce household strain</span><i>✳</i><span>Build resilience together</span></div>
       </section>
 
+      <section className="section micro-community-gallery" aria-label="Community members and Janashakthi Bank Society representatives">
+        <div className="section-label">COMMUNITY SUPPORT IN PRACTICE</div>
+        <div className="micro-community-gallery-grid">
+          <figure><ResponsiveImage src="/images/micro-insurance-member-support.jpg" alt="A member receives a document from a society representative" /><figcaption>Support through local relationships</figcaption></figure>
+          <figure><ResponsiveImage src="/images/micro-insurance-community.jpg" alt="Women gathered at a community meeting" /><figcaption>Connected through the community network</figcaption></figure>
+          <figure><ResponsiveImage src="/images/micro-insurance-society.jpg" alt="A member and representative meet at a Janashakthi Bank Society" /><figcaption>Member services at a local society</figcaption></figure>
+        </div>
+      </section>
+
       <section className="section micro-policies" id="policies">
         <div className="section-label">02 / OUR INSURANCE POLICIES</div>
         <div className="micro-section-heading"><div><h2>Eight schemes.<br /><em>Community protection.</em></h2></div><p>These schemes include contribution rates, benefits and eligibility details. Open a scheme to learn more. Confirm current availability and full policy terms with WDF before relying on any figures.</p></div>
@@ -89,7 +98,7 @@ export default async function MicroInsurancePage() {
       </section>
 
       <section className="micro-purpose">
-        <div className="micro-purpose-image"><ResponsiveImage src="/images/wdf-img-4.jpeg" alt="Janashakthi Bank Society members working together around records" /></div>
+        <div className="micro-purpose-image"><ResponsiveImage src="/images/micro-insurance-network.jpg" alt="Women members gathered at a Janashakthi Bank Society" /></div>
         <div className="micro-purpose-copy"><div className="section-label light">03 / SUPPORTING FAMILY RESILIENCE</div><h2>Protection is part of a <em>stronger safety net.</em></h2><p>Microinsurance offers affordable protection against unexpected risks, helping low-income households manage illness, accidents, death and natural disasters.</p><ul><li>Reduce the financial burden of sudden events</li><li>Help protect family income and savings</li><li>Support financial risk management</li><li>Connect underserved households with financial services</li></ul><p className="micro-qualification">Scheme benefits and eligibility depend on current official terms from WDF.</p></div>
       </section>
 
