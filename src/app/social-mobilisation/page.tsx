@@ -5,6 +5,10 @@ import ResponsiveImage from '@/components/ResponsiveImage';
 import Arrow from '@/components/Arrow';
 import MembershipAnalytics from '../janashakthi-banks/MembershipAnalytics';
 import { normalizeBranchName, readBranches, readSummaryReports } from '../janashakthi-banks/reportData';
+import socialMobilisationHero from '@/data/images/sm_hero.jpg';
+import socialMeetingOne from '@/data/images/sm_meet_1.jpg';
+import socialMeetingTwo from '@/data/images/sm_meet_2.jpg';
+import socialMeetingThree from '@/data/images/sm_meet_3.jpg';
 
 export const metadata: Metadata = {
   title: 'Social Mobilisation',
@@ -71,7 +75,7 @@ export default async function SocialMobilisationPage() {
   return (
     <PageShell
       label="WHAT WE DO / SOCIAL MOBILISATION"
-      image={{ src: '/images/social-mobilisation-main.jpg', alt: 'A facilitator addresses women at a community mobilisation session' }}
+      image={{ src: socialMobilisationHero.src, alt: 'Women attend a social mobilisation session' }}
       title={<>Community voice becomes <em>collective action.</em></>}
     >
      
@@ -88,9 +92,9 @@ export default async function SocialMobilisationPage() {
       <section className="mobilisation-gallery" aria-label="Social mobilisation activities">
         <div className="section-label">COMMUNITY MEETINGS AND LEARNING</div>
         <div className="mobilisation-gallery-grid">
-          <figure className="mobilisation-gallery-feature"><ResponsiveImage src="/images/social-mobilisation-small-groups.jpg" alt="Women meet together in a local community group" /><figcaption>Small groups learn and plan together</figcaption></figure>
-          <figure><ResponsiveImage src="/images/social-mobilisation-womens-society.jpg" alt="Women gather around a table for a society discussion" /><figcaption>Women’s Society discussions</figcaption></figure>
-          <figure><ResponsiveImage src="/images/social-mobilisation-facilitator.jpg" alt="A woman facilitator speaks with a group of community members" /><figcaption>Facilitators support shared learning</figcaption></figure>
+          <figure className="mobilisation-gallery-feature"><ResponsiveImage src={socialMeetingOne} alt="Women meet together in a local community group" /><figcaption>Small groups learn and plan together</figcaption></figure>
+          <figure><ResponsiveImage src={socialMeetingTwo} alt="A woman leads a discussion with members gathered around a table" /><figcaption>Women’s Society discussions</figcaption></figure>
+          <figure><ResponsiveImage src={socialMeetingThree} alt="A facilitator speaks to women gathered for a learning session" /><figcaption>Facilitators support shared learning</figcaption></figure>
         </div>
       </section>
       <section className="mobilisation-membership-section">

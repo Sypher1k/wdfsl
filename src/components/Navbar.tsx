@@ -13,7 +13,7 @@ const links = [
   ['Entrepreneurship','/entrepreneurship'],
   ['Vihara Maha Devi Centre','/viharamahadevi-hrd-centre'],
 ];
-const aboutLinks = [['What We Do','/what-we-do'], ['Our Impact','/impact']];
+const aboutLinks = [['What We Do','/what-we-do']];
 const resourceLinks = [['Publications','/publications'], ['News & Media','/news-media'], ['Gallery','/gallery']];
 
 export default function Navbar() {

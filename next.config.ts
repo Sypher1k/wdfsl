@@ -1,6 +1,12 @@
 import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
-  images: { remotePatterns: [{ protocol: 'https', hostname: 'images.unsplash.com' }, { protocol: 'https', hostname: 'cdn.sanity.io' }] },
+  images: {
+    remotePatterns: [{ protocol: 'https', hostname: 'images.unsplash.com' }, { protocol: 'https', hostname: 'cdn.sanity.io' }],
+    localPatterns: [
+      { pathname: '/images/**', search: '' },
+      { pathname: '/images/home_hero_main.webp', search: '?v=2' },
+    ],
+  },
   async redirects() {
     return [
       { source:'/bank', destination:'/janashakthi-banks', permanent:true },

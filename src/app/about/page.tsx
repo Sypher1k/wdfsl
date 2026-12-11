@@ -29,7 +29,7 @@ export default function AboutPage() {
   return (
     <PageShell
       label="ABOUT US"
-      image={{ src: '/images/wdf-img-3.jpeg', alt: 'Older and younger women gathered at a WDF community meeting' }}
+      image={{ src: '/images/5.jpg', alt: 'WDF community members presenting flowers to a woman at an outdoor gathering' }}
       title={<>A women-led institution built around <em>community.</em></>}
     >
       <section className="about-story" aria-labelledby="about-story-title">
