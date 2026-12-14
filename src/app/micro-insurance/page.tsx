@@ -4,6 +4,8 @@ import ResponsiveImage from '@/components/ResponsiveImage';
 import Arrow from '@/components/Arrow';
 import { readBranches, readInsuranceYtdData } from '../janashakthi-banks/reportData';
 import InsuranceYtdSummary from './InsuranceYtdSummary';
+import insuranceHero from '@/data/images/insurance_hero.png';
+import insuranceSubSection from '@/data/images/insurance_sub_section.png';
 
 export const metadata: Metadata = {
   title: 'Micro Insurance',
@@ -64,10 +66,8 @@ export default async function MicroInsurancePage() {
           <h1>Micro<br /><em>Insurance</em></h1>
           <p className="hero-lead">Protecting families. Strengthening communities. Building financial security.</p>
           <p>At the Women’s Development Federation, we believe that families should have access to support and protection when unexpected challenges arise. Through our community-based development network, we work to strengthen social security and improve the financial resilience of women and their families.</p>
-          <div className="actions"><Link className="btn dark" href="/contact">Contact WDF <Arrow /></Link><a className="btn ghost" href="#policies">Explore insurance services</a></div>
-          <div className="micro-hero-note"><span>COMMUNITY-LED</span><span>ROOTED IN SOCIAL DEVELOPMENT</span></div>
         </div>
-        <div className="micro-hero-image"><ResponsiveImage src="/images/micro-insurance-main.jpg" alt="A WDF representative hands a document to a woman member at a Janashakthi Bank Society" /></div>
+        <div className="micro-hero-image"><ResponsiveImage src={insuranceHero} alt="A WDF representative hands a document to a woman member at a Janashakthi Bank Society" /></div>
       </section>
 
       <InsuranceYtdSummary branches={insuranceBranches} reportMonth={insuranceData.reportMonth} />
@@ -98,7 +98,7 @@ export default async function MicroInsurancePage() {
       </section>
 
       <section className="micro-purpose">
-        <div className="micro-purpose-image"><ResponsiveImage src="/images/micro-insurance-network.jpg" alt="Women members gathered at a Janashakthi Bank Society" /></div>
+        <div className="micro-purpose-image"><ResponsiveImage src={insuranceSubSection} alt="Women members gathered at a Janashakthi Bank Society" /></div>
         <div className="micro-purpose-copy"><div className="section-label light">03 / SUPPORTING FAMILY RESILIENCE</div><h2>Protection is part of a <em>stronger safety net.</em></h2><p>Microinsurance offers affordable protection against unexpected risks, helping low-income households manage illness, accidents, death and natural disasters.</p><ul><li>Reduce the financial burden of sudden events</li><li>Help protect family income and savings</li><li>Support financial risk management</li><li>Connect underserved households with financial services</li></ul><p className="micro-qualification">Scheme benefits and eligibility depend on current official terms from WDF.</p></div>
       </section>
 

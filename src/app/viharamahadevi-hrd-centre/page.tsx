@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import ContactForm from './ContactForm';
 
 export const metadata: Metadata = {
   title: 'Viharamahadevi Human Resource Development Centre',
@@ -87,6 +86,6 @@ export default function ViharamahadeviCentrePage() {
 
     <section className="hrd-location"><div className="hrd-wrap hrd-location-grid"><div><p className="hrd-label">In the heart of Hambantota</p><h2>Make the centre<br/>your <em>starting point.</em></h2></div><div><p>Located close to Hambantota Port, the centre can also provide accommodation for people working in port-related activities. Educational and recreational groups can enjoy comfortable accommodation and meals.</p><p>Nearby places of interest include Hambantota Port, the Bird Park, botanical gardens, hot springs, the scenic coastline of Ussangoda, Bundala and Yala National Parks, and historic sites including Kataragama, Kirinda, Sithulpawwa and Mulkirigala.</p></div></div></section>
 
-    <section className="hrd-contact" id="contact"><div className="hrd-wrap"><div className="hrd-contact-heading"><div><p className="hrd-label">Plan your visit</p><h2>We’d be glad<br/>to welcome you.</h2><p>Talk to us about training, accommodation, conferences or group visits.</p></div><address><span>Viharamahadevi Human Resource Development Centre</span><span>100 Feet Road, Mirijjawila,<br/>Hambantota, Sri Lanka</span><a href="tel:0472221286">047-2221286</a><a href="mailto:cviharamahadevi@yahoo.com">cviharamahadevi@yahoo.com</a><span>Facebook: Devi Rest</span></address></div><ContactForm /></div></section>
+    <section className="hrd-contact" id="contact"><div className="hrd-wrap"><div className="hrd-contact-heading"><div><p className="hrd-label">Plan your visit</p><h2>We’d be glad<br/>to welcome you.</h2><p>Talk to us about training, accommodation, conferences or group visits.</p></div><address><span>Viharamahadevi Human Resource Development Centre</span><span>100 Feet Road, Mirijjawila,<br/>Hambantota, Sri Lanka</span><a href="tel:0472221286">047-2221286</a><a href="mailto:cviharamahadevi@yahoo.com">cviharamahadevi@yahoo.com</a><span>Facebook: Devi Rest</span></address></div></div></section>
   </main>;
 }
