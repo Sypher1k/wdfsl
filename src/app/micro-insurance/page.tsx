@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import ResponsiveImage from '@/components/ResponsiveImage';
 import Arrow from '@/components/Arrow';
@@ -7,10 +7,11 @@ import InsuranceYtdSummary from './InsuranceYtdSummary';
 import insuranceHero from '@/data/images/insurance_hero.png';
 import insuranceSubSection from '@/data/images/insurance_sub_section.png';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Micro Insurance',
-  description: 'Learn about WDF’s community-based approach to social security and how to enquire about available insurance services.',
-};
+  description: "WDF's community-based approach to micro insurance and social security in Sri Lanka: how it works, frequently asked questions and how to enquire about insurance services.",
+  path: '/micro-insurance',
+});
 
 export const dynamic = 'force-dynamic';
 

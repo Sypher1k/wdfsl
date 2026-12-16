@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import PageShell from '@/components/PageShell';
 import ResponsiveImage from '@/components/ResponsiveImage';
@@ -10,10 +10,11 @@ import socialMeetingOne from '@/data/images/sm_meet_1.jpg';
 import socialMeetingTwo from '@/data/images/sm_meet_2.jpg';
 import socialMeetingThree from '@/data/images/sm_meet_3.jpg';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Social Mobilisation',
-  description: 'How WDF supports community-led social mobilisation through small groups, women’s societies and Janashakthi Bank Societies.',
-};
+  description: "How WDF organizes community-led social mobilisation in Sri Lanka through five-member small groups, Women's Societies and Janashakthi Bank Societies.",
+  path: '/social-mobilisation',
+});
 
 const subsystems = [
   ['Five-member small groups / teams', 'Women from approximately 3–5 families form groups in their local communities. Groups elect a leader and meet weekly.'],
@@ -145,7 +146,7 @@ export default async function SocialMobilisationPage() {
         <div className="mobilisation-results-grid"><div><strong>18.76%</strong><span>Members in Grade A</span></div><div><strong>30%</strong><span>Groups in Grade A</span></div><div><strong>35.03%</strong><span>Societies in Grade A</span></div><div><strong>87.5%</strong><span>Borrowers in Grade A</span></div><small>Progress review · August 2026</small></div>
       </section>
 
-      <section className="mobilisation-next"><div><div className="section-label">CONNECTED WORK</div><h2>Community institutions support <em>shared progress.</em></h2><p>Explore the Janashakthi Bank Society network and WDF’s wider community programmes.</p></div><div><Link className="text-link" href="/janashakthi-banks">Explore Janashakthi Banks <Arrow /></Link><Link className="text-link" href="/projects">Explore WDF projects <Arrow /></Link></div></section>
+      <section className="mobilisation-next"><div><div className="section-label">CONNECTED WORK</div><h2>Community institutions support <em>shared progress.</em></h2><p>Explore the Janashakthi Bank Society network and WDF’s wider community programmes.</p></div><div><Link className="text-link" href="/janashakthi-banks">Explore Janashakthi Banks <Arrow /></Link><Link className="text-link" href="/special-project">Explore WDF projects <Arrow /></Link></div></section>
     </PageShell>
   );
 }

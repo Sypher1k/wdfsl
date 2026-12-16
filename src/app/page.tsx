@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import ResponsiveImage from '@/components/ResponsiveImage';
@@ -38,6 +39,8 @@ const featuredSpecialProjects = [
  { image: spGardening, alt: 'A woman harvesting vegetables in a home garden', title: 'Sustainable Home Gardens', text: 'Households receive guidance to grow vegetables, fruit and other food for their families.' },
  { image: womenAgainstDrugs, alt: 'Women march with signs during a community awareness campaign', title: 'Women Against Drugs', text: 'Trained community officers lead drug-prevention awareness activities in villages and schools.' },
 ];
+
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 export const revalidate = 86_400;
 

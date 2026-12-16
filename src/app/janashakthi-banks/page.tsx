@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/seo';
 import PageShell from '@/components/PageShell';
 import ProfitabilityAnalytics from './ProfitabilityAnalytics';
 import LoansAnalytics from './LoansAnalytics';
@@ -6,7 +7,11 @@ import MembershipAnalytics from './MembershipAnalytics';
 import { normalizeBranchName, readBranches, readSummaryReports } from './reportData';
 import BranchDirectory from './BranchDirectory';
 
-export const metadata = { title: 'Janashakthi Banks' };
+export const metadata = pageMetadata({
+  title: 'Janashakthi Banks',
+  description: "Janashakthi Bank Societies: WDF's network of 109 community banks in southern Sri Lanka helping women save, borrow and grow incomes. Find a branch and view performance data.",
+  path: '/janashakthi-banks',
+});
 export const dynamic = 'force-dynamic';
 
 const societyObjectives = [

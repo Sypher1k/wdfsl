@@ -1,3 +1,6 @@
+import type { Metadata } from 'next';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import PageShell from '@/components/PageShell';
 import ProfitabilityAnalytics from '../ProfitabilityAnalytics';
@@ -33,10 +36,17 @@ const branchHeroImages: Record<string, string> = {
   Welandagoda: '/images/branches/Welandagoda.jpg',
 };
 
-export async function generateMetadata({ params }: { params: Promise<{ branch: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ branch: string }> }): Promise<Metadata> {
   const [{ branch }, branchNames] = await Promise.all([params, readBranchNames()]);
   const name = branchNames.find((candidate) => branchSlug(candidate) === branch);
-  return { title: name ? `${name} Bank Branch | Janashakthi Banks` : 'Bank Branch | Janashakthi Banks' };
+  if (!name) return { title: 'Janashakthi Bank Branch', robots: { index: false } };
+  const image = branchHeroImages[name];
+  return pageMetadata({
+    title: `Janashakthi Bank ${name} Branch`,
+    description: `Contact details, location, loans, savings and insurance performance for the ${name} branch of the Janashakthi Bank Societies run by the Women's Development Federation, Sri Lanka.`,
+    path: `/janashakthi-banks/${branch}`,
+    image: image ? { url: image, alt: `Janashakthi Bank ${name} branch` } : undefined,
+  });
 }
 
 export default async function BankBranchPage({ params }: { params: Promise<{ branch: string }> }) {
@@ -58,7 +68,8 @@ export default async function BankBranchPage({ params }: { params: Promise<{ bra
     return branch ? { ...report, branches: [branch], loans: branch.loans, savings: branch.savings, membership: branch.membership } : { ...report, branches: [], loans: { ...report.loans, outstandingLoanAmount: null, numberOfBorrowers: null, monthlyLoanDisbursement: null, monthlyBorrowerCount: null, atRiskLoanAmount: null, parPercentage: null, totalArrearsLoanAmount: null, numberOfArrearsBorrowers: null }, savings: { totalSavingsAmount: null, savingsMembers: null }, membership: Object.fromEntries(Object.keys(report.membership).map((key) => [key, null])) as typeof report.membership };
   });
 
-  return <PageShell label="JANASHAKTHI BANKS · BRANCH" image={{ src: branchHeroImages[branchName] ?? '/images/wdf-img-4.jpeg', alt: branchHeroImages[branchName] ? `${branchName} branch` : 'Women gathered around records at a community banking meeting' }} title={<>Janashakthi Bank, <em>{branchName}</em></>}>
+  return <PageShell label="JANASHAKTHI BANKS · BRANCH" image={{ src: branchHeroImages[branchName] ?? '/images/wdf-img-4.jpeg', alt: branchHeroImages[branchName] ? `Janashakthi Bank ${branchName} branch` : 'Women gathered around records at a community banking meeting' }} title={<>Janashakthi Bank, <em>{branchName}</em></>}>
+    <JsonLd data={breadcrumbJsonLd([{ name: 'Janashakthi Banks', path: '/janashakthi-banks' }, { name: `${branchName} Branch`, path: `/janashakthi-banks/${branchParam}` }])} />
     <p className="branch-back-link"><a href="/janashakthi-banks#explore-bank-branches">← All Janashakthi branches</a></p>
     <section className="branch-contact-layout" aria-label={`${branchName} branch contact details`}>
       <div className="branch-contact-details">

@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import Image from 'next/image';
 import PageShell from '@/components/PageShell';
@@ -5,7 +6,11 @@ import Arrow from '@/components/Arrow';
 import { getNewsArticles } from '@/lib/news';
 import { urlForImage } from '@/sanity/image';
 
-export const metadata={title:'News & Media'};
+export const metadata = pageMetadata({
+  title: 'News & Media',
+  description: "Latest news, events and media updates from the Women's Development Federation in Hambantota, Sri Lanka.",
+  path: '/news-media',
+});
 export const revalidate=60;
 
 function formatDate(value?:string){return value?new Intl.DateTimeFormat('en-LK',{day:'2-digit',month:'long',year:'numeric'}).format(new Date(value)):''}

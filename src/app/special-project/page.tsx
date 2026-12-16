@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import PageShell from '@/components/PageShell';
 import ResponsiveImage from '@/components/ResponsiveImage';
@@ -14,10 +14,11 @@ import spWomenRights from '@/data/images/sp_women_rights.jpg';
 import spNgo from '@/data/images/sp_ngo.jpg';
 import spDeviBojun from '@/data/images/sp_devi_bojun.jpg';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Special Projects',
-  description: 'Explore the Women’s Development Federation’s 11 community-focused Special Projects.',
-};
+  description: "WDF's 11 community Special Projects in Sri Lanka, including the Devi Youth Programme, children's and senior citizens' societies, home gardens and Women Against Drugs.",
+  path: '/special-project',
+});
 export const dynamic = 'force-dynamic';
 
 const specialProjects = [

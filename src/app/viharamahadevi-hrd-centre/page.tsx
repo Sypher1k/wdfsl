@@ -1,10 +1,11 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import Image from 'next/image';
 
-export const metadata: Metadata = {
-  title: 'Viharamahadevi Human Resource Development Centre',
-  description: 'Training, conference, accommodation and hospitality facilities at Mirijjawila, Hambantota.',
-};
+export const metadata = pageMetadata({
+  title: 'Viharamahadevi HRD Centre, Hambantota',
+  description: 'Viharamahadevi Human Resource Development Centre, Mirijjawila, Hambantota: residential and one-day training, conferences, workshops, accommodation and catering near Hambantota Port.',
+  path: '/viharamahadevi-hrd-centre',
+});
 
 const services = [
   'Residential training programmes', 'One-day training programmes', 'Corporate training programmes',

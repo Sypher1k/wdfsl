@@ -1,10 +1,16 @@
 import type { MetadataRoute } from 'next';
 import { getNewsArticles } from '@/lib/news';
+import { SITE_URL } from '@/lib/seo';
+import { branchSlug, readBranchNames } from './janashakthi-banks/reportData';
+
+const routes = ['', 'about', 'what-we-do', 'janashakthi-banks', 'social-mobilisation', 'micro-insurance', 'special-project', 'entrepreneurship', 'viharamahadevi-hrd-centre', 'financials', 'publications', 'news-media', 'gallery', 'contact'];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = 'https://wdfsl.org';
-  const routes = ['', 'about', 'what-we-do', 'entrepreneurship', 'social-mobilisation', 'special-project', 'janashakthi-banks', 'micro-insurance', 'projects', 'financials', 'publications', 'news-media', 'gallery', 'contact'];
-  const pages: MetadataRoute.Sitemap = routes.map((path) => ({ url: `${base}/${path}`, lastModified: new Date() }));
-  pages.push(...(await getNewsArticles()).map((article) => ({ url: `${base}/news-media/${article.slug}`, lastModified: article.publishedAt ? new Date(article.publishedAt) : new Date() })));
-  return pages;
+  const [articles, branchNames] = await Promise.all([getNewsArticles().catch(() => []), readBranchNames().catch(() => [])]);
+  return [
+    // No lastModified for static pages: a date that changes on every request tells crawlers nothing.
+    ...routes.map((path) => ({ url: path ? `${SITE_URL}/${path}` : SITE_URL })),
+    ...branchNames.map((name) => ({ url: `${SITE_URL}/janashakthi-banks/${branchSlug(name)}` })),
+    ...articles.map((article) => ({ url: `${SITE_URL}/news-media/${article.slug}`, ...(article.publishedAt ? { lastModified: new Date(article.publishedAt) } : {}) })),
+  ];
 }

@@ -1,11 +1,13 @@
+import { pageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import PageShell from '@/components/PageShell';
 import Arrow from '@/components/Arrow';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'About Us',
-  description: 'WDF history, vision, mission, values and organizational structure.',
-};
+  description: "Learn about the Women's Development Federation in Hambantota, Sri Lanka: its history, vision, mission, values and organizational structure supporting women and families.",
+  path: '/about',
+});
 
 const employeeDepartments = [
   { name: "Managing Director's Office", total: 1, roles: [["Managing Director / Director", 1]] },

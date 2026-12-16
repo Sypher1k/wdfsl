@@ -1,11 +1,12 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import PageShell from '@/components/PageShell';
 import ResponsiveImage from '@/components/ResponsiveImage';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Entrepreneurship Development Division',
-  description: 'Guidance, training and market support for women entrepreneurs through the Women’s Development Federation.',
-};
+  description: "WDF's Entrepreneurship Development Division helps women in Hambantota start and grow businesses with business advice, business plans, training and access to markets.",
+  path: '/entrepreneurship',
+});
 
 const services = [
   'Business advice and guidance',

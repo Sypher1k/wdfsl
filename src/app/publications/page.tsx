@@ -1,8 +1,13 @@
+import { pageMetadata } from '@/lib/seo';
 import PageShell from '@/components/PageShell';
 import Arrow from '@/components/Arrow';
 import { reports } from '@/lib/site';
 
-export const metadata = { title: 'Publications' };
+export const metadata = pageMetadata({
+  title: 'Publications & Newsletters',
+  description: "Read or download Women's Development Federation annual reports (2022 to 2025) and editions of the Devi e-newsletter.",
+  path: '/publications',
+});
 
 export default function PublicationsPage() {
   const annualReports = [...reports].sort((a, b) => b - a);
