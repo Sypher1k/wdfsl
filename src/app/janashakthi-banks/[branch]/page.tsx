@@ -82,8 +82,11 @@ export default async function BankBranchPage({ params }: { params: Promise<{ bra
           <div><dt>Branch address</dt><dd>{branchContact.address}</dd></div>
         </dl>
       </div>
-      <div className="branch-map">
-        <iframe title={`Map to ${branchName} branch`} src={`https://maps.google.com/maps?q=${encodeURIComponent(`${branchName}, Sri Lanka`)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+      <div className="branch-contact-visuals">
+        <img className="branch-board-sign" src={`/api/branch-board/${encodeURIComponent(branchName)}`} alt={`${branchName} branch sign`} loading="lazy" />
+        <div className="branch-map">
+          <iframe title={`Map to ${branchName} branch`} src={`https://maps.google.com/maps?q=${encodeURIComponent(`${branchContact.address}, Sri Lanka`)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+        </div>
       </div>
     </section>
     <div className="branch-selected-stats">

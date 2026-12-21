@@ -40,7 +40,7 @@ export default function MembershipAnalytics({ reports, branchName }: { reports: 
     ['A-Type Members', membership.aTypeMembers],
     ['500 Shares Completed', membership.sharesCompleted],
     ['Total Number of Groups', membership.totalGroups],
-    ['A Group Count', membership.aGroupCount],
+    ["'A' Group Count", membership.aGroupCount],
     ['Active Group Count', membership.activeGroupCount],
     ["Total Women's Societies", membership.totalSocieties],
     ['A Society Count', membership.aSocietyCount],

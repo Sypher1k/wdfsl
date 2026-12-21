@@ -37,7 +37,7 @@ function reportGroups(m: MembershipMetrics): CommunityReportGroup[] {
       ['A-Type Members', m.aTypeMembers], ['500 Shares Completed', m.sharesCompleted], ['500 Shares Incomplete', m.sharesIncomplete],
     ] as Metric[], charts: [] },
     { id: 'groups', title: 'Community Group Network & Operational Status', metrics: [
-      ['Total Number of Groups', m.totalGroups], ['A Group Count', m.aGroupCount], ['A+ Group Count', m.aPlusGroupCount],
+      ['Total Number of Groups', m.totalGroups], ["'A' Group Count", m.aGroupCount], ["'A+' Group Count", m.aPlusGroupCount],
       ['Active Group Count', m.activeGroupCount], ['Inactive Group Count', m.inactiveGroupCount],
     ] as Metric[], charts: [] },
     { id: 'societies', title: "Women's Society Network & Classification", metrics: [

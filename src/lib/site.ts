@@ -4,7 +4,7 @@ export const programs = [
   ['03','Social Development','Community initiatives addressing wellbeing, rights, awareness, family resilience and participation.'],
   ['04','Micro Insurance','Insurance and protection mechanisms documented through the Federation’s annual reporting.'],
   ['05','Special Projects','Community projects covering substance-abuse prevention, home gardens, women’s rights and more.'],
-  ['06','Youth Empowerment','Deavi youth societies, leadership, counselling, health awareness, savings and vocational pathways.'],
+  ['06','Youth Empowerment','Devi youth societies, leadership, counselling, health awareness, savings and vocational pathways.'],
   ['07','Children’s Programs','Children’s societies supporting leadership, creativity, savings, reading and awareness.'],
   ['08','Senior Citizens','Societies that strengthen social connection, participation and recognition of older people.'],
   ['09','Entrepreneurship','Training and support for small businesses, agriculture, food production and handicrafts.'],

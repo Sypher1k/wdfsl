@@ -34,6 +34,13 @@ function parseAmount(raw: string | undefined): number | null {
   return Number.isFinite(amount) ? (negative ? -amount : amount) : null;
 }
 
+// Some monthly tabs use accounting format, where a dash means zero. Read the at-risk amount that
+// way so branches with no at-risk loans still get a PAR of 0% instead of a missing month.
+function parseAccountingAmount(raw: string | undefined): number | null {
+  const value = raw?.trim() ?? '';
+  return value === '-' || value === '—' ? 0 : parseAmount(value);
+}
+
 const PUBLISHED_REPORT_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS0yxxJEC4fvJn5Ks1LTQCARZbf7COFw2MCefKlgdhS9eIpb78tUFBxqVyOwPqkGvc7xH1M9fbmyTlS';
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 
@@ -91,13 +98,13 @@ export async function readSummaryReports(): Promise<MonthlyReport[]> {
       throw new Error(`The ${sourceFile} report tab is missing a required core column.`);
     }
     const rows = lines.slice(1).filter(Boolean).map(parseCsvLine).filter((row) => row[branchColumn]?.trim() && /^\d+$/.test(row[0]?.trim() ?? ''));
-    const sum = (index: number) => {
-      const values = rows.map((row) => parseAmount(row[index])).filter((value): value is number => value !== null);
+    const sum = (index: number, parse = parseAmount) => {
+      const values = rows.map((row) => parse(row[index])).filter((value): value is number => value !== null);
       return values.length ? values.reduce((total, value) => total + value, 0) : null;
     };
     const branches = rows.map((row) => {
       const outstandingLoanAmount = parseAmount(row[loanIndexes.outstandingLoanAmount]);
-      const atRiskLoanAmount = parseAmount(row[loanIndexes.atRiskLoanAmount]);
+      const atRiskLoanAmount = parseAccountingAmount(row[loanIndexes.atRiskLoanAmount]);
       return {
         name: row[branchColumn].trim(), monthlyProfit: parseAmount(row[monthlyProfitColumn]), yearToDateProfit: parseAmount(row[ytdProfitColumn]),
         loans: {
@@ -111,7 +118,7 @@ export async function readSummaryReports(): Promise<MonthlyReport[]> {
       };
     });
     const outstandingLoanAmount = sum(loanIndexes.outstandingLoanAmount);
-    const atRiskLoanAmount = sum(loanIndexes.atRiskLoanAmount);
+    const atRiskLoanAmount = sum(loanIndexes.atRiskLoanAmount, parseAccountingAmount);
     const loans: MonthlyReport['loans'] = {
       outstandingLoanAmount, numberOfBorrowers: sum(loanIndexes.numberOfBorrowers), monthlyLoanDisbursement: sum(loanIndexes.monthlyLoanDisbursement),
       monthlyBorrowerCount: sum(loanIndexes.monthlyBorrowerCount), atRiskLoanAmount,
