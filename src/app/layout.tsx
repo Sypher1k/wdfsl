@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import SiteLayout from '@/components/SiteLayout';
 import JsonLd from '@/components/JsonLd';
 import { DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, SITE_NAME, SITE_SHORT_NAME, SITE_URL, organizationJsonLd, websiteJsonLd } from '@/lib/seo';
@@ -22,5 +23,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><JsonLd data={organizationJsonLd}/><JsonLd data={websiteJsonLd}/><SiteLayout>{children}</SiteLayout></body></html>;
+  return <html lang="en"><body><JsonLd data={organizationJsonLd}/><JsonLd data={websiteJsonLd}/><SiteLayout>{children}</SiteLayout><SpeedInsights/></body></html>;
 }

@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 
 // Production origin used for canonical URLs, Open Graph, the sitemap and robots.txt.
+// Must be the exact host the site is served from: wdfsl.org redirects to www.wdfsl.org, so the www
+// form is canonical. A mismatch makes Google ignore the site name and show the bare domain instead.
 // Override with NEXT_PUBLIC_SITE_URL (no trailing slash) if the site moves to another domain.
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://wdfsl.org').replace(/\/$/, '');
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.wdfsl.org').replace(/\/$/, '');
 export const SITE_NAME = "Women's Development Federation";
 export const SITE_SHORT_NAME = 'WDF Hambantota';
 export const DEFAULT_DESCRIPTION =
@@ -77,7 +79,8 @@ export const websiteJsonLd = {
   '@type': 'WebSite',
   '@id': `${SITE_URL}/#website`,
   name: SITE_NAME,
-  url: SITE_URL,
+  alternateName: ['WDF', SITE_SHORT_NAME],
+  url: `${SITE_URL}/`,
   inLanguage: 'en-LK',
   publisher: { '@id': `${SITE_URL}/#organization` },
 };
