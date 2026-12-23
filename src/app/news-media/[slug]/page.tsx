@@ -8,7 +8,7 @@ import Arrow from '@/components/Arrow';
 import { getNewsArticle, getNewsArticles } from '@/lib/news';
 import { urlForImage } from '@/sanity/image';
 import JsonLd from '@/components/JsonLd';
-import { SITE_NAME, SITE_URL, breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
+import { SITE_NAME, SITE_URL, pageMetadata } from '@/lib/seo';
 
 export const revalidate=60;
 
@@ -47,9 +47,8 @@ function ArticleBodyImage({ value }: { value: ArticleImage }) {
 export default async function NewsArticlePage({params}:Props){
  const {slug}=await params; const article=await getNewsArticle(slug); if(!article) notFound();
  const image=article.mainImage?.asset?urlForImage(article.mainImage).width(1800).height(1100).fit('crop').url():null;
- return <PageShell label={`${article.category||'NEWS'}${article.publishedAt?` · ${formatDate(article.publishedAt)}`:''}`} image={{src:image||'/images/wdf-img-1.jpeg',alt:article.mainImage?.alt||article.title}} title={<>{article.title}</>}>
+ return <PageShell label={`${article.category||'NEWS'}${article.publishedAt?` · ${formatDate(article.publishedAt)}`:''}`} image={{src:image||'/images/wdf-img-1.jpeg',alt:article.mainImage?.alt||article.title}} breadcrumbs={[{name:'News & Media',path:'/news-media'},{name:article.title,path:`/news-media/${slug}`}]} title={<>{article.title}</>}>
    <JsonLd data={{'@context':'https://schema.org','@type':'NewsArticle',headline:article.title,description:article.excerpt,image:image?[image]:undefined,datePublished:article.publishedAt,author:article.author?{'@type':'Person',name:article.author}:{'@id':`${SITE_URL}/#organization`},publisher:{'@id':`${SITE_URL}/#organization`,'@type':'NGO',name:SITE_NAME},mainEntityOfPage:`${SITE_URL}/news-media/${slug}`}}/>
-   <JsonLd data={breadcrumbJsonLd([{name:'News & Media',path:'/news-media'},{name:article.title,path:`/news-media/${slug}`}])}/>
    <article className="article-page">
      <div className="article-layout"><aside><Link className="text-link" href="/news-media"><Arrow/> Back to News &amp; Media</Link>{article.author&&<p><strong>By</strong><br/>{article.author}</p>}</aside><div className="article-content">{article.excerpt&&<p className="article-lead">{article.excerpt}</p>}{article.body&&<PortableText value={article.body} components={{ types: { image: ArticleBodyImage } }}/>}</div></div>
    </article>

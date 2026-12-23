@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import JsonLd from '@/components/JsonLd';
-import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
+import { pageMetadata } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import PageShell from '@/components/PageShell';
 import ProfitabilityAnalytics from '../ProfitabilityAnalytics';
@@ -68,8 +67,7 @@ export default async function BankBranchPage({ params }: { params: Promise<{ bra
     return branch ? { ...report, branches: [branch], loans: branch.loans, savings: branch.savings, membership: branch.membership } : { ...report, branches: [], loans: { ...report.loans, outstandingLoanAmount: null, numberOfBorrowers: null, monthlyLoanDisbursement: null, monthlyBorrowerCount: null, atRiskLoanAmount: null, parPercentage: null, totalArrearsLoanAmount: null, numberOfArrearsBorrowers: null }, savings: { totalSavingsAmount: null, savingsMembers: null }, membership: Object.fromEntries(Object.keys(report.membership).map((key) => [key, null])) as typeof report.membership };
   });
 
-  return <PageShell label="JANASHAKTHI BANKS · BRANCH" image={{ src: branchHeroImages[branchName] ?? '/images/wdf-img-4.jpeg', alt: branchHeroImages[branchName] ? `Janashakthi Bank ${branchName} branch` : 'Women gathered around records at a community banking meeting' }} title={<>Janashakthi Bank, <em>{branchName}</em></>}>
-    <JsonLd data={breadcrumbJsonLd([{ name: 'Janashakthi Banks', path: '/janashakthi-banks' }, { name: `${branchName} Branch`, path: `/janashakthi-banks/${branchParam}` }])} />
+  return <PageShell label="JANASHAKTHI BANKS · BRANCH" image={{ src: branchHeroImages[branchName] ?? '/images/wdf-img-4.jpeg', alt: branchHeroImages[branchName] ? `Janashakthi Bank ${branchName} branch` : 'Women gathered around records at a community banking meeting' }} breadcrumbs={[{ name: 'Janashakthi Banks', path: '/janashakthi-banks' }, { name: `${branchName} Branch`, path: `/janashakthi-banks/${branchParam}` }]} title={<>Janashakthi Bank, <em>{branchName}</em></>}>
     <p className="branch-back-link"><a href="/janashakthi-banks#explore-bank-branches">← All Janashakthi branches</a></p>
     <section className="branch-contact-layout" aria-label={`${branchName} branch contact details`}>
       <div className="branch-contact-details">

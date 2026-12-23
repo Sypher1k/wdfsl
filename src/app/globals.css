@@ -639,3 +639,12 @@
 .annual-report-row:hover .annual-report-action>span,.annual-report-row:focus-visible .annual-report-action>span{transform:translate(3px,-2px)}
 @media(max-width:600px){.annual-report-list{margin-top:36px}.annual-report-list .annual-report-row{min-height:88px;padding:14px 10px;gap:12px}.annual-report-list .annual-report-year{font-size:34px}.annual-report-action{font-size:11px;gap:7px}}
 @media(prefers-reduced-motion:reduce){.annual-report-list .annual-report-row,.annual-report-action>span{transition:none}}
+/* Breadcrumb trail shown above the page label on branch and news article pages */
+.breadcrumbs{margin-bottom:26px;font:600 13px/1.5 Manrope,sans-serif}
+.breadcrumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 0}
+.breadcrumbs li{display:inline-flex;align-items:center;min-width:0}
+.breadcrumbs li+li::before{content:'/';margin:0 10px;color:var(--muted);opacity:.6}
+.breadcrumbs a{color:var(--wine);text-decoration:none;border-bottom:1px solid transparent}
+.breadcrumbs a:hover,.breadcrumbs a:focus-visible{border-bottom-color:currentColor}
+.breadcrumbs [aria-current]{color:var(--muted);max-width:42ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:600px){.breadcrumbs{margin-bottom:18px;font-size:12px}.breadcrumbs [aria-current]{max-width:26ch}}
