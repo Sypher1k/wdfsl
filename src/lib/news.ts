@@ -8,6 +8,7 @@ export type NewsArticle = {
   title: string;
   excerpt?: string;
   publishedAt?: string;
+  _updatedAt?: string;
   category?: string;
   author?: string;
   mainImage?: { asset?: { _ref: string }; alt?: string };

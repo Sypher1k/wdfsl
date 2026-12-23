@@ -9,12 +9,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source:'/bank', destination:'/janashakthi-banks', permanent:true },
-      { source:'/what', destination:'/what-we-do', permanent:true },
-      { source:'/what-we-do/social-mobilisation', destination:'/social-mobilisation', permanent:true },
-      { source:'/what-we-do/special-project', destination:'/special-project', permanent:true },
+      { source:'/bank', destination:'/janashakthi-banks', statusCode:301 },
+      { source:'/what', destination:'/what-we-do', statusCode:301 },
+      { source:'/what-we-do/social-mobilisation', destination:'/social-mobilisation', statusCode:301 },
+      { source:'/what-we-do/special-project', destination:'/special-project', statusCode:301 },
       // /projects rendered the same page as /special-project; one URL avoids duplicate content.
-      { source:'/projects', destination:'/special-project', permanent:true },
+      { source:'/projects', destination:'/special-project', statusCode:301 },
     ];
   },
 };

@@ -53,7 +53,7 @@ export const organizationJsonLd = {
   '@id': `${SITE_URL}/#organization`,
   name: SITE_NAME,
   alternateName: ['WDF', 'WDF Hambantota', "Hambantota Women's Development Federation"],
-  url: SITE_URL,
+  url: `${SITE_URL}/`,
   logo: `${SITE_URL}/images/hwdf_logo.png`,
   image: `${SITE_URL}${DEFAULT_OG_IMAGE.url}`,
   description: DEFAULT_DESCRIPTION,

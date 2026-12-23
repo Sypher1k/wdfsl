@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     icon: '/images/hwdf_logo.png',
     apple: '/images/hwdf_logo.png',
   },
-  openGraph: { title: homeTitle, description: DEFAULT_DESCRIPTION, url: '/', siteName: SITE_NAME, type: 'website', locale: 'en_LK', images: [DEFAULT_OG_IMAGE] },
+  openGraph: { title: homeTitle, description: DEFAULT_DESCRIPTION, url: `${SITE_URL}/`, siteName: SITE_NAME, type: 'website', locale: 'en_LK', images: [DEFAULT_OG_IMAGE] },
   twitter: { card: 'summary_large_image', title: homeTitle, description: DEFAULT_DESCRIPTION, images: [DEFAULT_OG_IMAGE.url] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
 };

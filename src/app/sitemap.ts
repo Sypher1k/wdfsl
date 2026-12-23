@@ -9,8 +9,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [articles, branchNames] = await Promise.all([getNewsArticles().catch(() => []), readBranchNames().catch(() => [])]);
   return [
     // No lastModified for static pages: a date that changes on every request tells crawlers nothing.
-    ...routes.map((path) => ({ url: path ? `${SITE_URL}/${path}` : SITE_URL })),
+    ...routes.map((path) => ({ url: `${SITE_URL}/${path}` })),
     ...branchNames.map((name) => ({ url: `${SITE_URL}/janashakthi-banks/${branchSlug(name)}` })),
-    ...articles.map((article) => ({ url: `${SITE_URL}/news-media/${article.slug}`, ...(article.publishedAt ? { lastModified: new Date(article.publishedAt) } : {}) })),
+    ...articles.map((article) => ({ url: `${SITE_URL}/news-media/${article.slug}`, ...((article._updatedAt || article.publishedAt) ? { lastModified: new Date((article._updatedAt || article.publishedAt)!) } : {}) })),
   ];
 }

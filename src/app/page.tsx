@@ -7,6 +7,7 @@ import Arrow from '@/components/Arrow';
 import { locations, programs } from '@/lib/site';
 import { getNewsArticles } from '@/lib/news';
 import { urlForImage } from '@/sanity/image';
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from '@/lib/seo';
 import { readSummaryReports } from './janashakthi-banks/reportData';
 import homeHeroSmall from '@/data/images/home_hero_small.jpg';
 import homeJanashakthiBank from '@/data/images/home_janashakthi_bank.jpg';
@@ -40,7 +41,18 @@ const featuredSpecialProjects = [
  { image: womenAgainstDrugs, alt: 'Women march with signs during a community awareness campaign', title: 'Women Against Drugs', text: 'Trained community officers lead drug-prevention awareness activities in villages and schools.' },
 ];
 
-export const metadata: Metadata = { alternates: { canonical: '/' } };
+// Home page title and description, written around the site's main search terms. The title is
+// absolute so the layout's "%s | Women's Development Federation" template is not appended twice.
+const homeTitle = "Women's Development Federation | Women Empowerment Sri Lanka";
+const homeDescription = "Women's Development Federation (WDF), Hambantota, empowers women in Sri Lanka through Janashakthi Bank savings and loans, micro insurance and entrepreneurship.";
+
+export const metadata: Metadata = {
+ title: { absolute: homeTitle },
+ description: homeDescription,
+ alternates: { canonical: `${SITE_URL}/` },
+ openGraph: { title: homeTitle, description: homeDescription, url: `${SITE_URL}/`, siteName: SITE_NAME, type: 'website', locale: 'en_LK', images: [DEFAULT_OG_IMAGE] },
+ twitter: { card: 'summary_large_image', title: homeTitle, description: homeDescription, images: [DEFAULT_OG_IMAGE.url] },
+};
 
 export const revalidate = 86_400;
 
@@ -71,7 +83,7 @@ export default async function HomePage() {
   ['109', 'Janashakthi Bank Societies', 'A community network supporting women and families'],
  ];
  return <main>
-  <section className="hero"><div className="hero-copy"><div className="eyebrow">WOMEN’S DEVELOPMENT FEDERATION, SRI LANKA</div><h1>Women.<br/><i>Families.</i><br/><span>Communities.</span></h1><p className="hero-lead">A people-centred organization working across economic and social development to strengthen women, families and communities.</p><div className="actions"><Link className="btn dark" href="/what-we-do">Explore our work <Arrow/></Link></div></div><div className="hero-visual"><div className="photo photo-main"><ResponsiveImage src="/images/home_hero_main.webp?v=2" alt="Women gathered together at a community event in Sri Lanka"/></div><div className="photo photo-small"><ResponsiveImage src={homeHeroSmall} alt="Women prepare food together during an indoor community activity"/></div><div className="seal"><Image src="/images/hwdf_logo.png" alt="Women’s Development Federation logo" width={170} height={168} priority /></div></div></section>
+  <section className="hero"><div className="hero-copy"><h1 className="eyebrow">Women’s Development Federation – Empowering Women in Sri Lanka</h1><p className="hero-title">Women.<br/><i>Families.</i><br/><span>Communities.</span></p><p className="hero-lead">A people-centred organization working across economic and social development to strengthen women, families and communities.</p><div className="actions"><Link className="btn dark" href="/what-we-do">Explore our work <Arrow/></Link></div></div><div className="hero-visual"><div className="photo photo-main"><ResponsiveImage src="/images/home_hero_main.webp?v=2" alt="Women gathered together at a community event in Sri Lanka"/></div><div className="photo photo-small"><ResponsiveImage src={homeHeroSmall} alt="Women prepare food together during an indoor community activity"/></div><div className="seal"><Image src="/images/hwdf_logo.png" alt="Women’s Development Federation logo" width={170} height={168} priority /></div></div></section>
   <section className="intro section"><div className="section-label">01 / WHO WE ARE</div><div className="intro-grid"><h2>Development that begins <em>with people.</em></h2><div><p className="large-copy">WDF brings financial and non-financial services together across economic, social, spiritual, environmental and cultural fields to empower women and their families.</p><Link className="text-link" href="/about">Our story &amp; values <Arrow/></Link></div></div></section>
   <section className="stats-band"><div className="section-label light">02 / BANK PERFORMANCE</div><div className="stats-grid bank-stats-grid">{stats.map(([n,t,d])=><div className="stat" key={t}><strong>{n}</strong><b>{t}</b><small>{d}</small></div>)}</div><Link className="btn light-btn" href="/janashakthi-banks#profitability">See More Analytics <Arrow/></Link></section>
   <section className="locations section"><div className="section-label">03 / GEOGRAPHICAL AREAS</div><div className="split-head"><h2>Rooted in the <em>South.</em></h2><p>Explore the Divisional Secretariat divisions within WDF’s southern districts.</p></div><SouthernCoverageMap/><div className="location-grid">{locations.map(([name,count,detail])=><div className="location" key={name}><div className="location-num">{count}</div><h3>{name}</h3><p>{detail}</p></div>)}</div></section>
