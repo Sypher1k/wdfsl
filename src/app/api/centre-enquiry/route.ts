@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { ENQUIRY_TOPICS } from '@/lib/enquiry';
 
 export const runtime = 'nodejs';
 
@@ -7,7 +8,11 @@ type Enquiry = {
   email?: unknown;
   phone?: unknown;
   message?: unknown;
+  topic?: unknown;
+  company?: unknown;
 };
+
+const TOPICS = new Set(ENQUIRY_TOPICS as readonly string[]);
 
 export async function POST(request: Request) {
   let body: Enquiry;
@@ -21,7 +26,14 @@ export async function POST(request: Request) {
   const email = typeof body.email === 'string' ? body.email.trim() : '';
   const phone = typeof body.phone === 'string' ? body.phone.trim() : '';
   const message = typeof body.message === 'string' ? body.message.trim() : '';
-  if (!name || name.length > 120 || !email || email.length > 254 || !/^\S+@\S+\.\S+$/.test(email) || !phone || phone.length > 40 || !message || message.length > 5000) {
+  const topic = typeof body.topic === 'string' && TOPICS.has(body.topic) ? body.topic : ENQUIRY_TOPICS[0];
+
+  // Honeypot field: people never see it, so a filled value means a bot. Pretend success and send nothing.
+  if (typeof body.company === 'string' && body.company.trim()) {
+    return NextResponse.json({ sent: true });
+  }
+
+  if (!name || name.length > 120 || !email || email.length > 254 || !/^\S+@\S+\.\S+$/.test(email) || phone.length > 40 || !message || message.length > 5000) {
     return NextResponse.json({ error: 'Please check the required fields and try again.' }, { status: 400 });
   }
 
@@ -42,8 +54,8 @@ export async function POST(request: Request) {
       from: 'WDF Website <onboarding@resend.dev>',
       to: [recipient],
       reply_to: email,
-      subject: `WDF website enquiry from ${name}`,
-      text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\n\nMessage:\n${message}`,
+      subject: `WDF website enquiry (${topic}) from ${name}`,
+      text: `Topic: ${topic}\nName: ${name}\nEmail: ${email}\nPhone: ${phone || 'Not given'}\n\nMessage:\n${message}`,
     }),
   });
 

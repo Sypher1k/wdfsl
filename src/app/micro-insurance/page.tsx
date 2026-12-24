@@ -34,7 +34,7 @@ const faqs = [
   },
   {
     question: 'Where can I get assistance?',
-    answer: 'Call WDF on 047-2220499 or 047-2221022, email hwdf94@yahoo.com, or use the Contact Us page to find the Federation’s address and enquiry details.',
+    answer: 'Call WDF on 047-2220499 or 047-2221022, email wdfhambantota@gmail.com, or use the Contact Us page to find the Federation’s address and enquiry details.',
   },
 ];
 
@@ -46,7 +46,7 @@ const schemes = [
   { name: 'Treasurer’s Insurance', audience: 'Treasurers of women’s societies who collect and hold member funds before handover.', summary: 'Protection against financial loss while collected money is held or transported.', details: 'Cover includes theft from a residence, robbery while transporting funds, loss or damage from sudden fire, flooding or similar natural disasters, and loss caused by a terrorist act. The Bank Society contributes LKR 5 per month for each active treasurer, with a maximum insurance amount of LKR 25,000. Verify current amounts and conditions with WDF.' },
   { name: 'Bank Insurance', audience: 'Janashakthi Bank Societies.', summary: 'Cover for society money kept in safes and money transported to and from government banks.', details: 'The premium depends on the amount of money held by Bank Society staff, and annual payment is due to WDF before 31 January. No rate is specified. Contact WDF for current terms.' },
   { name: 'Building Insurance', audience: 'Janashakthi Bank Societies with completed buildings and equipment.', summary: 'Protection for Bank Society buildings and equipment.', details: 'Cover includes fire, hostile acts, riots, civil commotion, malicious acts, cyclones, floods, electrical faults, vehicle impact and explosions. The one-year premium is LKR 0.40 against value; the calculation unit is not specified. Confirm the amount and current terms with WDF.' },
-  { name: 'Health Insurance', audience: 'Permanent female staff of Janashakthi Bank Societies, the Viharamaha Devi Human Resources Centre and WDF.', summary: 'A staff health scheme that pays medical examination costs.', details: 'The scheme is funded by contributions equal to 1% of annual profits from profitable Bank Societies and the named institutions, with a maximum of LKR 100,000 per employee. Confirm current eligibility and limits with WDF.' },
+  { name: 'Health Insurance', audience: 'Permanent female staff of Janashakthi Bank Societies, the Vihara Maha Devi Human Resource Development Centre and WDF.', summary: 'A staff health scheme that pays medical examination costs.', details: 'The scheme is funded by contributions equal to 1% of annual profits from profitable Bank Societies and the named institutions, with a maximum of LKR 100,000 per employee. Confirm current eligibility and limits with WDF.' },
 ];
 
 export default async function MicroInsurancePage() {
@@ -120,7 +120,7 @@ export default async function MicroInsurancePage() {
         <div className="micro-faq-list">{faqs.map(({ question, answer }) => <details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div>
       </section>
 
-      <section className="micro-contact"><div><div className="section-label light">07 / TALK WITH WDF</div><h2>Find out how you and your family can access protection.</h2><p>Contact the Women’s Development Federation to learn more about its micro insurance services and available policies.</p></div><div className="micro-contact-actions"><Link className="btn light-btn" href="/contact">Contact WDF <Arrow /></Link><span>047-2220499<br />047-2221022<br />hwdf94@yahoo.com</span></div></section>
+      <section className="micro-contact"><div><div className="section-label light">07 / TALK WITH WDF</div><h2>Find out how you and your family can access protection.</h2><p>Contact the Women’s Development Federation to learn more about its micro insurance services and available policies.</p></div><div className="micro-contact-actions"><Link className="btn light-btn" href="/contact">Contact WDF <Arrow /></Link><span>047-2220499<br />047-2221022<br />wdfhambantota@gmail.com</span></div></section>
     </main>
   );
 }

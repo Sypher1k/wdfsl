@@ -57,7 +57,7 @@ export const organizationJsonLd = {
   logo: `${SITE_URL}/images/hwdf_logo.png`,
   image: `${SITE_URL}${DEFAULT_OG_IMAGE.url}`,
   description: DEFAULT_DESCRIPTION,
-  email: 'hwdf94@yahoo.com',
+  email: 'wdfhambantota@gmail.com',
   telephone: ['+94472220499', '+94472221022'],
   address: {
     '@type': 'PostalAddress',

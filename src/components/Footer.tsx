@@ -9,6 +9,6 @@ export default function Footer() {
         <div><b>Resources</b><Link href="/publications">Publications</Link><Link href="/news-media">News & Media</Link><Link href="/contact">Contact Us</Link></div>
       </div>
     </div>
-    <div className="footer-bottom"><span>Women’s Development Federation · Hambantota, Sri Lanka</span><span>047-2220499 · 047-2221022 · hwdf94@yahoo.com</span></div>
+    <div className="footer-bottom"><span>Women’s Development Federation · Hambantota, Sri Lanka</span><span>047-2220499 · 047-2221022 · wdfhambantota@gmail.com</span></div>
   </footer>;
 }
